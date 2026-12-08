@@ -1,284 +1,292 @@
+# Copyright 2026 emkay-voice
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+"""Recipe Helper: offline recipes from the Wikibooks cookbooks.
+
+The recipes come with the skill (data/recipes_<lang>.json), from three
+cookbooks: English (about 3,100 recipes), German (about 340) and Danish
+(about 150). Nothing is fetched while it runs.
+
+FINDING A RECIPE IN ANY LANGUAGE. Every recipe's title is translated
+ahead of time into every Emkay language (data/titles_<lang>.json, made by
+data/translate_titles.py), so "recette de bobotie" or "opskrift på
+kachumbari" finds the English recipe. A language's index holds, in this
+order: its own recipes, every other recipe's translated title, and every
+other recipe's title as it is (a dish's name is often the same
+everywhere). No translation happens to find a recipe - so finding one is
+quick, in every language, also in the fallback's ping.
+
+READING IT IN YOUR LANGUAGE. A recipe from a cookbook in your language is
+read as it is. Otherwise:
+- with a translator configured (language.translation_module, e.g.
+  ovos-translate-plugin-nllb), the one recipe asked for is translated at
+  answer time - never the whole cookbook;
+- without one (Emkay, in a browser, has none), the skill says in your
+  language that it only has that recipe in English (or Danish, German)
+  and shows it on the screen.
+
+A STEP AT A TIME. The skill reads what you need and step 1, then waits for
+"next step" (or "repeat", "previous", "the ingredients", "where was I?").
+Where you are is kept on the device for a while, so an hour in the oven,
+a game or some music in between doesn't lose it.
+
+WHAT CAN I MAKE? "I have chicken, peas and oranges" finds the recipes
+using most of them, from about 140 common ingredients whose names in every
+Emkay language come from Wikidata (data/build_ingredients.py).
+
+ON THE SCREEN (screen.py): the ingredients as a card, then each step big,
+as it is read.
+
+Unit conversion inside a recipe ("how many grams is 2 dl of flour") is
+ovos-skill-convert's, not this skill's.
 """
-skill OVOS Recipe Helper
-Copyright (C) 2026  Andreas Lorensen
-
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
-
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with this program.  If not, see <http://www.gnu.org/licenses/>.
-
----
-
-Fully offline recipes sourced from Wikibooks Cookbook (and each
-language's own Wikibooks cookbook-equivalent) - see
-data/build_data.py and README.md for the exact sourcing and
-per-language survey.
-
-v1 scope, decided 2026-08-21 (see README.md "Still open" and closed
-issues #1/#2/#4): exact-title lookup only, not ingredient search
-(#1) - "how do I make bobotie", not "what uses chicken". Whole
-recipe read out in one response, not step-by-step (#2) - `steps`
-stays a list of strings throughout so that's cheap to add later.
-Danish {{WikiKogebogen/Mangor}} prose-only historical recipes are
-permanently out of scope (#4) - see build_data.py's parse_da_recipe()
-docstring.
-
-NATIVE-FIRST, ENGLISH-FALLBACK-WITH-TRANSLATION - a real
-generalization of ovos-skill-wiki-offline's Path A/Path B pattern,
-not a copy of it. wiki-offline treats "supported" as all-or-nothing
-per language (a language either has a full bundled dataset or gets
-100% ad-hoc translation). Recipe-helper's native da-dk/de-de datasets
-are real but much smaller than en-us after the actual build run
-(2026-08-21): en-us 3,129 recipes, de-de 341, da-dk 156 - a Danish or
-German query that misses the small native corpus would previously
-just fail, even though the SAME dish very likely exists in the
-3,129-recipe English corpus. So here, EVERY language - including
-da-dk/de-de themselves - falls through to "translate the phrase to
-English, look up in the big English corpus, translate the matched
-recipe back" whenever the native lookup (if any) comes up empty.
-This subsumes wiki-offline's pattern rather than replacing it: a
-language with zero native data (fr-fr, es-es, nl-nl, pt-pt, it-it)
-just always takes this path, same as before.
-
-Translation only ever happens at ANSWER time, on the one matched
-recipe - never bulk-pretranslated into a data file. Same reasoning
-as wiki-offline: translates only what's actually asked about, adds
-no bundled data, works for ANY language the user has a translator
-plugin configured for - not just the languages with native recipes.
-
-Depends on ovos-skill-convert for any unit conversion inside a
-recipe ("how many grams is 2 dl of flour") rather than duplicating
-that logic - see README.md "Relationship to ovos-skill-convert".
-"""
+import base64
 import json
 import re
+import time
+from functools import lru_cache
 from pathlib import Path
 
-from ovos_workshop.skills.fallback import FallbackSkill
-from ovos_workshop.decorators import common_query, fallback_handler, intent_handler
 from ovos_utils.parse import match_one
+from ovos_workshop.decorators import common_query, fallback_handler, intent_handler
+from ovos_workshop.skills.fallback import FallbackSkill
+
+from .screen import cards, choices_card, step_card
 
 SKILL_ROOT = Path(__file__).resolve().parent
 DATA_DIR = SKILL_ROOT / "data"
+LOCALE_DIR = SKILL_ROOT / "locale"
+
+#: the cookbooks that come with the skill
+SOURCE_LANGS = ("en-us", "da-dk", "de-de")
+#: how a recipe's cookbook is named in the "only in English" sentence
+ONLY_IN = {"en-us": "only_english", "da-dk": "only_danish", "de-de": "only_german"}
 
 FUZZY_MATCH_THRESHOLD = 0.85
-
-# Native/bundled-data languages - see README.md "Multi-language"
-# table and data/build_data.py's actual per-language yield.
-RECIPE_LANGS = ("en-us", "da-dk", "de-de")
-TRANSLATION_PIVOT_LANG = "en-us"
+#: how long a card stays on the screen - long enough to cook by
+SCREEN_SECONDS = 600
+#: how long the skill remembers where you are in a recipe
+COOKING_HOURS = 12
 
 SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
 
+#: plural and compound endings per language, for "pancakes" -> "Corn
+#: Pancakes" and "pandekager" -> "Kikærtepandekage". Languages that build
+#: compounds find the dish at the end of a longer word too.
+ENDINGS = {
+    "en": ("s", "es"), "da": ("r", "er", "e"), "nb": ("r", "er", "e"),
+    "sv": ("or", "ar", "er", "r"), "de": ("n", "en", "e", "er", "s"),
+    "nl": ("s", "en"), "fr": ("s", "x"), "es": ("s", "es"), "pt": ("s", "es"),
+    "ca": ("s", "es"), "gl": ("s", "es"), "it": (), "eu": ("ak", "a"),
+}
+COMPOUNDS = ("da", "nb", "sv", "de", "nl")
 
-def _load_recipes(lang):
-    path = DATA_DIR / f"recipes_{lang}.json"
+
+# --- languages and their texts ----------------------------------------
+
+@lru_cache(maxsize=None)
+def known_langs():
+    return tuple(sorted(p.name for p in LOCALE_DIR.iterdir() if p.is_dir()))
+
+
+@lru_cache(maxsize=None)
+def norm_lang(lang):
+    """The skill's own name for a language: "da-DK" -> "da-dk", and
+    "en-GB" or "pt" to the nearest one the skill has ("en-us", "pt-pt")."""
+    lang = (lang or "en-us").lower().replace("_", "-")
+    if lang in known_langs():
+        return lang
+    primary = lang.split("-")[0]
+    for known in known_langs():
+        if known.split("-")[0] == primary:
+            return known
+    return lang
+
+
+@lru_cache(maxsize=None)
+def texts(lang, name):
+    """The lines of locale/<lang>/<name>, without blanks and # comments."""
+    path = LOCALE_DIR / lang / name
+    if not path.exists():
+        return ()
+    lines = path.read_text(encoding="utf-8").splitlines()
+    return tuple(line.strip() for line in lines if line.strip() and not line.startswith("#"))
+
+
+def text(lang, name, **fields):
+    """The first line of a dialog, filled in; English if the language
+    lacks it."""
+    lines = texts(lang, name) or texts("en-us", name)
+    return lines[0].format(**fields) if lines else ""
+
+
+# --- the cookbooks and the title index --------------------------------
+
+@lru_cache(maxsize=None)
+def recipes(source):
+    """A cookbook (en-us, da-dk, de-de): {key: recipe}. Loaded the first
+    time it is needed, not at start - most devices never need all three."""
+    path = DATA_DIR / f"recipes_{source}.json"
     if not path.exists():
         return {}
     with open(path, encoding="utf-8") as f:
         return json.load(f)
 
 
-# lang -> {wikibooks-title -> parsed recipe dict}
-RECIPES_BY_LANG = {lang: _load_recipes(lang) for lang in RECIPE_LANGS}
-# lang -> {lowercased recipe title -> canonical wikibooks-title key}
-# NOTE: matches against recipe["title"] (the cleaned display title,
-# e.g. "Bobotie"), not the dict key (the raw wikibooks page title,
-# e.g. "Cookbook:Bobotie") - the dict key is only used to look the
-# recipe back up in RECIPES_BY_LANG.
-TITLE_INDEX_BY_LANG = {
-    lang: {recipe["title"].lower(): key for key, recipe in recipes.items()}
-    for lang, recipes in RECIPES_BY_LANG.items()
-}
-ALL_TITLES_LOWER_BY_LANG = {
-    lang: list(index.keys()) for lang, index in TITLE_INDEX_BY_LANG.items()
-}
+@lru_cache(maxsize=None)
+def _titles(lang):
+    """data/titles_<lang>.json: {source: {key: title in lang}}."""
+    path = DATA_DIR / f"titles_{lang}.json"
+    if not path.exists():
+        return {}
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
 
 
-# Deliberately simple prefix stripping, not full NLU - same
-# "safety net, not a second intent parser" reasoning as
-# wiki-offline. Only needed for RECIPE_LANGS: any OTHER language
-# translates the WHOLE phrase to en-us first (see
-# lookup_recipe_via_translation below) and reuses THESE en-us
-# prefixes on the translated phrase - no per-language prefix list
-# needed for languages that never get a native lookup at all.
-QUESTION_PREFIXES = {
-    "en-us": [
-        "how do i make ", "how do you make ", "how to make ",
-        "how do i cook ", "how do i bake ", "how do you cook ", "how do you bake ",
-        "what do i need for ", "what do i need to make ",
-        "what ingredients do i need for ",
-        "recipe for ", "give me a recipe for ", "give me the recipe for ",
-    ],
-    "da-dk": [
-        "hvordan laver jeg ", "hvordan laves ", "hvordan tilbereder jeg ",
-        "hvordan bager jeg ", "hvordan koger jeg ",
-        "hvad skal jeg bruge til ", "hvad skal der bruges til ",
-        "hvilke ingredienser skal jeg bruge til ",
-        "opskrift på ", "giv mig en opskrift på ", "giv mig opskriften på ",
-    ],
-    "de-de": [
-        "wie mache ich ", "wie macht man ", "wie bereite ich zu ",
-        "wie koche ich ", "wie backe ich ",
-        "was brauche ich für ", "welche zutaten brauche ich für ",
-        "rezept für ", "gib mir ein rezept für ",
-    ],
-}
+@lru_cache(maxsize=None)
+def _source_titles(source):
+    """{key: title} of a cookbook, from the small data/titles.json, so the
+    big recipe files load only when a recipe is read."""
+    path = DATA_DIR / "titles.json"
+    if path.exists():
+        with open(path, encoding="utf-8") as f:
+            return json.load(f).get(source, {})
+    return {key: recipe["title"] for key, recipe in recipes(source).items()}
 
 
-# articles in front of a dish: "how do i make a cake", "en kage", "einen Kuchen"
-ARTICLES = r"^(?:a|an|the|some|en|et|nogle|ein|eine|einen|einem)\s+"
+@lru_cache(maxsize=None)
+def title_indexes(lang):
+    """The titles a language can find, as tiers of {lowercased title:
+    (source, key)}: its own cookbook's recipes, then the other cookbooks'
+    titles translated, then their titles as they are (a dish's name is
+    often the same everywhere). A recipe in your own language - one that
+    can be read to you - is looked for first, in full, before any other."""
+    own, translated, original = {}, {}, {}
+    if lang in SOURCE_LANGS:
+        for key, title in _source_titles(lang).items():
+            own.setdefault(title.lower(), (lang, key))
+    for source, titles in sorted(_titles(lang).items()):
+        if source != lang:
+            for key, title in titles.items():
+                translated.setdefault(title.lower(), (source, key))
+    for source in SOURCE_LANGS:
+        if source != lang:
+            for key, title in _source_titles(source).items():
+                original.setdefault(title.lower(), (source, key))
+    foreign = dict(original, **translated)   # a translated title wins over an original one
+    return tuple(tier for tier in (own, foreign) if tier)
 
 
-def _strip_question_prefix(phrase, lang):
-    stripped = phrase.strip().rstrip("?").strip()
-    lower = stripped.lower()
-    for prefix in QUESTION_PREFIXES.get(lang, []):
-        if lower.startswith(prefix):
-            return stripped[len(prefix):].strip()
-    return None
+def all_titles(lang):
+    """Every lowercased title a language can find."""
+    return {title for tier in title_indexes(lang) for title in tier}
 
 
-def resolve_recipe_key(dish_name, lang):
-    """Exact match first (case-insensitive), then fuzzy as a safety
-    net for STT variation - same resolve_title() pattern as
-    wiki-offline. Returns the dict key into RECIPES_BY_LANG[lang]
-    (the raw wikibooks title), or None."""
-    if not dish_name or lang not in RECIPES_BY_LANG:
-        return None
-    title_index = TITLE_INDEX_BY_LANG[lang]
-    key = re.sub(ARTICLES, "", dish_name.strip().lower()).strip()
-    if key in title_index:
-        return title_index[key]
-    all_titles = ALL_TITLES_LOWER_BY_LANG.get(lang, [])
-    if not all_titles:
-        return None
-    match, score = match_one(key, all_titles)
+def _articles_re(lang):
+    words = "|".join(re.escape(w.lower()) for w in texts(lang, "article.voc"))
+    return re.compile(rf"^(?:{words})\s+") if words else None
+
+
+def _strip_article(dish, lang):
+    dish = dish.strip().lower()
+    articles = _articles_re(lang)
+    return articles.sub("", dish).strip() if articles else dish
+
+
+def _resolve_in(index, key, lang):
+    """(source, key) in one tier: the exact title, a fuzzy match
+    (speech-to-text gets words a little wrong), or the dish as a word in a
+    title ("pancakes" -> "Blueberry Pancakes"), shortest title first."""
+    if key in index:
+        return index[key]
+    match, score = match_one(key, list(index))
     if score >= FUZZY_MATCH_THRESHOLD:
-        return title_index[match]
-    # "pancakes" -> "Blueberry Pancakes", "carbonara" -> "Carbonara Pasta":
-    # the dish as a whole word (singular or plural) in a title, shortest
-    # title first. Only for a real word, so "tea" or "a" pick nothing.
-    # Danish/German compounds end in the dish ("kikærtepandekage",
-    # "eierpfannkuchen") and have other plurals ("pandekager").
-    if len(key) < 4:
+        return index[match]
+    if len(key) < 4:      # "tea" or "a" would pick anything
         return None
-    compound = lang in ("da-dk", "de-de")
-    endings = ("s", "es", "r", "er", "n", "en") if compound else ("s", "es")
+    primary = lang.split("-")[0]
+    endings = ENDINGS.get(primary, ("s",))
     stems = [key] + [key[:-len(e)] for e in endings if key.endswith(e) and len(key) - len(e) >= 4]
+    # English plurals too: many titles in every index are the English ones
+    tail = f"(?:{'|'.join(map(re.escape, dict.fromkeys(endings + ('s', 'es'))))})?"
+    head = "" if primary in COMPOUNDS else r"(?<!\w)"
     for stem in stems:
-        head = "" if compound else r"(?<!\w)"
-        pattern = re.compile(rf"{head}{re.escape(stem)}(?:{'|'.join(endings)})?(?!\w)")
-        found = [t for t in all_titles if pattern.search(t)]
+        pattern = re.compile(rf"{head}{re.escape(stem)}{tail}(?!\w)")
+        found = [t for t in index if pattern.search(t)]
         if found:
-            return title_index[min(found, key=len)]
+            return index[min(found, key=len)]
     return None
 
 
-def is_exact_recipe(phrase, lang):
-    """True when the dish in `phrase` is a recipe title as it stands
-    ("how do i make pancakes" and a recipe called "Pancakes"), not just a
-    fuzzy guess - enough to answer Common Query with full confidence."""
-    dish_name = _strip_question_prefix(phrase, lang)
-    dish = re.sub(ARTICLES, "", (dish_name or "").strip().lower()).strip()
-    return bool(dish) and dish in TITLE_INDEX_BY_LANG.get(lang, {})
-
-
-# the prefix the recipe intent's {dish} is looked up with
-RECIPE_PREFIX = {"en-us": "recipe for ", "da-dk": "opskrift på ", "de-de": "rezept für "}
-
-
-def lookup_recipe(phrase, lang):
-    """Native-only lookup: strip a question prefix, resolve the
-    remaining dish name against THIS language's own recipe index.
-    Returns a recipe dict or None - never raises, never translates.
-    (Translation fallback is a separate, explicit step - see
-    lookup_recipe_via_translation - so this function's behavior is
-    predictable regardless of whether a translator is configured.)"""
-    dish_name = _strip_question_prefix(phrase, lang)
-    if dish_name is None:
+def resolve(dish, lang):
+    """(source, key) of the recipe for a dish name, or None - looked for in
+    your own language's cookbook first (see title_indexes)."""
+    lang = norm_lang(lang)
+    key = _strip_article(dish or "", lang)
+    if not key:
         return None
-    key = resolve_recipe_key(dish_name, lang)
-    if key is None:
-        return None
-    return RECIPES_BY_LANG[lang][key]
+    for index in title_indexes(lang):
+        found = _resolve_in(index, key, lang)
+        if found:
+            return found
+    return None
 
 
-# v1 decision (#2): whole recipe in one response, not step-by-step.
-# Kept as a single small template dict rather than a full i18n
-# framework - only 3 languages ever hit this (translated answers are
-# already in the target language BY THE TIME they reach here, so
-# this only needs entries for en-us/da-dk/de-de, never for a
-# translation-fallback language directly).
-ANSWER_TEMPLATES = {
-    "en-us": {"need": "For {title} you'll need: {ingredients}.", "steps": "Here's what to do: {steps}"},
-    "da-dk": {"need": "Til {title} skal du bruge: {ingredients}.", "steps": "Sådan gør du: {steps}"},
-    "de-de": {"need": "Für {title} brauchst du: {ingredients}.", "steps": "So geht's: {steps}"},
-}
+@lru_cache(maxsize=None)
+def _questions(lang):
+    """question.voc's lines as patterns, longest first: "how do i make
+    {dish}" -> "how do i make (?P<dish>.+)". A line may put the dish
+    anywhere ("{dish} nola egiten da" in Basque)."""
+    out = []
+    for line in sorted(texts(lang, "question.voc"), key=len, reverse=True):
+        before, _, after = line.lower().partition("{dish}")
+        out.append(re.compile(rf"^{re.escape(before)}(?P<dish>.+?){re.escape(after)}$"))
+    return tuple(out)
 
 
-def format_recipe_answer(recipe, lang, translator=None):
-    """Joins the structured recipe dict into one spoken response -
-    ingredients, then steps, in order. `steps` stays a LIST going
-    into this function (see module docstring / issue #2) - joining
-    only happens here, right before speaking, so a future
-    step-by-step mode can call the same lookup/translation pipeline
-    and just skip this join.
-
-    For a language with NO framing template (anything outside
-    en-us/da-dk/de-de - i.e. a pure translation-fallback language
-    like fr-fr) and a translator available, translates the English
-    template's two framing sentences too - otherwise the recipe
-    CONTENT would be in the target language (already translated by
-    lookup_recipe_via_translation) but wrapped in English "For X
-    you'll need"/"Here's what to do" framing, which would sound
-    broken/inconsistent, not just imperfect. Falls back to the
-    English framing only if no translator is available at this point
-    (shouldn't normally happen - reaching here without a translator
-    would mean the recipe itself couldn't have been translated
-    either)."""
-    template = ANSWER_TEMPLATES.get(lang)
-    if template is None:
-        template = ANSWER_TEMPLATES["en-us"]
-        if translator is not None:
-            try:
-                template = {
-                    "need": translator.translate(template["need"], lang, "en-us"),
-                    "steps": translator.translate(template["steps"], lang, "en-us"),
-                }
-            except Exception:
-                template = ANSWER_TEMPLATES["en-us"]
-    ingredients = ", ".join(recipe["ingredients"])
-    steps = " ".join(f"{i}. {s}" for i, s in enumerate(recipe["steps"], 1))
-    need_part = template["need"].format(title=recipe["title"], ingredients=ingredients)
-    steps_part = template["steps"].format(steps=steps)
-    return f"{need_part} {steps_part}"
+def dish_in(phrase, lang):
+    """The dish asked for in a question ("how do I make pancakes" ->
+    "pancakes"), or None when the sentence doesn't ask for a recipe."""
+    stripped = " ".join(phrase.strip().rstrip("?!.").split())
+    for pattern in _questions(norm_lang(lang)):
+        m = pattern.match(stripped.lower())
+        if m and m.group("dish").strip():
+            return stripped[m.start("dish"):m.end("dish")].strip()
+    return None
 
 
-# --- Translation infra ---
-# Deliberately duplicated from ovos-skill-wiki-offline rather than
-# imported - this skill has no hard dependency on that one (see
-# requirements.txt), same "not a dependency" stance as
-# ovos-skill-convert. Same known pitfalls apply here as there (see
-# wiki-offline's DEVELOPMENT.md for the full writeup): a first NLLB
-# load can BLOCK for ~40s, so the blocking path (_get_translator())
-# must never run inside can_answer() - only the cheap, non-blocking
-# _translator_configured() check may run there.
+def find(phrase, lang):
+    """(source, key) for a question, or None."""
+    dish = dish_in(phrase, lang)
+    return resolve(dish, lang) if dish else None
+
+
+def is_exact(phrase, lang):
+    """True when the dish asked for is a title as it stands, not a guess -
+    enough to answer Common Query with full confidence."""
+    lang = norm_lang(lang)
+    dish = dish_in(phrase, lang)
+    return bool(dish) and _strip_article(dish, lang) in all_titles(lang)
+
+
+# --- reading a recipe in another language -----------------------------
 
 _translator_cache = {}
 
 
 def _translator_configured():
-    """Cheap, non-blocking config check - safe to call from
-    can_answer()."""
+    """Cheap and non-blocking: is a translation plugin configured?"""
     try:
         from ovos_config import Configuration
         return bool(Configuration().get("language", {}).get("translation_module"))
@@ -287,153 +295,443 @@ def _translator_configured():
 
 
 def _get_translator():
-    """Lazily instantiates and caches whatever translation plugin the
-    user has configured, generically. Can BLOCK for tens of seconds
-    on first call - never call from can_answer(), only from
-    handle_common_query()/handle_fallback()."""
+    """The configured translation plugin, loaded once. Can block for tens
+    of seconds the first time (NLLB loads its model) - so only when a
+    recipe is read, never in can_answer()."""
     if "translator" not in _translator_cache:
-        try:
-            from ovos_plugin_manager.language import OVOSLangTranslationFactory
-            _translator_cache["translator"] = OVOSLangTranslationFactory.create()
-        except Exception:
-            _translator_cache["translator"] = None
+        translator = None
+        if _translator_configured():
+            try:
+                from ovos_plugin_manager.language import OVOSLangTranslationFactory
+                translator = OVOSLangTranslationFactory.create()
+            except Exception:
+                translator = None
+        _translator_cache["translator"] = translator
     return _translator_cache["translator"]
 
 
 def _translate_text(translator, text, target, source):
-    """Sentence-split before translating, then rejoin - NLLB (and
-    likely similar MT plugins) silently truncates a multi-sentence
-    string to just its first sentence rather than erroring (found
-    during wiki-offline's development, same risk applies to any
-    multi-sentence ingredient/step line here)."""
+    """Sentence by sentence: NLLB quietly keeps only the first sentence of
+    a longer text."""
     sentences = SENTENCE_SPLIT_RE.split(text.strip())
-    translated = [translator.translate(s, target, source) for s in sentences]
-    return " ".join(translated)
+    return " ".join(translator.translate(s, target, source) for s in sentences)
 
 
-def _translate_recipe(recipe, target_lang, translator):
-    """Translates title + every ingredient + every step - each list
-    item is its own _translate_text() call rather than joining the
-    whole list into one blob first, since a naive join would re-
-    trigger the exact multi-sentence-truncation risk _translate_text
-    already guards against, just one level up. Returns a new dict in
-    the same shape as a native recipe (see RECIPE_SHAPE in
-    build_data.py) - format_recipe_answer() doesn't need to know or
-    care whether a recipe it's formatting was native or translated."""
-    return {
-        "title": _translate_text(translator, recipe["title"], target_lang, TRANSLATION_PIVOT_LANG),
-        "ingredients": [_translate_text(translator, i, target_lang, TRANSLATION_PIVOT_LANG)
-                         for i in recipe["ingredients"]],
-        "steps": [_translate_text(translator, s, target_lang, TRANSLATION_PIVOT_LANG)
-                  for s in recipe["steps"]],
-    }
+def translate_recipe(recipe, source, target, translator):
+    """The recipe with its ingredients and steps translated; the title is
+    the one already translated ahead of time, when there is one."""
+    return dict(recipe,
+                ingredients=[_translate_text(translator, i, target, source) for i in recipe["ingredients"]],
+                steps=[_translate_text(translator, s, target, source) for s in recipe["steps"]])
 
 
-def lookup_recipe_via_translation(phrase, lang, translator=None):
-    """Fallback path, tried whenever native lookup_recipe() comes up
-    empty for a RECIPE_LANGS language, and ALWAYS for any other
-    language (see module docstring - this is the generalization of
-    wiki-offline's Path A/Path B). Translates the phrase to en-us,
-    looks it up against the 3,129-recipe English corpus (by far the
-    largest), translates the matched recipe back. Returns a recipe
-    dict or None - same silent-miss contract as lookup_recipe()."""
-    if lang == TRANSLATION_PIVOT_LANG:
-        return None  # nothing to translate to/from
-    translator = translator or _get_translator()
-    if translator is None:
+def title_in(source, key, lang):
+    """The recipe's title in a language: its own, or translated ahead."""
+    if source == lang:
+        return recipes(source)[key]["title"]
+    return _titles(lang).get(source, {}).get(key) or recipes(source)[key]["title"]
+
+
+@lru_cache(maxsize=16)
+def prepare(source, key, lang):
+    """What to read and show for a recipe asked for in a language:
+    (recipe to read in lang or None, recipe to show, notice or None).
+    The notice is the "I only have it in English" sentence. Kept for a
+    while, so a recipe is translated once, not at every step."""
+    lang = norm_lang(lang)
+    recipe = recipes(source)[key]
+    if source == lang:
+        return recipe, recipe, None
+    title = title_in(source, key, lang)
+    translator = _get_translator()
+    if translator is not None:
+        try:
+            read = dict(translate_recipe(recipe, source, lang, translator), title=title)
+            return read, read, None
+        except Exception:
+            pass
+    return None, recipe, text(lang, f"{ONLY_IN[source]}.dialog", title=title)
+
+
+def opening(recipe, lang):
+    """What is said first: what you need, then step 1 and how to go on."""
+    lang = norm_lang(lang)
+    need = text(lang, "need.dialog", title=recipe["title"], ingredients=", ".join(recipe["ingredients"]))
+    return f"{need} {text(lang, 'steps.dialog')} {step_line(recipe, 0, lang)} {text(lang, 'how_to_go_on.dialog')}"
+
+
+def step_line(recipe, index, lang):
+    return text(lang, "step.dialog", number=index + 1, step=recipe["steps"][index])
+
+
+# --- what can I make with ...? (issue #1) -----------------------------
+
+@lru_cache(maxsize=None)
+def _ingredients():
+    """data/ingredients.json: {ingredient: {lang: [names]}} - Wikidata's
+    names for about 140 common ingredients in every Emkay language."""
+    path = DATA_DIR / "ingredients.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+@lru_cache(maxsize=None)
+def _ingredient_index():
+    """data/ingredient_index.json: {cookbook: {ingredient: [recipe numbers]}}."""
+    path = DATA_DIR / "ingredient_index.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+@lru_cache(maxsize=None)
+def _ingredient_names(lang):
+    """{name in lang: ingredient}, longest names first."""
+    names = {}
+    for concept, by_lang in _ingredients().items():
+        for name in by_lang.get(lang, []):
+            names.setdefault(name.lower(), concept)
+    return dict(sorted(names.items(), key=lambda kv: -len(kv[0])))
+
+
+def ingredient_of(word, lang):
+    """The ingredient a word names ("ærter" -> "pea"), or None."""
+    lang = norm_lang(lang)
+    names = _ingredient_names(lang)
+    word = _strip_article(word, lang)
+    if not word or not names:
         return None
-    try:
-        english_phrase = translator.translate(phrase, TRANSLATION_PIVOT_LANG, lang)
-    except Exception:
-        return None
-    english_recipe = lookup_recipe(english_phrase, TRANSLATION_PIVOT_LANG)
-    if english_recipe is None:
-        return None
-    try:
-        return _translate_recipe(english_recipe, lang, translator)
-    except Exception:
-        return None
+    if word in names:
+        return names[word]
+    endings = ENDINGS.get(lang.split("-")[0], ("s",))
+    for ending in endings:
+        if word.endswith(ending) and word[:-len(ending)] in names:
+            return names[word[:-len(ending)]]
+    match, score = match_one(word, list(names))
+    return names[match] if score >= FUZZY_MATCH_THRESHOLD else None
 
 
-def get_recipe_answer(phrase, lang):
-    """Full pipeline for one incoming phrase: native lookup first
-    (fast, no translation latency, only possible for RECIPE_LANGS),
-    then the English-pivot translation fallback (works for ANY
-    language with a translator configured, including RECIPE_LANGS
-    themselves when the native corpus misses). Returns the finished
-    spoken string, or None."""
-    lang = lang.lower()
-    recipe = lookup_recipe(phrase, lang) if lang in RECIPE_LANGS else None
-    used_translation = False
-    if recipe is None:
-        recipe = lookup_recipe_via_translation(phrase, lang)
-        used_translation = True
-    if recipe is None:
-        return None
-    translator = _get_translator() if used_translation else None
-    return format_recipe_answer(recipe, lang, translator=translator)
+def split_ingredients(text_, lang):
+    """"chicken, peas and oranges" -> ["chicken", "peas", "oranges"]."""
+    words = "|".join(re.escape(w) for w in texts(norm_lang(lang), "and.voc"))
+    pattern = rf"\s*,\s*|\s+(?:{words})\s+" if words else r"\s*,\s*"
+    return [part.strip() for part in re.split(pattern, text_.strip().lower()) if part.strip()]
+
+
+def suggest(ingredients_text, lang, count=3):
+    """Recipes for what you have: ([ingredients understood], [words not
+    understood], [(source, key), ...]). The recipes using most of them
+    come first, counting twice an ingredient the title names; then those
+    from your own language's cookbook (they can be read to you), then
+    those needing the fewest other ingredients."""
+    lang = norm_lang(lang)
+    known, unknown = [], []
+    for word in split_ingredients(ingredients_text, lang):
+        concept = ingredient_of(word, lang)
+        if concept and concept not in known:
+            known.append(concept)
+        elif not concept:
+            unknown.append(word)
+    if not known:
+        return known, unknown, []
+    scores = {}
+    for source, by_concept in _ingredient_index().items():
+        for concept in known:
+            for number in by_concept.get(concept, []):
+                scores[(source, number)] = scores.get((source, number), 0) + 1
+    if not scores:
+        return known, unknown, []
+    keys = {source: sorted(_source_titles(source)) for source in SOURCE_LANGS}
+
+    def in_title(source, number):
+        """How many of the ingredients the title itself names - "Chicken
+        with Orange" is about them, a casserole with a can of chicken
+        soup in it is not."""
+        title = _source_titles(source)[keys[source][number]].lower()
+        return sum(any(name in title for name in _ingredients()[c].get(source, [])) for c in known)
+
+    best = sorted(scores.items(), key=lambda item: (
+        -(item[1] + in_title(*item[0])), item[0][0] != lang,
+        len(recipes(item[0][0])[keys[item[0][0]][item[0][1]]]["ingredients"])))
+    found, titles_seen = [], set()
+    for (source, number), _ in best:
+        key = keys[source][number]
+        title = title_in(source, key, lang).lower()
+        if title not in titles_seen:
+            titles_seen.add(title)
+            found.append((source, key))
+        if len(found) == count:
+            break
+    return known, unknown, found
+
+
+def svg_data(svg):
+    return "data:image/svg+xml;base64," + base64.b64encode(svg.encode("utf-8")).decode("ascii")
 
 
 class RecipeHelper(FallbackSkill):
-    """Extends FallbackSkill (not plain OVOSSkill) - the
-    @fallback_handler decorator only auto-registers on this base
-    class, same reasoning as wiki-offline. Combines both entry
-    points: Common Query competes fairly against other knowledge
-    skills when the platform routes there; the fallback handler
-    catches whatever the rest of the pipeline didn't answer."""
+    """Three ways to a recipe: its own intent ("recipe for X"), Common
+    Query (other ways of asking, weighed against other knowledge skills)
+    and a low-priority fallback - all three only answer when a recipe
+    matches. It extends FallbackSkill, as @fallback_handler only
+    registers there.
+
+    Then it cooks along, a step at a time (issue #2): "next step",
+    "repeat the step", "previous step", "the ingredients", "where was I?"
+    as intents, whenever - an hour in the oven, a game or some music in
+    between is fine: where you are is kept on the device for COOKING_HOURS.
+    Right after the skill has spoken, plain "next" and "again" do too
+    (converse), without taking "next" from the music the rest of the time.
+    """
+
+    def initialize(self):
+        self._recipe = None      # the recipe being cooked, as it is read
+        self._shown = None       # ... and as it is shown
+
+    # -- where you are --------------------------------------------------
+
+    @property
+    def _state_file(self):
+        return Path(self.file_system.path) / "cooking.json"
+
+    def _load_state(self):
+        """{source, key, lang, step, at} of the recipe being cooked, or
+        None when there is none (or it is older than COOKING_HOURS)."""
+        try:
+            state = json.loads(self._state_file.read_text(encoding="utf-8"))
+        except Exception:
+            return None
+        if time.time() - state.get("at", 0) > COOKING_HOURS * 3600:
+            return None
+        return state
+
+    def _save_state(self, state):
+        state["at"] = time.time()
+        try:
+            self._state_file.write_text(json.dumps(state), encoding="utf-8")
+        except Exception as e:
+            self.log.warning(f"could not keep where you are in the recipe: {e}")
+
+    def _cooking(self):
+        """(state, recipe to read or None, recipe to show) for the recipe
+        being cooked, or None. After a restart the recipe is prepared
+        again (translated again, where a translator does that)."""
+        state = self._load_state()
+        if state is None:
+            return None
+        key = (state["source"], state["key"], state["lang"])
+        if self._recipe is None or self._recipe[0] != key:
+            read, show, _ = prepare(*key)
+            self._recipe = (key, read, show)
+        return state, self._recipe[1], self._recipe[2]
+
+    # -- the screen -----------------------------------------------------
+
+    def _show(self, svg, title, seconds=SCREEN_SECONDS):
+        self.gui["image"] = svg_data(svg)
+        self.gui["title"] = title
+        self.gui["caption"] = ""
+        self.gui["fill"] = "PreserveAspectFit"
+        self.gui["background_color"] = "#05070a"
+        self.gui.show_page("SYSTEM_ImageFrame", override_idle=seconds)
+
+    def _show_ingredients(self, show, lang):
+        first = cards(show, text(lang, "heading_ingredients.dialog"), "")[0][2]
+        self._show(first, show["title"])
+
+    def _show_step(self, show, index, lang):
+        heading = text(lang, "heading_step.dialog", number=index + 1, total=len(show["steps"]))
+        self._show(step_card(show["title"], heading, show["steps"][index]), show["title"])
+
+    # -- cooking along --------------------------------------------------
+
+    def _start(self, source, key, lang):
+        """A recipe was asked for: the ingredients, then step 1."""
+        lang = norm_lang(lang)
+        read, show, notice = prepare(source, key, lang)
+        self._recipe = ((source, key, lang), read, show)
+        self._save_state({"source": source, "key": key, "lang": lang, "step": 0})
+        shown_lang = lang if read else source
+        self._show_ingredients(show, shown_lang)
+        if read is None:
+            self.speak(f"{notice} {text(lang, 'how_to_go_on.dialog')}")
+            return
+        self.speak(text(lang, "need.dialog", title=read["title"],
+                        ingredients=", ".join(read["ingredients"])), wait=True)
+        self._show_step(show, 0, shown_lang)
+        self.speak(f"{text(lang, 'steps.dialog')} {step_line(read, 0, lang)} "
+                   f"{text(lang, 'how_to_go_on.dialog')}")
+
+    def _go(self, move):
+        """Go to a step: move is +1 (next), -1 (previous) or 0 (again)."""
+        cooking = self._cooking()
+        if cooking is None:
+            self.speak_dialog("not_cooking")
+            return
+        state, read, show = cooking
+        lang, total = state["lang"], len(show["steps"])
+        index = state["step"] + move
+        if index >= total:
+            self.speak_dialog("last_step", {"title": show["title"] if read is None else read["title"]})
+            return
+        index = max(index, 0)
+        state["step"] = index
+        self._save_state(state)
+        self._show_step(show, index, lang if read else state["source"])
+        if read is None:
+            self.speak_dialog("step_on_screen", {"number": index + 1, "total": total})
+        else:
+            line = step_line(read, index, lang)
+            if index == total - 1:
+                line = f"{line} {text(lang, 'that_was_the_last.dialog')}"
+            self.speak(line)
+
+    def _ingredients(self):
+        cooking = self._cooking()
+        if cooking is None:
+            self.speak_dialog("not_cooking")
+            return
+        state, read, show = cooking
+        self._save_state(state)
+        self._show_ingredients(show, state["lang"] if read else state["source"])
+        if read is None:
+            self.speak(text(state["lang"], f"{ONLY_IN[state['source']]}.dialog",
+                            title=title_in(state["source"], state["key"], state["lang"])))
+        else:
+            self.speak(text(state["lang"], "need.dialog", title=read["title"],
+                            ingredients=", ".join(read["ingredients"])))
+
+    def _where(self):
+        cooking = self._cooking()
+        if cooking is None:
+            self.speak_dialog("not_cooking")
+            return
+        state, read, show = cooking
+        title = read["title"] if read else title_in(state["source"], state["key"], state["lang"])
+        self.speak_dialog("where", {"title": title, "number": state["step"] + 1,
+                                    "total": len(show["steps"])})
+        self._go(0)
+
+    # -- asking for a recipe --------------------------------------------
 
     def can_answer(self, message):
-        """Pre-check for the fallback 'ping': True only when the sentence
-        asks how to make a dish this skill has a recipe for (issue #5).
-
-        It used to say yes whenever a translator was configured, for any
-        sentence at all, so the fallback stage handed this skill "set
-        intercom name to living room" and "can you see my Sony TV" - and
-        they got no answer. The native lookup is an index lookup (plus a
-        fuzzy match), fast enough for the ping. Translated lookups can
-        block for ~40 s loading a model and stay with Common Query."""
+        """The fallback's ping: yes only when the sentence asks for a dish
+        this skill has a recipe for (issue #5: it once said yes to
+        everything). The title index makes this quick in every language."""
         utterances = message.data.get("utterances") or []
         if not utterances:
             return False
-        lang = message.data.get("lang", self.lang).lower()
-        return lang in RECIPE_LANGS and lookup_recipe(utterances[0], lang) is not None
+        return find(utterances[0], message.data.get("lang", self.lang)) is not None
 
-    @common_query()
+    def _cq_selected(self, phrase, answer, lang):
+        """Common Query chose this skill's answer and reads it (the
+        ingredients and step 1): start cooking along from there."""
+        found = find(phrase, lang)
+        if found is None:
+            return
+        lang = norm_lang(lang)
+        read, show, _ = prepare(*found, lang)
+        self._recipe = ((*found, lang), read, show)
+        self._save_state({"source": found[0], "key": found[1], "lang": lang, "step": 0})
+        self._show_ingredients(show, lang if read else found[0])
+
+    @common_query(callback=_cq_selected)
     def handle_common_query(self, phrase, lang):
-        lang = lang.lower()
-        answer = get_recipe_answer(phrase, lang)
-        if answer is None:
+        found = find(phrase, lang)
+        if found is None:
             return None
-        # a recipe with exactly that title beats a general knowledge
-        # answer ("what do I need for carbonara" went to wolfie at 0.8)
-        return answer, (1.0 if is_exact_recipe(phrase, lang) else 0.8)
+        read, _, notice = prepare(*found, lang)
+        if read is None:
+            return f"{notice} {text(norm_lang(lang), 'how_to_go_on.dialog')}", 0.6
+        # a recipe with exactly that title beats a general knowledge answer
+        # ("what do I need for carbonara" went to wolfie at 0.8)
+        return opening(read, lang), (1.0 if is_exact(phrase, lang) else 0.8)
 
     @intent_handler("recipe.intent")
     def handle_recipe(self, message):
-        """"Recipe for X", "how do I bake X": unambiguous, so this skill's own
-        intent (issue #5: common query and the fallback come too late, and
-        other skills answered first)."""
-        lang = (message.data.get("lang") or self.lang).lower()
+        """"Recipe for X", "how do I bake X": unambiguous, so the skill's
+        own intent (issue #5: common query and the fallback came too late)."""
+        lang = norm_lang(message.data.get("lang") or self.lang)
         dish = (message.data.get("dish") or "").strip()
         if not dish:
             return
-        prefix = RECIPE_PREFIX.get(lang, RECIPE_PREFIX["en-us"])
-        answer = get_recipe_answer(prefix + dish, lang)
-        if answer is None:
+        found = resolve(dish, lang)
+        if found is None:
             self.speak_dialog("no_recipe", {"dish": dish})
             return
-        self.speak(answer)
+        self._start(*found, lang)
 
     @fallback_handler(priority=85)
     def handle_fallback(self, message):
-        """Priority 85 - same tier as wiki-offline: after
-        specific-domain skills, before the generic catch-all."""
+        """Priority 85, as ovos-skill-wiki-offline: after the skills for a
+        particular thing, before the general catch-alls."""
         utterances = message.data.get("utterances") or []
         if not utterances:
             return False
-        lang = message.data.get("lang", self.lang).lower()
-        answer = get_recipe_answer(utterances[0], lang)
-        if answer is None:
+        lang = message.data.get("lang", self.lang)
+        found = find(utterances[0], lang)
+        if found is None:
             return False
-        self.speak(answer)
+        self._start(*found, lang)
         return True
+
+    # -- the steps ------------------------------------------------------
+
+    @intent_handler("next_step.intent")
+    def handle_next_step(self, message):
+        self._go(+1)
+
+    @intent_handler("previous_step.intent")
+    def handle_previous_step(self, message):
+        self._go(-1)
+
+    @intent_handler("repeat_step.intent")
+    def handle_repeat_step(self, message):
+        self._go(0)
+
+    @intent_handler("ingredients.intent")
+    def handle_ingredients(self, message):
+        self._ingredients()
+
+    @intent_handler("where.intent")
+    def handle_where(self, message):
+        self._where()
+
+    # -- what can I make? ----------------------------------------------
+
+    @intent_handler("with_ingredients.intent")
+    def handle_with_ingredients(self, message):
+        """"I have chicken, peas and oranges - what can I make?" Up to three
+        recipes, shown numbered on the screen; the one chosen is cooked
+        along a step at a time, as if asked for by name."""
+        lang = norm_lang(message.data.get("lang") or self.lang)
+        said = (message.data.get("ingredients") or "").strip()
+        if not said:
+            return
+        known, unknown, found = suggest(said, lang)
+        if not known:
+            self.speak_dialog("unknown_ingredients", {"ingredients": said})
+            return
+        if not found:
+            self.speak_dialog("nothing_with", {"ingredients": said})
+            return
+        options = [title_in(source, key, lang) for source, key in found]
+        self._show(choices_card(said.capitalize(), text(lang, "heading_choices.dialog"), options),
+                   said.capitalize())
+        self.speak_dialog("you_can_make", {"ingredients": said}, wait=True)
+        chosen = self.ask_selection(options, "which_one")
+        if chosen is None:
+            return
+        self._start(*found[options.index(chosen)], lang)
+
+    def converse(self, message):
+        """Right after the skill spoke: a plain "next", "again", "back" or
+        "the ingredients" - the whole sentence, nothing more - goes on
+        with the recipe."""
+        utterances = message.data.get("utterances") or []
+        if not utterances or len(utterances[0].split()) > 4 or self._load_state() is None:
+            return False
+        utterance, lang = utterances[0], message.data.get("lang", self.lang)
+        for voc, act in (("next", lambda: self._go(+1)), ("previous", lambda: self._go(-1)),
+                         ("repeat", lambda: self._go(0)), ("ingredients", self._ingredients)):
+            if self.voc_match(utterance, voc, lang=lang, exact=True):
+                act()
+                return True
+        return False

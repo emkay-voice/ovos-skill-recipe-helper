@@ -1,23 +1,25 @@
 {
-  "skill_id": "ovos-skill-recipe-helper.andlo",
-  "source": "https://github.com/andlo/ovos-skill-recipe-helper",
+  "skill_id": "ovos-skill-recipe-helper.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-recipe-helper",
   "package_name": "ovos-skill-recipe-helper",
   "pip_spec": "ovos-skill-recipe-helper",
-  "license": "GPL-3.0-or-later",
-  "author": "andlo",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
   "name": "Receptenhulp",
-  "description": "Offline recepten uit het Wikibooks Kookboek. Engels, Deens en Duits zijn ingebouwd; andere talen worden beantwoord via offline vertaling op aanvraag. Geen internetverbinding nodig.",
+  "description": "Recepten uit de kookboeken van Wikibooks, stap voor stap voorgelezen en op het scherm getoond. Werkt offline.",
   "examples": [
-    "hoe maak ik pannenkoeken",
-    "wat heb ik nodig voor carbonara",
-    "hoeveel gram is 2 dl bloem"
+    "geef me een recept voor pannenkoeken",
+    "hoe maak ik carbonara",
+    "wat kan ik maken met kip en erwten",
+    "volgende stap",
+    "waar was ik"
   ],
   "tags": [
+    "emkay",
     "recepten",
     "koken",
     "eten",
-    "offline",
-    "naslagwerk"
+    "offline"
   ],
-  "icon": "https://raw.githubusercontent.com/andlo/ovos-skill-recipe-helper/main/icon.png"
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-recipe-helper/main/icon.png"
 }

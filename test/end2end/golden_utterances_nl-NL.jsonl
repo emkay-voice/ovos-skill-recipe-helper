@@ -1,0 +1,9 @@
+{"utterance": "recept voor pannenkoeken", "lang": "nl-NL", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "recipe"}
+{"utterance": "een recept voor pannenkoeken", "lang": "nl-NL", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "recipe"}
+{"utterance": "het recept voor pannenkoeken", "lang": "nl-NL", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "recipe"}
+{"utterance": "wat kan ik maken met kip en erwten", "lang": "nl-NL", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "with_ingredients"}
+{"utterance": "volgende stap", "lang": "nl-NL", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "next_step"}
+{"utterance": "vorige stap", "lang": "nl-NL", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "previous_step"}
+{"utterance": "herhaal de stap", "lang": "nl-NL", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "repeat_step"}
+{"utterance": "lees de ingrediënten nog eens", "lang": "nl-NL", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "ingredients"}
+{"utterance": "waar was ik", "lang": "nl-NL", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "where"}

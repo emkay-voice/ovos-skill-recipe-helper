@@ -1,0 +1,9 @@
+{"utterance": "oppskrift på pannekaker", "lang": "nb-NO", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "recipe"}
+{"utterance": "en oppskrift på pannekaker", "lang": "nb-NO", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "recipe"}
+{"utterance": "oppskriften på pannekaker", "lang": "nb-NO", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "recipe"}
+{"utterance": "hva kan jeg lage med kylling og erter", "lang": "nb-NO", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "with_ingredients"}
+{"utterance": "neste trinn", "lang": "nb-NO", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "next_step"}
+{"utterance": "forrige trinn", "lang": "nb-NO", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "previous_step"}
+{"utterance": "gjenta trinnet", "lang": "nb-NO", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "repeat_step"}
+{"utterance": "les ingrediensene igjen", "lang": "nb-NO", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "ingredients"}
+{"utterance": "hvor var jeg", "lang": "nb-NO", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "where"}

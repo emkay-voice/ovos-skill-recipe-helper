@@ -32,8 +32,7 @@
       "3",
       "2 tsk",
       "2 stænk aromatic bitters",
-      "2 tsk",
-      ""
+      "2 tsk"
     ],
     "steps": [
       "Mos kirsebær og honning sammen.",
@@ -827,12 +826,12 @@
       "rasp"
     ],
     "steps": [
-      "Først piskes sukker og smør i en skål. Herefter tilsættes æggeblommerne et af gangen. '''NB!''' Gem æggehviderne i en lille skål, de skal bruges senere!",
+      "Først piskes sukker og smør i en skål. Herefter tilsættes æggeblommerne et af gangen. NB! Gem æggehviderne i en lille skål, de skal bruges senere!",
       "Chokoladen smeltes og blandes med sukker og smør.",
       "Melet hældes i - dejen piskes sammen og piskeriset gøres rent.",
       "De rene piskeris bruges nu til at piske æggehviderne til en luftig, hvid masse, der forsigtigt blandes i resten af dejen.",
       "En tærteform smøres med smør/margarine og drysses med rasp.",
-      "Kagen bages ved 180<sup>o</sup>C i 20-25 minutter."
+      "Kagen bages ved 180°C i 20-25 minutter."
     ]
   },
   "WikiKogebogen/Citronfromage": {
@@ -1088,7 +1087,7 @@
   "WikiKogebogen/Flæskesteg": {
     "title": "Flæskesteg",
     "category": "Kødretter",
-    "servings": "Varieret efter størrelse;<br /> enkelt steg strækker vel til 2-8 personer",
+    "servings": "Varieret efter størrelse; enkelt steg strækker vel til 2-8 personer",
     "time": "ca. 2 timer",
     "difficulty": "3",
     "ingredients": [
@@ -1318,25 +1317,25 @@
     "difficulty": "3",
     "ingredients": [
       "Marinade",
-      "* 1 spsk sesamolie",
-      "* 1 spsk sojasauce",
-      "* 1 spsk revet ingefær",
-      "* 2 spsk brun farin",
+      "1 spsk sesamolie",
+      "1 spsk sojasauce",
+      "1 spsk revet ingefær",
+      "2 spsk brun farin",
       "Ret",
-      "* 300 g okseinderlår i strimler",
-      "* 3 spsk Jordnøddeolie",
-      "* 300 g jordnødder (om de er saltede, usaltede eller ristede gør ikke så meget)",
-      "* 3 spsk rød karrypasta (eller mere hvis du kan li det hot)",
-      "* 4 fed hvidløg",
-      "* 3 spsk friskrevet ingefær",
-      "* 200 g Champignon i skiver",
-      "* 1-2 dåser kokosmælk",
-      "* 2 spsk brun farin",
-      "* 2 spsk limesaft",
-      "* 1 spsk fiskesauce",
-      "* 3 løg",
+      "300 g okseinderlår i strimler",
+      "3 spsk Jordnøddeolie",
+      "300 g jordnødder (om de er saltede, usaltede eller ristede gør ikke så meget)",
+      "3 spsk rød karrypasta (eller mere hvis du kan li det hot)",
+      "4 fed hvidløg",
+      "3 spsk friskrevet ingefær",
+      "200 g Champignon i skiver",
+      "1-2 dåser kokosmælk",
+      "2 spsk brun farin",
+      "2 spsk limesaft",
+      "1 spsk fiskesauce",
+      "3 løg",
       "Pynt",
-      "* 3",
+      "3",
       "3 dl eller",
       "1 bundt frisk koriander"
     ],
@@ -3030,13 +3029,13 @@
     "ingredients": [
       "1 nakkefilet (1,8 - 2 kg)",
       "Marinade",
-      "*40 g farin",
-      "* 30 g mild paprika",
-      "* 10 g røget paprika",
-      "* 2 spsk. peber",
-      "* 2 spsk. salt",
-      "* 2 spsk. cayennepeber",
-      "* 2 tsk. sennepspulver"
+      "40 g farin",
+      "30 g mild paprika",
+      "10 g røget paprika",
+      "2 spsk. peber",
+      "2 spsk. salt",
+      "2 spsk. cayennepeber",
+      "2 tsk. sennepspulver"
     ],
     "steps": [
       "Da stegen skal trække i marinaden og derefter have 12 timer i ovnen skal der planlægges i god tid. Man kan enten sarte om morgenen eller lade den stå natten over ved en lidt lavere temperatur. Tiden styres efter stegetermometer.",
@@ -3303,7 +3302,7 @@
       "2 spsk tørret Rosmarin",
       "1 tsk tørret Oregano",
       "6 fed hvidløg",
-      "* ½ spsk salt",
+      "½ spsk salt",
       "friskkværnet peber"
     ],
     "steps": [
@@ -3332,7 +3331,7 @@
       "Rør ca. 150 g surdej og en håndfuld groft salt ud i 6½ dl vand. Tilsæt 300g groft rugmel og ½ kg rugkærner og rør grundigt i 10 minutter.",
       "Massen tildækkes med et fugtigt klæde og sættes til hævning i 24 timer. Klædet skal helst holdes konstant fugtigt.",
       "Næste dag tilsættes yderligere en 2,5 dl vand og 375 g rugmel. Dejen røres igen grundigt i 10 minutter. Dejen fyldes i 1 stor, smurt form, men formen må højst fyldes 3/4 op. Den dækkes med et vådt klæde og efterhæver i 5 timer.",
-      "Brødene overstænkes med vand, sættes i ovnen og bages ved 180&deg; i 2 timer.",
+      "Brødene overstænkes med vand, sættes i ovnen og bages ved 180° i 2 timer.",
       "Brødene tages ud af formene, ovnen slukkes, og brødene stilles til langsom afkøling i ovnen indtil næste dag.",
       "Brødene lægges uindpakket i køleskabet et par dage. Derefter pakkes de i plasticposer og opbevares samme sted i op til 3 uger."
     ]
@@ -3763,8 +3762,7 @@
       "200 g Champignon",
       "1 sjat brandy el cognac",
       "125 ml piskefløde",
-      "citronsaft",
-      ""
+      "citronsaft"
     ],
     "steps": [
       "Fjern fedt og sener fra mørbraden.",
@@ -3901,8 +3899,7 @@
       "2 stokke broccoli",
       "1 spsk Maizenamel",
       "2 spsk vand",
-      "25 g smør",
-      ""
+      "25 g smør"
     ],
     "steps": [
       "Bland soya, farin og sesamolie i en lille skål.",
@@ -3987,8 +3984,7 @@
       "2 spsk fiskesovs",
       "½ lime (saften)",
       "200 g champignon",
-      "olie",
-      ""
+      "olie"
     ],
     "steps": [
       "Kyllingen skæres i strimler",

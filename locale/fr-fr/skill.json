@@ -1,23 +1,25 @@
 {
-  "skill_id": "ovos-skill-recipe-helper.andlo",
-  "source": "https://github.com/andlo/ovos-skill-recipe-helper",
+  "skill_id": "ovos-skill-recipe-helper.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-recipe-helper",
   "package_name": "ovos-skill-recipe-helper",
   "pip_spec": "ovos-skill-recipe-helper",
-  "license": "GPL-3.0-or-later",
-  "author": "andlo",
-  "name": "Assistant de recettes",
-  "description": "Recettes hors ligne issues du Livre de cuisine Wikibooks. L'anglais, le danois et l'allemand sont intégrés ; les autres langues passent par une traduction hors ligne à la demande. Aucune connexion internet requise.",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Aide-recettes",
+  "description": "Des recettes des livres de cuisine de Wikibooks, lues étape par étape et affichées à l'écran. Fonctionne hors ligne.",
   "examples": [
-    "comment faire des crêpes",
-    "de quoi ai-je besoin pour une carbonara",
-    "combien de grammes fait 2 dl de farine"
+    "donne-moi une recette de crêpes",
+    "comment faire une carbonara",
+    "que puis-je faire avec poulet et petits pois",
+    "étape suivante",
+    "où en étais-je"
   ],
   "tags": [
+    "emkay",
     "recettes",
     "cuisine",
     "nourriture",
-    "hors ligne",
-    "référence"
+    "hors ligne"
   ],
-  "icon": "https://raw.githubusercontent.com/andlo/ovos-skill-recipe-helper/main/icon.png"
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-recipe-helper/main/icon.png"
 }

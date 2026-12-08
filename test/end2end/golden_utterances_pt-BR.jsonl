@@ -1,0 +1,9 @@
+{"utterance": "receita de panqueca", "lang": "pt-BR", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "recipe"}
+{"utterance": "uma receita de panqueca", "lang": "pt-BR", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "recipe"}
+{"utterance": "a receita de panqueca", "lang": "pt-BR", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "recipe"}
+{"utterance": "o que eu posso fazer com frango e ervilhas", "lang": "pt-BR", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "with_ingredients"}
+{"utterance": "próximo passo", "lang": "pt-BR", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "next_step"}
+{"utterance": "passo anterior", "lang": "pt-BR", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "previous_step"}
+{"utterance": "repete o passo", "lang": "pt-BR", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "repeat_step"}
+{"utterance": "lê os ingredientes de novo", "lang": "pt-BR", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "ingredients"}
+{"utterance": "onde eu estava", "lang": "pt-BR", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "where"}

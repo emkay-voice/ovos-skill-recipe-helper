@@ -1,42 +1,38 @@
 # Data credits and licensing
 
-## Source
+## The recipes
 
-**Wikibooks Cookbook** and each language's own cookbook-equivalent -
-all live under the Wikibooks family (`{lang}.wikibooks.org`), same
-MediaWiki platform and CC BY-SA 4.0 license family as Wikipedia
-itself. See README.md "Sourcing" and "Multi-language" for the full
-per-language survey (root pages, page counts, structural notes),
-gathered via live `action=parse`/`action=query` MediaWiki API calls
-on 2026-08-21.
+From each language's own Wikibooks cookbook, fetched with the MediaWiki API
+by `data/build_data.py` in August 2026:
 
-Root pages surveyed:
+| Cookbook | Root page | Recipes |
+|---|---|---|
+| English (`en-us`) | [Cookbook:Table of Contents](https://en.wikibooks.org/wiki/Cookbook:Table_of_Contents) | about 3,100 |
+| German (`de-de`) | [Kochbuch](https://de.wikibooks.org/wiki/Kochbuch) | about 340 |
+| Danish (`da-dk`) | [Wikimedia Kogebogen](https://da.wikibooks.org/wiki/Wikimedia_Kogebogen) | about 150 |
 
-| Lang | Root page |
-|---|---|
-| en-us | `en.wikibooks.org/wiki/Cookbook:Table_of_Contents` |
-| de-de | `de.wikibooks.org/wiki/Kochbuch` |
-| da-dk | `da.wikibooks.org/wiki/Wikimedia_Kogebogen` |
-| nl-nl | `nl.wikibooks.org/wiki/Kookboek` |
-| fr-fr | `fr.wikibooks.org/wiki/Livre_de_cuisine` |
-| es-es | `es.wikibooks.org/wiki/Artes_culinarias` |
-| pt-pt | `pt.wikibooks.org/wiki/Livro_de_receitas` |
-| it-it | `it.wikibooks.org/wiki/Libro_di_cucina` |
+Wikibooks page text is licensed **CC BY-SA 4.0**. The recipes in
+`data/recipes_<lang>.json` are taken from those pages (markup removed), and
+the translated titles in `data/titles_<lang>.json` are derived from them:
+content from Wikibooks, © Wikibooks contributors, CC BY-SA 4.0. Each recipe's
+key (`Cookbook:Bobotie`, `Kochbuch/ Apfelstrudel`, `WikiKogebogen/...`) is the
+title of its page on that Wikibooks, so its history and authors can be found
+there.
 
-## License
+The data is a snapshot from when it was built, not kept in step with
+Wikibooks' later edits.
 
-Wikibooks page text is **CC BY-SA 4.0**. Once `data/build_data.py`
-exists and bundles extracted recipe data (title, ingredients, steps),
-this file needs the same attribution treatment as
-`ovos-skill-wiki-offline`'s CREDITS.md: content sourced from
-Wikibooks, © Wikibooks contributors, CC BY-SA 4.0 - not yet done
-here since no data is bundled yet.
+## The translated titles
 
-This does NOT extend to the skill's own code, which remains
-GPL-3.0-or-later per `LICENSE`.
+Machine translated with Helsinki-NLP's [OPUS-MT](https://huggingface.co/Helsinki-NLP)
+models (Apache-2.0 or CC BY 4.0) by `data/translate_titles.py`.
 
-## Snapshot, not a live mirror (planned, once build_data.py exists)
+## The ingredient names
 
-Same pattern as wiki-offline: each `data/recipes_<lang>.json` will be
-a one-time snapshot from when `data/build_data.py <lang>` was run,
-not automatically kept in sync with Wikibooks' ongoing edits.
+From [Wikidata](https://www.wikidata.org), CC0: the labels and aliases of the
+items `data/build_ingredients.py` names, plus a few kitchen words added by
+hand in that file.
+
+## The code
+
+Apache-2.0, see `LICENSE`. That does not extend to the data above.

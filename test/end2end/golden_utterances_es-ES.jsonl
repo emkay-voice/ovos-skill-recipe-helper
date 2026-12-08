@@ -1,0 +1,9 @@
+{"utterance": "receta de tortitas", "lang": "es-ES", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "recipe"}
+{"utterance": "una receta de tortitas", "lang": "es-ES", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "recipe"}
+{"utterance": "la receta de tortitas", "lang": "es-ES", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "recipe"}
+{"utterance": "qué puedo hacer con pollo y guisantes", "lang": "es-ES", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "with_ingredients"}
+{"utterance": "siguiente paso", "lang": "es-ES", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "next_step"}
+{"utterance": "paso anterior", "lang": "es-ES", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "previous_step"}
+{"utterance": "repite el paso", "lang": "es-ES", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "repeat_step"}
+{"utterance": "vuelve a leer los ingredientes", "lang": "es-ES", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "ingredients"}
+{"utterance": "dónde me quedé", "lang": "es-ES", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "where"}

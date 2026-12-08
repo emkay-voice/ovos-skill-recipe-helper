@@ -1,3 +1,9 @@
-{"utterance": "opskrift på banankage", "lang": "da-DK", "skill_id": "ovos-skill-recipe-helper.andlo", "intent_label": "recipe"}
-{"utterance": "en opskrift på blini", "lang": "da-DK", "skill_id": "ovos-skill-recipe-helper.andlo", "intent_label": "recipe"}
-{"utterance": "opskriften på bøf stroganoff", "lang": "da-DK", "skill_id": "ovos-skill-recipe-helper.andlo", "intent_label": "recipe"}
+{"utterance": "opskrift på pandekager", "lang": "da-DK", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "recipe"}
+{"utterance": "en opskrift på pandekager", "lang": "da-DK", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "recipe"}
+{"utterance": "opskriften på pandekager", "lang": "da-DK", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "recipe"}
+{"utterance": "hvad kan jeg lave med kylling og ærter", "lang": "da-DK", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "with_ingredients"}
+{"utterance": "næste trin", "lang": "da-DK", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "next_step"}
+{"utterance": "forrige trin", "lang": "da-DK", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "previous_step"}
+{"utterance": "gentag trinnet", "lang": "da-DK", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "repeat_step"}
+{"utterance": "læs ingredienserne igen", "lang": "da-DK", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "ingredients"}
+{"utterance": "hvor var jeg", "lang": "da-DK", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "where"}

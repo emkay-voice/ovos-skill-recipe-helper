@@ -1,25 +1,88 @@
-# Recipe Helper
+# <img src='icon.png' card_color='#D4483B' width='50' height='50' style='vertical-align:bottom'/> Recipe Helper
 
-An offline cookbook for [OpenVoiceOS](https://openvoiceos.org). Ask for a recipe and OVOS reads you the ingredients and the steps. The skill never goes online for this: the recipes ship with it, taken from the [Wikibooks Cookbook](https://en.wikibooks.org/wiki/Cookbook:Table_of_Contents).
+Recipes from the Wikibooks cookbooks, read aloud a step at a time and shown on
+the screen while you cook. It works offline: the recipes come with the skill.
+Made for [Emkay](https://emkay.ai), works on any OpenVoiceOS.
 
-That makes it handy in the kitchen of a device with no internet at all.
+[![Build](https://github.com/emkay-voice/ovos-skill-recipe-helper/actions/workflows/publish.yml/badge.svg)](https://github.com/emkay-voice/ovos-skill-recipe-helper/actions/workflows/publish.yml)
+[![PyPI version](https://img.shields.io/pypi/v/ovos-skill-recipe-helper.svg)](https://pypi.org/project/ovos-skill-recipe-helper/)
 
 ## Examples
 
 - "Give me a recipe for pancakes"
-- "How do I cook risotto?"
-- "Opskrift på banankage"
-- "Gib mir ein Rezept für Apfelkuchen"
+- "How do I make carbonara?"
+- "What can I make with chicken, peas and oranges?"
+- "Next step" · "Repeat the step" · "Previous step" · "Read the ingredients again"
+- "Where was I?" · "Continue the recipe"
+- "Opskrift på banankage" · "Wie mache ich Pfannkuchen?" · "Recette de bobotie"
 
-## Recipes included
+## Cooking along
 
-| Language | Recipes | Source |
-|---|---|---|
-| English (en-us) | about 3,100 | en.wikibooks.org Cookbook |
-| German (de-de) | about 340 | de.wikibooks.org Kochbuch |
-| Danish (da-dk) | about 150 | da.wikibooks.org WikiKogebogen |
+The skill reads what you need, then step 1, and waits. Say **"next step"**
+when you are ready for the next one. Right after it has spoken, a plain
+"next", "again" or "back" does too.
 
-Other languages (es, fr, it, nl, pt) work if a translate plugin is configured, for example `ovos-translate-plugin-nllb`, which runs locally. The skill translates the question to English, finds the recipe there and translates the answer back. Only the recipe you asked for is translated.
+Where you are is kept on the device for 12 hours, also through a restart. Put
+the cake in the oven, play a game or some music, and come back with "where
+was I?" or "next step".
+
+On a screen, the ingredients are shown as a card, then each step big enough
+to read from across the kitchen.
+
+## What can I make?
+
+Tell it what you have – "I have chicken, peas and oranges, what can I make?" –
+and it suggests up to three recipes that use most of it, shown numbered on the
+screen. Pick one ("the second one") and it is cooked along like any other.
+
+It knows about 140 common ingredients by name in every language below. The
+names come from [Wikidata](https://www.wikidata.org), so "ærter" is peas in
+Danish because people wrote so, not because a machine guessed.
+
+## Languages
+
+There are three cookbooks: English (about 3,100 recipes), German (about 340)
+and Danish (about 150). Every recipe can be found in every language Emkay
+speaks:
+
+`ca-ES da-DK de-DE en-US es-ES eu-ES fr-FR gl-ES it-IT nb-NO nl-NL pt-BR pt-PT sv-SE`
+
+- Each recipe's **title** is translated ahead of time into each language, so
+  "recette de bobotie" finds the English Bobotie. The titles are machine
+  translated ([OPUS-MT](https://huggingface.co/Helsinki-NLP)) – better than
+  nothing, but some are odd, and a few are wrong. Your own language's
+  cookbook is always searched first.
+- A recipe in **your language's cookbook** is read to you as it is.
+- A recipe from **another cookbook** is translated when you ask for it, if the
+  device has a translation plugin (for example `ovos-translate-plugin-nllb`).
+  Without one – as in Emkay, in a browser – the skill tells you it only has the
+  recipe in English (or German, Danish) and shows it on the screen, and you can
+  still step through it there.
+
+The Swedish and Norwegian texts are machine translated and only loosely read
+through by a native Danish speaker. Corrections are very welcome.
+
+## Settings
+
+None. Where you are in a recipe is kept in the skill's own folder
+(`cooking.json`).
+
+## How it works
+
+- **Finding a recipe**: its own intent ("recipe for X"), Common Query (other
+  ways of asking, weighed against other knowledge skills) and a low-priority
+  fallback. All three only answer when a recipe matches, so other sentences
+  pass through untouched.
+- **The data**: `data/recipes_<lang>.json` (the cookbooks),
+  `data/titles.json` and `data/titles_<lang>.json` (the titles, and the
+  titles translated), `data/ingredients.json` and
+  `data/ingredient_index.json` (ingredient names and which recipes use them).
+  The big cookbooks are only loaded when a recipe is read.
+- Unit conversion inside a recipe ("how many grams is 2 dl of flour") is
+  [ovos-skill-convert](https://github.com/emkay-voice/ovos-skill-convert)'s.
+
+How the data is made, and why it is made that way, is in
+[DEVELOPMENT.md](DEVELOPMENT.md).
 
 ## Install
 
@@ -27,20 +90,18 @@ Other languages (es, fr, it, nl, pt) work if a translate plugin is configured, f
 pip install ovos-skill-recipe-helper
 ```
 
-## How it answers
+## Category
 
-- **"recipe for X"** sentences go to the skill's own intent.
-- Other recipe questions are answered through Common Query and a low-priority fallback.
-- Both only answer when a real recipe matches, so other sentences pass through untouched.
+**Daily**
 
-## Credits
+## Tags
 
-The recipes are from Wikibooks, licensed CC BY-SA 4.0. See [CREDITS.md](CREDITS.md).
+#recipes #cooking #food #offline #wikibooks
 
-Design notes, data-pipeline details and the reasoning behind the choices are in [DEVELOPMENT.md](DEVELOPMENT.md). To rebuild the data, run `data/build_data.py`.
+## License
 
-## Planned
+Apache-2.0. Made by [emkay-voice](https://github.com/emkay-voice), maintained by Andreas Lorensen.
 
-- Search by ingredient (#1)
-- A step-by-step walkthrough ("next step") (#2)
-- An MCP extra (#3)
+The recipes are from the Wikibooks cookbooks, © Wikibooks contributors,
+CC BY-SA 4.0; the translated titles are derived from them under the same
+license. The ingredient names are from Wikidata (CC0). See [CREDITS.md](CREDITS.md).

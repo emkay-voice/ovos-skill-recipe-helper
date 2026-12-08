@@ -1,0 +1,25 @@
+{
+  "skill_id": "ovos-skill-recipe-helper.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-recipe-helper",
+  "package_name": "ovos-skill-recipe-helper",
+  "pip_spec": "ovos-skill-recipe-helper",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Recepthjälpen",
+  "description": "Recept från Wikibooks kokböcker, upplästa ett steg i taget och visade på skärmen. Fungerar utan internet.",
+  "examples": [
+    "ge mig ett recept på pannkakor",
+    "hur gör jag carbonara",
+    "vad kan jag laga med kyckling och ärtor",
+    "nästa steg",
+    "var var jag"
+  ],
+  "tags": [
+    "emkay",
+    "recept",
+    "matlagning",
+    "mat",
+    "offline"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-recipe-helper/main/icon.png"
+}

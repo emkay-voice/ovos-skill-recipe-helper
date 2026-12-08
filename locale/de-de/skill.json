@@ -1,23 +1,25 @@
 {
-  "skill_id": "ovos-skill-recipe-helper.andlo",
-  "source": "https://github.com/andlo/ovos-skill-recipe-helper",
+  "skill_id": "ovos-skill-recipe-helper.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-recipe-helper",
   "package_name": "ovos-skill-recipe-helper",
   "pip_spec": "ovos-skill-recipe-helper",
-  "license": "GPL-3.0-or-later",
-  "author": "andlo",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
   "name": "Rezepthelfer",
-  "description": "Offline-Rezepte aus dem Wikibooks-Kochbuch. Englisch, Dänisch und Deutsch sind eingebaut; andere Sprachen werden per Offline-Übersetzung beantwortet. Keine Internetverbindung nötig.",
+  "description": "Rezepte aus den Wikibooks-Kochbüchern, Schritt für Schritt vorgelesen und auf dem Bildschirm gezeigt. Funktioniert offline.",
   "examples": [
-    "wie mache ich Pfannkuchen",
-    "was brauche ich für Carbonara",
-    "wie viel Gramm sind 2 dl Mehl"
+    "gib mir ein Rezept für Pfannkuchen",
+    "wie mache ich Carbonara",
+    "was kann ich mit hähnchen und erbsen machen",
+    "nächster Schritt",
+    "wo war ich"
   ],
   "tags": [
+    "emkay",
     "rezepte",
     "kochen",
     "essen",
-    "offline",
-    "nachschlagewerk"
+    "offline"
   ],
-  "icon": "https://raw.githubusercontent.com/andlo/ovos-skill-recipe-helper/main/icon.png"
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-recipe-helper/main/icon.png"
 }

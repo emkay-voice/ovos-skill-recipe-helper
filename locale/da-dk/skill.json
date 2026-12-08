@@ -1,23 +1,25 @@
 {
-  "skill_id": "ovos-skill-recipe-helper.andlo",
-  "source": "https://github.com/andlo/ovos-skill-recipe-helper",
+  "skill_id": "ovos-skill-recipe-helper.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-recipe-helper",
   "package_name": "ovos-skill-recipe-helper",
   "pip_spec": "ovos-skill-recipe-helper",
-  "license": "GPL-3.0-or-later",
-  "author": "andlo",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
   "name": "Opskriftshjælper",
-  "description": "Offline opskrifter fra Wikibooks' kogebøger. Engelsk, dansk og tysk er indbygget; andre sprog besvares via offline-oversættelse. Ingen internetforbindelse nødvendig.",
+  "description": "Opskrifter fra Wikibooks' kogebøger, læst højt et trin ad gangen og vist på skærmen. Virker uden internet.",
   "examples": [
-    "hvordan laver jeg pandekager",
-    "hvad skal jeg bruge til carbonara",
-    "hvor mange gram er 2 dl mel"
+    "giv mig en opskrift på pandekager",
+    "hvordan laver jeg carbonara",
+    "hvad kan jeg lave med kylling og ærter",
+    "næste trin",
+    "hvor var jeg"
   ],
   "tags": [
+    "emkay",
     "opskrifter",
     "madlavning",
     "mad",
-    "offline",
-    "opslag"
+    "offline"
   ],
-  "icon": "https://raw.githubusercontent.com/andlo/ovos-skill-recipe-helper/main/icon.png"
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-recipe-helper/main/icon.png"
 }

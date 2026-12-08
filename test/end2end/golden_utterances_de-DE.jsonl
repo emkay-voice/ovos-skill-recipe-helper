@@ -1,3 +1,9 @@
-{"utterance": "rezept für apfelkuchen", "lang": "de-DE", "skill_id": "ovos-skill-recipe-helper.andlo", "intent_label": "recipe"}
-{"utterance": "ein rezept für aioli", "lang": "de-DE", "skill_id": "ovos-skill-recipe-helper.andlo", "intent_label": "recipe"}
-{"utterance": "das rezept für bierbrot", "lang": "de-DE", "skill_id": "ovos-skill-recipe-helper.andlo", "intent_label": "recipe"}
+{"utterance": "rezept für pfannkuchen", "lang": "de-DE", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "recipe"}
+{"utterance": "ein rezept für pfannkuchen", "lang": "de-DE", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "recipe"}
+{"utterance": "das rezept für pfannkuchen", "lang": "de-DE", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "recipe"}
+{"utterance": "was kann ich mit hähnchen und erbsen machen", "lang": "de-DE", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "with_ingredients"}
+{"utterance": "nächster schritt", "lang": "de-DE", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "next_step"}
+{"utterance": "vorheriger schritt", "lang": "de-DE", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "previous_step"}
+{"utterance": "wiederhole den schritt", "lang": "de-DE", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "repeat_step"}
+{"utterance": "lies die zutaten noch einmal", "lang": "de-DE", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "ingredients"}
+{"utterance": "wo war ich", "lang": "de-DE", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "where"}

@@ -1,23 +1,25 @@
 {
-  "skill_id": "ovos-skill-recipe-helper.andlo",
-  "source": "https://github.com/andlo/ovos-skill-recipe-helper",
+  "skill_id": "ovos-skill-recipe-helper.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-recipe-helper",
   "package_name": "ovos-skill-recipe-helper",
   "pip_spec": "ovos-skill-recipe-helper",
-  "license": "GPL-3.0-or-later",
-  "author": "andlo",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
   "name": "Ayudante de recetas",
-  "description": "Recetas sin conexión de Artes culinarias en Wikibooks. Inglés, danés y alemán vienen incluidos; los demás idiomas se responden mediante traducción sin conexión. No requiere internet.",
+  "description": "Recetas de los libros de cocina de Wikibooks, leídas paso a paso y mostradas en la pantalla. Funciona sin conexión.",
   "examples": [
-    "cómo hago panqueques",
-    "qué necesito para una carbonara",
-    "cuántos gramos son 2 dl de harina"
+    "dame una receta de tortitas",
+    "cómo se hace la carbonara",
+    "qué puedo hacer con pollo y guisantes",
+    "siguiente paso",
+    "dónde me quedé"
   ],
   "tags": [
+    "emkay",
     "recetas",
     "cocina",
     "comida",
-    "sin conexión",
-    "referencia"
+    "sin conexión"
   ],
-  "icon": "https://raw.githubusercontent.com/andlo/ovos-skill-recipe-helper/main/icon.png"
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-recipe-helper/main/icon.png"
 }

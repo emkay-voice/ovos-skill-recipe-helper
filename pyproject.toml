@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ovos-skill-recipe-helper"
+version = "0.2.0a1"
+description = "Offline recipes from the Wikibooks cookbooks, read aloud a step at a time and shown on screen. Made for Emkay, works on any OpenVoiceOS."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [{name = "emkay-voice"}]
+maintainers = [{name = "Andreas Lorensen"}]
+requires-python = ">=3.10"
+keywords = ["ovos", "openvoiceos", "skill", "emkay", "recipes", "cooking", "food", "wikibooks", "offline"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: Apache Software License",
+    "Intended Audience :: End Users/Desktop",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+dependencies = [
+    "ovos-workshop>=0.0.15,<10.0.0",
+    "ovos-utils",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/emkay-voice/ovos-skill-recipe-helper"
+Issues = "https://github.com/emkay-voice/ovos-skill-recipe-helper/issues"
+Emkay = "https://github.com/emkay-voice/emkay"
+Icon = "https://raw.githubusercontent.com/emkay-voice/ovos-skill-recipe-helper/main/icon.png"
+
+[project.entry-points."opm.skill"]
+"ovos-skill-recipe-helper.emkay-voice" = "ovos_skill_recipe_helper:RecipeHelper"
+
+[tool.setuptools]
+packages = ["ovos_skill_recipe_helper"]
+
+[tool.setuptools.package-dir]
+ovos_skill_recipe_helper = ""
+
+[tool.setuptools.package-data]
+ovos_skill_recipe_helper = ["locale/**/*", "data/*.json", "*.png", "*.svg"]

@@ -1,0 +1,25 @@
+{
+  "skill_id": "ovos-skill-recipe-helper.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-recipe-helper",
+  "package_name": "ovos-skill-recipe-helper",
+  "pip_spec": "ovos-skill-recipe-helper",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Ajudante de receitas",
+  "description": "Receitas dos livros de culinária do Wikibooks, lidas passo a passo e mostradas na tela. Funciona sem internet.",
+  "examples": [
+    "me dá uma receita de panqueca",
+    "como se faz carbonara",
+    "o que eu posso fazer com frango e ervilhas",
+    "próximo passo",
+    "onde eu estava"
+  ],
+  "tags": [
+    "emkay",
+    "receitas",
+    "culinária",
+    "comida",
+    "sem internet"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-recipe-helper/main/icon.png"
+}

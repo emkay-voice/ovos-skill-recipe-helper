@@ -1,0 +1,9 @@
+{"utterance": "ricetta per le crêpe", "lang": "it-IT", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "recipe"}
+{"utterance": "ricetta di le crêpe", "lang": "it-IT", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "recipe"}
+{"utterance": "una ricetta per le crêpe", "lang": "it-IT", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "recipe"}
+{"utterance": "cosa posso fare con pollo e piselli", "lang": "it-IT", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "with_ingredients"}
+{"utterance": "passo successivo", "lang": "it-IT", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "next_step"}
+{"utterance": "passo precedente", "lang": "it-IT", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "previous_step"}
+{"utterance": "ripeti il passo", "lang": "it-IT", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "repeat_step"}
+{"utterance": "rileggi gli ingredienti", "lang": "it-IT", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "ingredients"}
+{"utterance": "dove ero rimasto", "lang": "it-IT", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "where"}

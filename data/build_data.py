@@ -6,11 +6,10 @@ equivalent, parses the per-language recipe infobox template plus
 Ingredients/Steps sections into a common structured shape, and writes
 data/recipes_<lang>.json.
 
-Only the three native/bundled-data languages are covered here -
-en-us, da-dk, de-de (see README.md "Multi-language" for why those
-three specifically). Any other language falls back to on-demand
-runtime translation at answer time - same Path A/Path B pattern as
-ovos-skill-wiki-offline - and has no build step here at all.
+Only the three cookbooks the skill ships are covered here - en-us,
+da-dk, de-de (see DEVELOPMENT.md for why). Every other language finds
+these recipes through their titles, translated ahead of time by
+translate_titles.py.
 
 Per-language DISCOVERY differs (see README.md "Multi-language"
 table, verified live 2026-08-21):
@@ -50,6 +49,7 @@ between page fetches) with retry-on-429 backoff and incremental
 checkpointing every 50 recipes, so an interruption doesn't lose
 progress. Safe to re-run - resumes from whatever's already saved.
 """
+import html
 import json
 import re
 import sys
@@ -65,7 +65,10 @@ CHECKPOINT_EVERY = 50
 
 
 def make_headers():
-    return {"User-Agent": "ovos-skill-recipe-helper data pipeline (contact: andlo@outlook.dk)"}
+    # Wikimedia asks for a way to reach whoever runs a script; the repo's
+    # issues are that place
+    return {"User-Agent": "ovos-skill-recipe-helper data pipeline "
+                          "(https://github.com/emkay-voice/ovos-skill-recipe-helper/issues)"}
 
 
 def log(progress_file, msg):
@@ -203,13 +206,50 @@ COLON_RE = re.compile(r"^:\s*(.+)$", re.MULTILINE)
 WIKILINK_STRIP_RE = re.compile(r"\[\[(?:[^|\]]*\|)?([^\]]+)\]\]")
 
 
+FILE_LINK_RE = re.compile(r"\[\[(?:File|Image|Datei|Bild|Fil|Billede):(?:[^\[\]]|\[\[[^\]]*\]\])*\]\]",
+                          re.IGNORECASE)
+REF_RE = re.compile(r"<ref[^>]*/>|<ref[^>]*>.*?</ref>", re.DOTALL | re.IGNORECASE)
+# what is left of a picture once its [[File:...]] lost the brackets:
+# "thumb|A caption" in front of the line's own text
+PICTURE_LEFTOVER_RE = re.compile(r"^(?:(?:thumb|mini|miniatur|right|left|center|\d+px)\|)+[^']*")
+PICTURE_TAIL_RE = re.compile(r"thumb\|[^|]*(?:\|\d+(?:x\d+)?px)?$")
+TAG_RE = re.compile(r"</?[a-z][^>]*>", re.IGNORECASE)
+
+
 def _clean_wikitext_line(text):
     """Strips [[wikilinks]] down to display text and collapses
     leftover whitespace - shared by every language's ingredient/step
-    line cleanup."""
+    line cleanup. Also drops what is only markup when a line is read
+    aloud or shown: pictures, <ref> footnotes, '''bold''' and
+    ''italics'', HTML tags and entities (&nbsp;, &deg;)."""
+    text = FILE_LINK_RE.sub("", text)
+    text = REF_RE.sub("", text)
     text = WIKILINK_STRIP_RE.sub(r"\1", text)
     text = re.sub(r"\{\{[^{}]*\}\}", "", text)  # strip stray templates
+    text = re.sub(r"\{\{[^{}]*$", "", text)       # a template cut off by the line's end
+    text = PICTURE_LEFTOVER_RE.sub("", text.strip())
+    text = PICTURE_TAIL_RE.sub("", text)
+    text = re.sub(r"^[#*:]+\s*", "", text)        # a nested list's own marker
+    text = re.sub(r"<sup>\s*o\s*</sup>", "°", text, flags=re.IGNORECASE)
+    text = TAG_RE.sub("", text)
+    text = text.replace("'''", "").replace("''", "")
+    text = html.unescape(text).replace("\xa0", " ")
     return " ".join(text.split())
+
+
+def clean_recipes(recipes):
+    """Runs _clean_wikitext_line over an already built recipes file
+    again (the cleaning above got better after the data was built),
+    dropping lines that end up empty - so nothing has to be fetched
+    from Wikibooks anew. Usage: python3 build_data.py --clean"""
+    for recipe in recipes.values():
+        recipe["title"] = _clean_wikitext_line(recipe["title"])
+        for field in ("servings", "time"):
+            if recipe.get(field):
+                recipe[field] = _clean_wikitext_line(recipe[field]) or None
+        for field in ("ingredients", "steps"):
+            recipe[field] = [line for line in map(_clean_wikitext_line, recipe[field]) if line]
+    return recipes
 
 
 def _extract_fields(infobox_body):
@@ -497,6 +537,15 @@ def build_recipes(lang, progress_file, recipes_file, candidates_file):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--clean"]:
+        for lang in LANG_CONFIGS:
+            path = OUTPUT_DIR / f"recipes_{lang}.json"
+            with open(path, encoding="utf-8") as f:
+                cleaned = clean_recipes(json.load(f))
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump(cleaned, f, ensure_ascii=False, indent=2)
+            print(f"[{lang}] cleaned {len(cleaned)} recipes")
+        sys.exit(0)
     if len(sys.argv) != 2 or sys.argv[1] not in LANG_CONFIGS:
         print(f"Usage: python3 build_data.py <lang-code>")
         print(f"Available: {list(LANG_CONFIGS.keys())}")

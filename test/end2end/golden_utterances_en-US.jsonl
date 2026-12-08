@@ -1,3 +1,9 @@
-{"utterance": "recipe for pancakes", "lang": "en-US", "skill_id": "ovos-skill-recipe-helper.andlo", "intent_label": "recipe"}
-{"utterance": "a recipe for risotto", "lang": "en-US", "skill_id": "ovos-skill-recipe-helper.andlo", "intent_label": "recipe"}
-{"utterance": "the recipe for bobotie", "lang": "en-US", "skill_id": "ovos-skill-recipe-helper.andlo", "intent_label": "recipe"}
+{"utterance": "recipe for pancakes", "lang": "en-US", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "recipe"}
+{"utterance": "a recipe for pancakes", "lang": "en-US", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "recipe"}
+{"utterance": "the recipe for pancakes", "lang": "en-US", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "recipe"}
+{"utterance": "what can i make with chicken and peas", "lang": "en-US", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "with_ingredients"}
+{"utterance": "next step", "lang": "en-US", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "next_step"}
+{"utterance": "previous step", "lang": "en-US", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "previous_step"}
+{"utterance": "repeat the step", "lang": "en-US", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "repeat_step"}
+{"utterance": "read the ingredients again", "lang": "en-US", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "ingredients"}
+{"utterance": "where was i", "lang": "en-US", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "where"}

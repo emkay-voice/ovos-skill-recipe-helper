@@ -1,23 +1,25 @@
 {
-  "skill_id": "ovos-skill-recipe-helper.andlo",
-  "source": "https://github.com/andlo/ovos-skill-recipe-helper",
+  "skill_id": "ovos-skill-recipe-helper.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-recipe-helper",
   "package_name": "ovos-skill-recipe-helper",
   "pip_spec": "ovos-skill-recipe-helper",
-  "license": "GPL-3.0-or-later",
-  "author": "andlo",
-  "name": "Assistente di ricette",
-  "description": "Ricette offline dal Libro di cucina di Wikibooks. Inglese, danese e tedesco sono inclusi; le altre lingue vengono gestite tramite traduzione offline su richiesta. Non richiede connessione internet.",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Aiuto ricette",
+  "description": "Ricette dai ricettari di Wikibooks, lette passo dopo passo e mostrate sullo schermo. Funziona offline.",
   "examples": [
-    "come si fanno i pancake",
-    "cosa serve per una carbonara",
-    "quanti grammi sono 2 dl di farina"
+    "dammi una ricetta per le crêpe",
+    "come si fa la carbonara",
+    "cosa posso fare con pollo e piselli",
+    "passo successivo",
+    "dove ero rimasto"
   ],
   "tags": [
+    "emkay",
     "ricette",
     "cucina",
     "cibo",
-    "offline",
-    "riferimento"
+    "offline"
   ],
-  "icon": "https://raw.githubusercontent.com/andlo/ovos-skill-recipe-helper/main/icon.png"
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-recipe-helper/main/icon.png"
 }

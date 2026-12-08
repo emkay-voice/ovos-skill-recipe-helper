@@ -1,0 +1,25 @@
+{
+  "skill_id": "ovos-skill-recipe-helper.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-recipe-helper",
+  "package_name": "ovos-skill-recipe-helper",
+  "pip_spec": "ovos-skill-recipe-helper",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Errezeta laguntzailea",
+  "description": "Wikibooks-eko sukaldaritza liburuetako errezetak, urratsez urrats irakurriak eta pantailan erakutsiak. Konexiorik gabe dabil.",
+  "examples": [
+    "eman krepe errezeta bat",
+    "nola egiten da carbonara",
+    "zer egin dezaket oilaskoa eta ilarrak erabiliz",
+    "hurrengo urratsa",
+    "non nengoen"
+  ],
+  "tags": [
+    "emkay",
+    "errezetak",
+    "sukaldaritza",
+    "janaria",
+    "konexiorik gabe"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-recipe-helper/main/icon.png"
+}

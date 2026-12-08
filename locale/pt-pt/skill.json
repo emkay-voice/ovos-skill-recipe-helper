@@ -1,23 +1,25 @@
 {
-  "skill_id": "ovos-skill-recipe-helper.andlo",
-  "source": "https://github.com/andlo/ovos-skill-recipe-helper",
+  "skill_id": "ovos-skill-recipe-helper.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-recipe-helper",
   "package_name": "ovos-skill-recipe-helper",
   "pip_spec": "ovos-skill-recipe-helper",
-  "license": "GPL-3.0-or-later",
-  "author": "andlo",
-  "name": "Assistente de receitas",
-  "description": "Receitas offline do Livro de receitas da Wikibooks. Inglês, dinamarquês e alemão vêm incluídos; os outros idiomas são respondidos por tradução offline a pedido. Não requer internet.",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Ajudante de receitas",
+  "description": "Receitas dos livros de culinária do Wikibooks, lidas passo a passo e mostradas no ecrã. Funciona sem internet.",
   "examples": [
-    "como faço panquecas",
-    "o que preciso para uma carbonara",
-    "quantos gramas são 2 dl de farinha"
+    "dá-me uma receita de panquecas",
+    "como se faz carbonara",
+    "o que posso fazer com frango e ervilhas",
+    "próximo passo",
+    "onde é que eu estava"
   ],
   "tags": [
+    "emkay",
     "receitas",
     "culinária",
     "comida",
-    "offline",
-    "referência"
+    "sem internet"
   ],
-  "icon": "https://raw.githubusercontent.com/andlo/ovos-skill-recipe-helper/main/icon.png"
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-recipe-helper/main/icon.png"
 }

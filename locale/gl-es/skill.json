@@ -1,0 +1,25 @@
+{
+  "skill_id": "ovos-skill-recipe-helper.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-recipe-helper",
+  "package_name": "ovos-skill-recipe-helper",
+  "pip_spec": "ovos-skill-recipe-helper",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Axudante de receitas",
+  "description": "Receitas dos libros de cociña de Wikibooks, lidas paso a paso e amosadas na pantalla. Funciona sen conexión.",
+  "examples": [
+    "dáme unha receita de crepes",
+    "como se fai a carbonara",
+    "que podo facer con polo e chícharos",
+    "seguinte paso",
+    "onde me quedara"
+  ],
+  "tags": [
+    "emkay",
+    "receitas",
+    "cociña",
+    "comida",
+    "sen conexión"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-recipe-helper/main/icon.png"
+}

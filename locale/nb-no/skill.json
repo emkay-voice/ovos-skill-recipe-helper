@@ -1,0 +1,25 @@
+{
+  "skill_id": "ovos-skill-recipe-helper.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-recipe-helper",
+  "package_name": "ovos-skill-recipe-helper",
+  "pip_spec": "ovos-skill-recipe-helper",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Oppskriftshjelperen",
+  "description": "Oppskrifter fra Wikibooks' kokebøker, lest høyt ett trinn om gangen og vist på skjermen. Virker uten internett.",
+  "examples": [
+    "gi meg en oppskrift på pannekaker",
+    "hvordan lager jeg carbonara",
+    "hva kan jeg lage med kylling og erter",
+    "neste trinn",
+    "hvor var jeg"
+  ],
+  "tags": [
+    "emkay",
+    "oppskrifter",
+    "matlaging",
+    "mat",
+    "offline"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-recipe-helper/main/icon.png"
+}

@@ -1,0 +1,8460 @@
+{
+ "almond": {
+  "ca-es": [
+   "prunus dulcis",
+   "ametller",
+   "prunus amygdalus"
+  ],
+  "da-dk": [
+   "mandel",
+   "mandler"
+  ],
+  "de-de": [
+   "prunus dulcis",
+   "mandelbaum",
+   "mandel"
+  ],
+  "en-us": [
+   "prunus dulcis",
+   "almond tree",
+   "prunus amygdalus",
+   "almond"
+  ],
+  "es-es": [
+   "almendro",
+   "prunus dulcis",
+   "p. dulcis"
+  ],
+  "eu-es": [
+   "arbendolondo",
+   "almendrondo"
+  ],
+  "fr-fr": [
+   "amandier",
+   "prunus dulcis"
+  ],
+  "gl-es": [
+   "amendoeira",
+   "prunus dulcis"
+  ],
+  "it-it": [
+   "mandorlo",
+   "prunus dulcis"
+  ],
+  "nb-no": [
+   "mandel",
+   "prunus dulcis",
+   "almond",
+   "bittermandel",
+   "mandler"
+  ],
+  "nl-nl": [
+   "amandelboom",
+   "prunus dulcis"
+  ],
+  "pt-br": [
+   "amendoeira"
+  ],
+  "pt-pt": [
+   "amendoeira",
+   "amendoais",
+   "amêndoa",
+   "amendoa",
+   "prunus dulcis"
+  ],
+  "sv-se": [
+   "mandel",
+   "sötmandlar",
+   "sötmandel",
+   "mandlar",
+   "prunus dulcis",
+   "mandelträd"
+  ]
+ },
+ "apple": {
+  "ca-es": [
+   "poma",
+   "maçana",
+   "mançana"
+  ],
+  "da-dk": [
+   "æble"
+  ],
+  "de-de": [
+   "apfel"
+  ],
+  "en-us": [
+   "apple",
+   "apple fruit"
+  ],
+  "es-es": [
+   "manzana",
+   "manzanas"
+  ],
+  "eu-es": [
+   "sagar",
+   "sagarra",
+   "sagarrak"
+  ],
+  "fr-fr": [
+   "pomme"
+  ],
+  "gl-es": [
+   "mazá"
+  ],
+  "it-it": [
+   "mela",
+   "pomo"
+  ],
+  "nb-no": [
+   "eple",
+   "epler"
+  ],
+  "nl-nl": [
+   "appel",
+   "handappel",
+   "stoofappel"
+  ],
+  "pt-br": [
+   "maçã"
+  ],
+  "pt-pt": [
+   "maçã",
+   "maçãs"
+  ],
+  "sv-se": [
+   "äpple"
+  ]
+ },
+ "apricot": {
+  "ca-es": [
+   "albercoquer",
+   "aubercoquer",
+   "aubercoc",
+   "albercocs",
+   "armeniaca vulgaris",
+   "prunus armeniaca",
+   "albercoc",
+   "roig de rosselló"
+  ],
+  "da-dk": [
+   "abrikos"
+  ],
+  "de-de": [
+   "aprikose",
+   "aprikosenbaum",
+   "aprikosen",
+   "marillenbaum",
+   "prunus armeniaca",
+   "malete",
+   "marille",
+   "marillen",
+   "prunus armeniaca ‘nancy‘"
+  ],
+  "en-us": [
+   "prunus armeniaca",
+   "apricot",
+   "apricot tree"
+  ],
+  "es-es": [
+   "prunus armeniaca",
+   "armeniaca epirotica",
+   "damascos",
+   "pavio",
+   "alberge",
+   "alberjera",
+   "albaricoque temprano",
+   "albaricoque de nancy",
+   "cascabeliquero",
+   "armeniaca macrocarpa",
+   "damasco",
+   "alberchiguero",
+   "albarillo hereje",
+   "alvarillos",
+   "alberchigal",
+   "albaricoque de toro",
+   "albaricoque sevillano",
+   "piesco",
+   "alberjero",
+   "paviar",
+   "prunus amarella",
+   "piescu",
+   "coque",
+   "albercoqué",
+   "alberillo",
+   "prunus tiliifolia",
+   "albaricoque de hortelano",
+   "damasquillo",
+   "albaricoque albar",
+   "albarillo blanquillo",
+   "armeniaca bericoccia",
+   "albarcoque",
+   "albercoque",
+   "amasco",
+   "albarcoquero",
+   "albergero",
+   "albercoquero",
+   "albaricoque ojo blanco",
+   "albaricoque real",
+   "albaricoque",
+   "moniquis",
+   "piescal",
+   "alberje",
+   "abricoquero",
+   "albericoquero",
+   "albaricoque liso",
+   "albaricoquero",
+   "albarillo",
+   "mayero",
+   "armeniaca vulgaris",
+   "abercoquero",
+   "albaricoque castellano",
+   "abridor",
+   "bobos",
+   "albaricoque de toledo",
+   "pavío",
+   "albarillo damasco",
+   "abercoque",
+   "albercho",
+   "armeniaca armeniaca",
+   "pescal",
+   "albaricoque del patriarca",
+   "albérchigo"
+  ],
+  "eu-es": [
+   "abrikotondo",
+   "prunus armeniaca",
+   "abrikot",
+   "albertxiko",
+   "arbeletxeko"
+  ],
+  "fr-fr": [
+   "abricotier",
+   "prunus armeniaca"
+  ],
+  "gl-es": [
+   "albaricoqueiro",
+   "prunus armericana",
+   "prunus armeniaca"
+  ],
+  "it-it": [
+   "prunus armeniaca",
+   "albicocco"
+  ],
+  "nb-no": [
+   "aprikos",
+   "prunus armeniaca"
+  ],
+  "nl-nl": [
+   "abrikoos",
+   "prunus armeniaca",
+   "abrikozen"
+  ],
+  "pt-br": [
+   "damasqueiro"
+  ],
+  "pt-pt": [
+   "damasqueiro",
+   "albricoque",
+   "alperce",
+   "prunus armeniaca",
+   "damasco"
+  ],
+  "sv-se": [
+   "aprikos",
+   "prunus armeniaca"
+  ]
+ },
+ "asparagus": {
+  "ca-es": [
+   "espàrrec",
+   "asparagus officinalis"
+  ],
+  "da-dk": [
+   "almindelig asparges",
+   "asparagus officinalis"
+  ],
+  "de-de": [
+   "gemüsespargel",
+   "gemeiner spargel",
+   "asparagus officinalis",
+   "gewöhnlicher spargel",
+   "gemüse-spargel"
+  ],
+  "en-us": [
+   "asparagus officinalis",
+   "asparagus plant",
+   "sparrow grass",
+   "garden asparagus",
+   "wild asparagus",
+   "asparagus"
+  ],
+  "es-es": [
+   "asparagus officinalis"
+  ],
+  "eu-es": [
+   "zainzuri",
+   "asparagus officinalis"
+  ],
+  "fr-fr": [
+   "asperge",
+   "asparagus officinalis"
+  ],
+  "gl-es": [
+   "esparragueira",
+   "asparagus officinalis"
+  ],
+  "it-it": [
+   "asparagus officinalis",
+   "asparago",
+   "asparagio"
+  ],
+  "nb-no": [
+   "asparges",
+   "asparagus officinalis"
+  ],
+  "nl-nl": [
+   "asperge",
+   "asparagus officinalis"
+  ],
+  "pt-br": [
+   "aspargo",
+   "asparagus officinalis"
+  ],
+  "pt-pt": [
+   "espargo",
+   "asparagus officinalis"
+  ],
+  "sv-se": [
+   "sparris",
+   "asparagus officinalis"
+  ]
+ },
+ "avocado": {
+  "ca-es": [
+   "alvocat"
+  ],
+  "da-dk": [
+   "avokado"
+  ],
+  "de-de": [
+   "avocado"
+  ],
+  "en-us": [
+   "avocado",
+   "avocado pear",
+   "alligator pear",
+   "avocados",
+   "avocadoes"
+  ],
+  "es-es": [
+   "aguacate",
+   "palta"
+  ],
+  "eu-es": [
+   "ahuakate"
+  ],
+  "fr-fr": [
+   "avocat"
+  ],
+  "gl-es": [
+   "aguacate",
+   "abacate"
+  ],
+  "it-it": [
+   "avocado",
+   "persea americana"
+  ],
+  "nb-no": [
+   "avokado"
+  ],
+  "nl-nl": [
+   "avocado"
+  ],
+  "pt-br": [],
+  "pt-pt": [
+   "abacate"
+  ],
+  "sv-se": [
+   "avokado",
+   "avokadoträd"
+  ]
+ },
+ "bacon": {
+  "ca-es": [
+   "cansalada"
+  ],
+  "da-dk": [
+   "bacon"
+  ],
+  "de-de": [
+   "speck",
+   "schinkenspeck",
+   "bratspeck",
+   "frühstücksspeck",
+   "schweinespeck"
+  ],
+  "en-us": [
+   "bacon"
+  ],
+  "es-es": [
+   "panceta",
+   "tocino",
+   "bacón",
+   "beicon"
+  ],
+  "eu-es": [
+   "hirugihar",
+   "xingar"
+  ],
+  "fr-fr": [
+   "lard fumé",
+   "bardière",
+   "bacon"
+  ],
+  "gl-es": [
+   "touciño"
+  ],
+  "it-it": [
+   "bacon"
+  ],
+  "nb-no": [
+   "bacon"
+  ],
+  "nl-nl": [
+   "spek"
+  ],
+  "pt-br": [],
+  "pt-pt": [
+   "toucinho"
+  ],
+  "sv-se": [
+   "bacon"
+  ]
+ },
+ "banana": {
+  "ca-es": [
+   "banana"
+  ],
+  "da-dk": [
+   "banan"
+  ],
+  "de-de": [
+   "banane"
+  ],
+  "en-us": [
+   "banana",
+   "bananas",
+   "banana fruit"
+  ],
+  "es-es": [
+   "plátano",
+   "banana",
+   "banano",
+   "cambur",
+   "topocho",
+   "platano",
+   "guineo",
+   "gualele"
+  ],
+  "eu-es": [
+   "platano",
+   "banana"
+  ],
+  "fr-fr": [
+   "banane"
+  ],
+  "gl-es": [
+   "banana"
+  ],
+  "it-it": [
+   "banana",
+   "banane"
+  ],
+  "nb-no": [
+   "banan"
+  ],
+  "nl-nl": [
+   "banaan"
+  ],
+  "pt-br": [
+   "banana"
+  ],
+  "pt-pt": [
+   "banana"
+  ],
+  "sv-se": [
+   "banan"
+  ]
+ },
+ "barley": {
+  "ca-es": [
+   "ordi",
+   "hordeum vulgare"
+  ],
+  "da-dk": [
+   "almindelig byg",
+   "hordeum vulgare"
+  ],
+  "de-de": [
+   "gerste",
+   "gerstengras",
+   "gerstengraupen",
+   "hordeum vulgare",
+   "kultur-gerste",
+   "kulturgerste",
+   "sommergerste",
+   "wintergerste"
+  ],
+  "en-us": [
+   "hordeum vulgare",
+   "barley plant",
+   "barley"
+  ],
+  "es-es": [
+   "cebada",
+   "h. vulgare",
+   "hordeum vulgare"
+  ],
+  "eu-es": [
+   "garagar",
+   "hordeum vulgare"
+  ],
+  "fr-fr": [
+   "orge commune",
+   "hordeum vulgare"
+  ],
+  "gl-es": [
+   "cebada",
+   "hordeum vulgare"
+  ],
+  "it-it": [
+   "hordeum vulgare",
+   "orzo"
+  ],
+  "nb-no": [
+   "seksradsbygg",
+   "hordeum vulgare"
+  ],
+  "nl-nl": [
+   "gerst",
+   "hordeum vulgare"
+  ],
+  "pt-br": [
+   "cevada",
+   "hordeum vulgare"
+  ],
+  "pt-pt": [
+   "cevada",
+   "hordeum vulgare"
+  ],
+  "sv-se": [
+   "korn",
+   "hordeum vulgare"
+  ]
+ },
+ "basil": {
+  "ca-es": [
+   "alfàbrega",
+   "ocimum basilicum",
+   "basilicum polystachion"
+  ],
+  "da-dk": [
+   "basilikum",
+   "ocimum basilicum"
+  ],
+  "de-de": [
+   "basilikum",
+   "hirnkraut",
+   "basilienkraut",
+   "ocimum basilicum",
+   "basilie",
+   "königskraut"
+  ],
+  "en-us": [
+   "basil",
+   "ocimum basilicum"
+  ],
+  "es-es": [
+   "ocimum basilicum",
+   "ocimum album",
+   "ocimum ciliatum",
+   "ocimum medium",
+   "ocimum pilosum",
+   "ocimum bullatum",
+   "ocimum caryophyllatum",
+   "ocimum minus",
+   "ocimum dentatum",
+   "basilicum polystachion",
+   "ocimum anisatum",
+   "ocimum hispidum",
+   "alfábega",
+   "ocimum nigrum",
+   "ocimum integerrimum",
+   "alfabega",
+   "ocimum basílicum",
+   "ocimum odorum",
+   "alábega",
+   "ocimum minimum",
+   "ocimum citriodorum",
+   "plectranthus barrelieri",
+   "albaca",
+   "ocimum scabrum",
+   "ocimum urticifolium",
+   "ocimum barrelieri",
+   "ocimum dichotomum",
+   "alhabega",
+   "ocimum simile",
+   "ocimum ciliare",
+   "ocimum chevalieri",
+   "ocimum laxum",
+   "ocimum lanceolatum",
+   "ocimum cochleatum",
+   "albahaca",
+   "ocimum thyrsiflorum",
+   "alhábega",
+   "ocimum majus",
+   "ocimum citrodorum",
+   "alabega"
+  ],
+  "eu-es": [
+   "albaka",
+   "albahaka",
+   "genovar albaka",
+   "basiliko",
+   "ocimum basilicum"
+  ],
+  "fr-fr": [
+   "basilic",
+   "ocimum basilicum",
+   "basilic grand vert",
+   "basilic pourpre",
+   "basilic thaï",
+   "basilic citron",
+   "basilic thai doux"
+  ],
+  "gl-es": [
+   "alfábega",
+   "alfabaca",
+   "albaca",
+   "ocimum basilicum"
+  ],
+  "it-it": [
+   "ocimum basilicum",
+   "ocymum basilicum",
+   "basilico"
+  ],
+  "nb-no": [
+   "basilikum",
+   "ocimum basilicum"
+  ],
+  "nl-nl": [
+   "basilicum",
+   "rode basilicum",
+   "tulsi",
+   "bazielkruid",
+   "basielkruid",
+   "ocimum basilicum",
+   "baziel"
+  ],
+  "pt-br": [
+   "manjericão de folha-larga"
+  ],
+  "pt-pt": [
+   "manjericão de folha-larga",
+   "efirin",
+   "ocimum basilicum",
+   "basílico"
+  ],
+  "sv-se": [
+   "basilika",
+   "ocimum basilicum"
+  ]
+ },
+ "bean": {
+  "ca-es": [
+   "fesol",
+   "mongeta"
+  ],
+  "da-dk": [
+   "bønne"
+  ],
+  "de-de": [
+   "bohne",
+   "brechbohne"
+  ],
+  "en-us": [
+   "bean",
+   "beans"
+  ],
+  "es-es": [
+   "legumbre",
+   "legumbres"
+  ],
+  "eu-es": [
+   "baba"
+  ],
+  "fr-fr": [
+   "haricot",
+   "légume sec",
+   "haricot vert",
+   "haricot beurre",
+   "haricot plat",
+   "haricot coco",
+   "haricot mangetout"
+  ],
+  "gl-es": [
+   "faba forraxeira"
+  ],
+  "it-it": [
+   "legume",
+   "legumi"
+  ],
+  "nb-no": [
+   "bønner",
+   "bønne",
+   "bønneslekten",
+   "grønne bønner"
+  ],
+  "nl-nl": [
+   "boon",
+   "phaseolus",
+   "bonen"
+  ],
+  "pt-br": [
+   "feijão"
+  ],
+  "pt-pt": [
+   "feijão"
+  ],
+  "sv-se": [
+   "bönor"
+  ]
+ },
+ "beef": {
+  "ca-es": [
+   "carn de bou",
+   "bou",
+   "vedella"
+  ],
+  "da-dk": [
+   "oksekød"
+  ],
+  "de-de": [
+   "rindfleisch",
+   "rind"
+  ],
+  "en-us": [
+   "beef",
+   "bovine meat",
+   "cow meat",
+   "bull meat",
+   "cattle meat"
+  ],
+  "es-es": [
+   "carne de res",
+   "carne bovina"
+  ],
+  "eu-es": [
+   "behiki"
+  ],
+  "fr-fr": [
+   "viande bovine",
+   "viande de bœuf",
+   "viande de vache",
+   "viande de taureau",
+   "bœuf"
+  ],
+  "gl-es": [
+   "carne bovina"
+  ],
+  "it-it": [
+   "manzo",
+   "carne di manzo"
+  ],
+  "nb-no": [
+   "storfekjøtt",
+   "kalvekjøtt",
+   "oksekjøtt"
+  ],
+  "nl-nl": [
+   "rundvlees",
+   "runderlapje",
+   "rundsvlees"
+  ],
+  "pt-br": [
+   "carne bovina"
+  ],
+  "pt-pt": [
+   "carne bovina",
+   "carne de boi",
+   "carne de vaca"
+  ],
+  "sv-se": [
+   "nötkött",
+   "oxkött"
+  ]
+ },
+ "beer": {
+  "ca-es": [
+   "cervesa",
+   "birra"
+  ],
+  "da-dk": [
+   "øl"
+  ],
+  "de-de": [
+   "bier",
+   "gerstensaft"
+  ],
+  "en-us": [
+   "beer",
+   "beers"
+  ],
+  "es-es": [
+   "cerveza"
+  ],
+  "eu-es": [
+   "garagardo"
+  ],
+  "fr-fr": [
+   "bière"
+  ],
+  "gl-es": [
+   "cervexa"
+  ],
+  "it-it": [
+   "birra"
+  ],
+  "nb-no": [
+   "øl"
+  ],
+  "nl-nl": [
+   "bier",
+   "gerstennat"
+  ],
+  "pt-br": [
+   "cerveja"
+  ],
+  "pt-pt": [
+   "cerveja"
+  ],
+  "sv-se": [
+   "öl",
+   "bira",
+   "bärs"
+  ]
+ },
+ "beetroot": {
+  "ca-es": [
+   "bleda vermella",
+   "remolatxa",
+   "bleda-rave"
+  ],
+  "da-dk": [
+   "rødbede"
+  ],
+  "de-de": [
+   "rote bete",
+   "rahne",
+   "rande",
+   "rohnen",
+   "gelbe bete",
+   "beete",
+   "rosa bete",
+   "rote rübe",
+   "rote beete",
+   "roude rahna",
+   "salatrunkel",
+   "rätech",
+   "salatrübe"
+  ],
+  "en-us": [
+   "beet",
+   "table beet",
+   "garden beet",
+   "red beet",
+   "beetroot"
+  ],
+  "es-es": [
+   "remolacha"
+  ],
+  "eu-es": [
+   "beterraba",
+   "erremolatxa"
+  ],
+  "fr-fr": [
+   "betterave"
+  ],
+  "gl-es": [
+   "remolacha de horta"
+  ],
+  "it-it": [
+   "barbabietola"
+  ],
+  "nb-no": [
+   "rødbete",
+   "rødbeter",
+   "rødbetter",
+   "beta vulgaris",
+   "rødbet"
+  ],
+  "nl-nl": [
+   "biet",
+   "kroot",
+   "bietjes",
+   "rode bieten",
+   "rode biet"
+  ],
+  "pt-br": [
+   "beterraba"
+  ],
+  "pt-pt": [
+   "beterraba"
+  ],
+  "sv-se": [
+   "rödbeta",
+   "rödbetor"
+  ]
+ },
+ "bell pepper": {
+  "ca-es": [
+   "pebrotera",
+   "pebrot"
+  ],
+  "da-dk": [
+   "paprika"
+  ],
+  "de-de": [
+   "paprika",
+   "capsicum"
+  ],
+  "en-us": [
+   "capsicum",
+   "bell pepper"
+  ],
+  "es-es": [
+   "capsicum"
+  ],
+  "eu-es": [
+   "capsicum"
+  ],
+  "fr-fr": [
+   "capsicum",
+   "piment"
+  ],
+  "gl-es": [
+   "pemento",
+   "capsicum"
+  ],
+  "it-it": [
+   "capsicum"
+  ],
+  "nb-no": [
+   "paprikaslekta",
+   "capsicum"
+  ],
+  "nl-nl": [
+   "capsicum"
+  ],
+  "pt-br": [
+   "capsicum"
+  ],
+  "pt-pt": [
+   "capsicum"
+  ],
+  "sv-se": [
+   "paprika",
+   "spanskpepparsläktet"
+  ]
+ },
+ "black pepper": {
+  "ca-es": [
+   "pebre negre",
+   "pebre",
+   "pebre mòlt",
+   "pebre bo",
+   "pebrebó",
+   "pebre verd",
+   "pebrebò",
+   "pebre blanc"
+  ],
+  "da-dk": [
+   "sort peber",
+   "peber"
+  ],
+  "de-de": [
+   "pfeffer"
+  ],
+  "en-us": [
+   "black pepper",
+   "peppercorn"
+  ],
+  "es-es": [
+   "piper nigrum"
+  ],
+  "eu-es": [
+   "piperbeltz"
+  ],
+  "fr-fr": [
+   "poivre",
+   "piper nigrum"
+  ],
+  "gl-es": [
+   "pementeira"
+  ],
+  "it-it": [
+   "piper nigrum"
+  ],
+  "nb-no": [
+   "svart pepper",
+   "krydderpepper",
+   "sort pepper",
+   "svartpepper"
+  ],
+  "nl-nl": [
+   "peper",
+   "peperkorrels",
+   "zwarte peper",
+   "piper nigrum"
+  ],
+  "pt-br": [
+   "pimenta-preta"
+  ],
+  "pt-pt": [
+   "pimenta-preta",
+   "pimenta do reino",
+   "pimenta-do-reino",
+   "pimenteira"
+  ],
+  "sv-se": [
+   "peppar"
+  ]
+ },
+ "blackberry": {
+  "ca-es": [
+   "mora"
+  ],
+  "da-dk": [
+   "brombær"
+  ],
+  "de-de": [
+   "brombeere"
+  ],
+  "en-us": [
+   "blackberry"
+  ],
+  "es-es": [
+   "mora"
+  ],
+  "eu-es": [
+   "masusta",
+   "maraxuxa",
+   "mazuzta",
+   "mazurtza",
+   "maxuxa",
+   "maxurta",
+   "maxoxa",
+   "matzusta",
+   "matusta",
+   "masustra",
+   "masurta",
+   "matxutxe",
+   "matxutx",
+   "matsutsa",
+   "maxusta",
+   "masuste",
+   "masosta",
+   "marzuzi",
+   "marzuza",
+   "marzusta",
+   "marzoza",
+   "martzuza",
+   "martutza",
+   "mazuza",
+   "masusa"
+  ],
+  "fr-fr": [
+   "mûre",
+   "mûre sauvage",
+   "mûron",
+   "meuron"
+  ],
+  "gl-es": [
+   "amora"
+  ],
+  "it-it": [
+   "mora",
+   "mora di rovo",
+   "mora selvatica"
+  ],
+  "nb-no": [
+   "bjørnebær"
+  ],
+  "nl-nl": [
+   "braam"
+  ],
+  "pt-br": [],
+  "pt-pt": [
+   "amora"
+  ],
+  "sv-se": [
+   "björnbär"
+  ]
+ },
+ "blueberry": {
+  "ca-es": [],
+  "da-dk": [
+   "blåbær"
+  ],
+  "de-de": [
+   "heidelbeere",
+   "blaubeere"
+  ],
+  "en-us": [
+   "blueberry",
+   "blueberries",
+   "blueberry fruit"
+  ],
+  "es-es": [],
+  "eu-es": [],
+  "fr-fr": [],
+  "gl-es": [],
+  "it-it": [],
+  "nb-no": [
+   "blåbær"
+  ],
+  "nl-nl": [],
+  "pt-br": [],
+  "pt-pt": [],
+  "sv-se": [
+   "blåbär"
+  ]
+ },
+ "bread": {
+  "ca-es": [
+   "pa"
+  ],
+  "da-dk": [
+   "brød"
+  ],
+  "de-de": [
+   "brot"
+  ],
+  "en-us": [
+   "bread",
+   "breads"
+  ],
+  "es-es": [
+   "pan"
+  ],
+  "eu-es": [
+   "ogi",
+   "ogi opil",
+   "ogi zahar"
+  ],
+  "fr-fr": [
+   "pain"
+  ],
+  "gl-es": [
+   "pan"
+  ],
+  "it-it": [
+   "pane"
+  ],
+  "nb-no": [
+   "brød"
+  ],
+  "nl-nl": [
+   "brood"
+  ],
+  "pt-br": [],
+  "pt-pt": [
+   "pão"
+  ],
+  "sv-se": [
+   "bröd"
+  ]
+ },
+ "broccoli": {
+  "ca-es": [
+   "bròcoli"
+  ],
+  "da-dk": [
+   "broccoli"
+  ],
+  "de-de": [
+   "brokkoli",
+   "winterblumenkohl",
+   "bröckelkohl",
+   "spargelkohl",
+   "sprossenkohl",
+   "broccoli"
+  ],
+  "en-us": [
+   "broccoli",
+   "brassica oleracea italica"
+  ],
+  "es-es": [
+   "brócoli",
+   "brocoli",
+   "brécol",
+   "brecol",
+   "brócol",
+   "brocol",
+   "bróculi",
+   "broculi",
+   "bróquil",
+   "broquil"
+  ],
+  "eu-es": [
+   "brokoli",
+   "brassica oleracea italica"
+  ],
+  "fr-fr": [
+   "brocoli",
+   "brocolis"
+  ],
+  "gl-es": [
+   "brócoli"
+  ],
+  "it-it": [
+   "broccolo",
+   "cavolo broccolo",
+   "brassica oleracea italica"
+  ],
+  "nb-no": [
+   "brokkoli",
+   "broccoli"
+  ],
+  "nl-nl": [
+   "broccoli",
+   "calabresse"
+  ],
+  "pt-br": [
+   "brócolis",
+   "brocolis"
+  ],
+  "pt-pt": [
+   "brócolos",
+   "brocolos"
+  ],
+  "sv-se": [
+   "broccoli",
+   "brockoli",
+   "brocolli",
+   "broccolli",
+   "sparriskål",
+   "broccoletti"
+  ]
+ },
+ "butter": {
+  "ca-es": [
+   "mantega"
+  ],
+  "da-dk": [
+   "smør"
+  ],
+  "de-de": [
+   "butter",
+   "salzbutter",
+   "tafelbutter",
+   "buttern",
+   "rohmilchbutter",
+   "sauerrahmbutter",
+   "kirnen",
+   "süßrahmbutter"
+  ],
+  "en-us": [
+   "butter",
+   "mammalian milk butter"
+  ],
+  "es-es": [
+   "mantequilla",
+   "mantequilla de vaca"
+  ],
+  "eu-es": [
+   "gurin"
+  ],
+  "fr-fr": [
+   "beurre",
+   "beurre d'escargot"
+  ],
+  "gl-es": [
+   "manteiga"
+  ],
+  "it-it": [
+   "burro"
+  ],
+  "nb-no": [
+   "smør",
+   "setersmør"
+  ],
+  "nl-nl": [
+   "boter",
+   "geklaarde boter",
+   "echte boter",
+   "roomboter"
+  ],
+  "pt-br": [
+   "manteiga",
+   "mantega"
+  ],
+  "pt-pt": [
+   "manteiga",
+   "mantega"
+  ],
+  "sv-se": [
+   "smör",
+   "smörämnen"
+  ]
+ },
+ "cabbage": {
+  "ca-es": [
+   "col"
+  ],
+  "da-dk": [
+   "hvidkål",
+   "kål"
+  ],
+  "de-de": [
+   "kopfkohl"
+  ],
+  "en-us": [
+   "cabbage",
+   "cabage",
+   "cabagge"
+  ],
+  "es-es": [
+   "col"
+  ],
+  "eu-es": [],
+  "fr-fr": [
+   "chou"
+  ],
+  "gl-es": [],
+  "it-it": [
+   "cavolo",
+   "cavolo cappuccio"
+  ],
+  "nb-no": [
+   "kål"
+  ],
+  "nl-nl": [
+   "kool"
+  ],
+  "pt-br": [
+   "repolho"
+  ],
+  "pt-pt": [
+   "couve"
+  ],
+  "sv-se": [
+   "vitkål",
+   "kål"
+  ]
+ },
+ "carrot": {
+  "ca-es": [
+   "pastanaga"
+  ],
+  "da-dk": [
+   "gulerod"
+  ],
+  "de-de": [
+   "karotte",
+   "karottenwurzel",
+   "mohrrübe",
+   "möhre",
+   "gelbrübe",
+   "gelbe rübe",
+   "rüebli",
+   "riebli",
+   "wurzel"
+  ],
+  "en-us": [
+   "carrot",
+   "carrot taproot",
+   "domesticated carrot"
+  ],
+  "es-es": [
+   "zanahoria"
+  ],
+  "eu-es": [
+   "azenario",
+   "errefautxo"
+  ],
+  "fr-fr": [
+   "carotte",
+   "faux chervis",
+   "gironille",
+   "pastenade",
+   "moulette",
+   "carotte cultivée"
+  ],
+  "gl-es": [
+   "cenoria"
+  ],
+  "it-it": [
+   "carota"
+  ],
+  "nb-no": [
+   "gulrot"
+  ],
+  "nl-nl": [
+   "wortel"
+  ],
+  "pt-br": [
+   "cenoura"
+  ],
+  "pt-pt": [
+   "cenoura"
+  ],
+  "sv-se": [
+   "morot"
+  ]
+ },
+ "cauliflower": {
+  "ca-es": [
+   "coliflor"
+  ],
+  "da-dk": [
+   "blomkål"
+  ],
+  "de-de": [
+   "blumenkohl"
+  ],
+  "en-us": [
+   "cauliflower plant",
+   "brassica oleracea botrytis",
+   "cauliflower"
+  ],
+  "es-es": [
+   "coliflor"
+  ],
+  "eu-es": [
+   "azalore"
+  ],
+  "fr-fr": [
+   "chou-fleur",
+   "brassica oleracea botrytis"
+  ],
+  "gl-es": [
+   "coliflor"
+  ],
+  "it-it": [
+   "cavolfiore"
+  ],
+  "nb-no": [
+   "blomkål"
+  ],
+  "nl-nl": [
+   "bloemkool"
+  ],
+  "pt-br": [
+   "couve-flor"
+  ],
+  "pt-pt": [
+   "couve-flor"
+  ],
+  "sv-se": [
+   "blomkål"
+  ]
+ },
+ "celery": {
+  "ca-es": [
+   "api"
+  ],
+  "da-dk": [
+   "selleri"
+  ],
+  "de-de": [
+   "sellerieknolle",
+   "stangensellerie",
+   "sellerie",
+   "staudensellerie"
+  ],
+  "en-us": [
+   "celery",
+   "leaf celery",
+   "chinese celery"
+  ],
+  "es-es": [
+   "apio"
+  ],
+  "eu-es": [
+   "apio"
+  ],
+  "fr-fr": [
+   "céleri",
+   "céleri branche",
+   "céleri blanc"
+  ],
+  "gl-es": [
+   "apio"
+  ],
+  "it-it": [
+   "sedano"
+  ],
+  "nb-no": [
+   "stangselleri",
+   "selleri"
+  ],
+  "nl-nl": [
+   "selderij",
+   "bladselderij",
+   "selder"
+  ],
+  "pt-br": [],
+  "pt-pt": [],
+  "sv-se": [
+   "stjälkselleri",
+   "selleri",
+   "blekselleri"
+  ]
+ },
+ "cheese": {
+  "ca-es": [
+   "formatge"
+  ],
+  "da-dk": [
+   "ost"
+  ],
+  "de-de": [
+   "käse"
+  ],
+  "en-us": [
+   "cheese",
+   "cheeses"
+  ],
+  "es-es": [
+   "queso"
+  ],
+  "eu-es": [
+   "gazta",
+   "gasna"
+  ],
+  "fr-fr": [
+   "fromage"
+  ],
+  "gl-es": [
+   "queixo"
+  ],
+  "it-it": [
+   "formaggio"
+  ],
+  "nb-no": [
+   "ost"
+  ],
+  "nl-nl": [
+   "kaas"
+  ],
+  "pt-br": [
+   "queijo"
+  ],
+  "pt-pt": [
+   "queijo"
+  ],
+  "sv-se": [
+   "ost"
+  ]
+ },
+ "cherry": {
+  "ca-es": [
+   "cirera"
+  ],
+  "da-dk": [
+   "kirsebær"
+  ],
+  "de-de": [
+   "kirsche"
+  ],
+  "en-us": [
+   "cherry"
+  ],
+  "es-es": [
+   "cereza",
+   "guinda"
+  ],
+  "eu-es": [
+   "gerezi"
+  ],
+  "fr-fr": [
+   "cerise"
+  ],
+  "gl-es": [
+   "cereixa"
+  ],
+  "it-it": [
+   "ciliegia"
+  ],
+  "nb-no": [
+   "kirsebær"
+  ],
+  "nl-nl": [
+   "kers",
+   "witbuik",
+   "kriek",
+   "krieken",
+   "kersen"
+  ],
+  "pt-br": [
+   "cereja"
+  ],
+  "pt-pt": [
+   "cereja"
+  ],
+  "sv-se": [
+   "körsbär"
+  ]
+ },
+ "chicken": {
+  "ca-es": [
+   "pollastre",
+   "carn de pollastre"
+  ],
+  "da-dk": [
+   "kylling",
+   "kyllingekød"
+  ],
+  "de-de": [
+   "hähnchen",
+   "huhn",
+   "hühnchen",
+   "hühnerfleisch"
+  ],
+  "en-us": [
+   "chicken",
+   "chicken as food",
+   "chick meat",
+   "rooster meat",
+   "hen meat",
+   "chicken meat",
+   "cooked chicken",
+   "chicken food"
+  ],
+  "es-es": [
+   "pollo",
+   "carne de pollo"
+  ],
+  "eu-es": [
+   "oilasko",
+   "oilasko-haragi",
+   "oilaskoki",
+   "oilasko-okela"
+  ],
+  "fr-fr": [
+   "poulet",
+   "viande de poulet",
+   "viande de poule",
+   "viande de coq",
+   "poule",
+   "coq"
+  ],
+  "gl-es": [
+   "polo",
+   "carne de polo"
+  ],
+  "it-it": [
+   "pollo",
+   "carne di pollo"
+  ],
+  "nb-no": [
+   "kylling",
+   "kyllingkjøtt"
+  ],
+  "nl-nl": [
+   "kip",
+   "kippenvlees",
+   "soepkip"
+  ],
+  "pt-br": [
+   "frango",
+   "carne de frango",
+   "carne de galinha"
+  ],
+  "pt-pt": [
+   "frango",
+   "carne de frango",
+   "carne de galinha"
+  ],
+  "sv-se": [
+   "kyckling",
+   "kycklingkött",
+   "majskyckling",
+   "kycklingfilé"
+  ]
+ },
+ "chickpea": {
+  "ca-es": [
+   "cigró",
+   "cigrons",
+   "cicer arietinum",
+   "ciurons",
+   "ciuró"
+  ],
+  "da-dk": [
+   "kikært",
+   "kikærter",
+   "garbanzobønne",
+   "cicer arietinum"
+  ],
+  "de-de": [
+   "kichererbse",
+   "cicer arietinum",
+   "echte kicher",
+   "venuskicher",
+   "felderbse",
+   "römische kicher"
+  ],
+  "en-us": [
+   "cicer arietinum",
+   "garbanzo",
+   "ceci",
+   "cece",
+   "chana",
+   "chick pea plant",
+   "chickpea",
+   "chickpeas",
+   "chola",
+   "bengal gram",
+   "kabuli chana"
+  ],
+  "es-es": [
+   "cícer arietinum",
+   "garbanzo",
+   "cicer edessanum",
+   "cicer grossum",
+   "cicer rotundum",
+   "cicer sativum",
+   "cicer physodes",
+   "cicer arientinium",
+   "cicer album",
+   "cicer sintenisii",
+   "cicer nigrum",
+   "ononis crotalarioides",
+   "cicer arietinum",
+   "c. arietinum"
+  ],
+  "eu-es": [
+   "garbantzu",
+   "txitxirio",
+   "cicer arietinum"
+  ],
+  "fr-fr": [
+   "pois chiche",
+   "cicer arietinum",
+   "pois chiches",
+   "pois-chiche"
+  ],
+  "gl-es": [
+   "garavanzo",
+   "cicer arietinum"
+  ],
+  "it-it": [
+   "cicer arietinum",
+   "ceci",
+   "cecio"
+  ],
+  "nb-no": [
+   "kikert",
+   "cicer arietinum",
+   "bukkert",
+   "bukk-ert"
+  ],
+  "nl-nl": [
+   "kikkererwt",
+   "cicer arietinum",
+   "kekererwt",
+   "garbanzo",
+   "keker"
+  ],
+  "pt-br": [
+   "cicer arietinum"
+  ],
+  "pt-pt": [
+   "grão-de-bico",
+   "cicer arietinum",
+   "ervilha-de-galinha",
+   "ervilha-de-bengala",
+   "grão de bico",
+   "gravanço",
+   "ervanço"
+  ],
+  "sv-se": [
+   "kikärt",
+   "cicer arietinum",
+   "kikärta"
+  ]
+ },
+ "chili pepper": {
+  "ca-es": [
+   "bitxo",
+   "pesteta",
+   "pebrot picant",
+   "vitet",
+   "pebre picant"
+  ],
+  "da-dk": [
+   "chili"
+  ],
+  "de-de": [
+   "chilipfeffer",
+   "chilischoten",
+   "chili"
+  ],
+  "en-us": [
+   "chili pepper",
+   "chilli",
+   "chilli pepper",
+   "hot pepper",
+   "chili",
+   "spicy pepper",
+   "spicy chili pepper",
+   "chile",
+   "chile pepper"
+  ],
+  "es-es": [
+   "chile",
+   "pimiento chile",
+   "pimiento",
+   "guindilla",
+   "ají",
+   "pimiento picante",
+   "pimienta de chile",
+   "chile picante"
+  ],
+  "eu-es": [
+   "pipermin"
+  ],
+  "fr-fr": [
+   "piment",
+   "piments du chili",
+   "piments",
+   "piment du chili"
+  ],
+  "gl-es": [
+   "pemento chile"
+  ],
+  "it-it": [
+   "peperoncino"
+  ],
+  "nb-no": [
+   "chili",
+   "chilipepper",
+   "chilifrukt"
+  ],
+  "nl-nl": [
+   "chilipeper"
+  ],
+  "pt-br": [
+   "pimenta"
+  ],
+  "pt-pt": [
+   "chili",
+   "pimenta chili"
+  ],
+  "sv-se": [
+   "chilipeppar",
+   "chilifrukter",
+   "chili",
+   "chilepeppar",
+   "spansk peppar",
+   "chilifrukt"
+  ]
+ },
+ "chocolate": {
+  "ca-es": [
+   "xocolata",
+   "xocolate"
+  ],
+  "da-dk": [
+   "chokolade"
+  ],
+  "de-de": [
+   "schokolade",
+   "schoki",
+   "schoko"
+  ],
+  "en-us": [
+   "chocolate"
+  ],
+  "es-es": [
+   "chocolate"
+  ],
+  "eu-es": [
+   "txokolate"
+  ],
+  "fr-fr": [
+   "chocolat"
+  ],
+  "gl-es": [
+   "chocolate"
+  ],
+  "it-it": [
+   "cioccolato"
+  ],
+  "nb-no": [
+   "sjokolade"
+  ],
+  "nl-nl": [
+   "chocolade",
+   "chocola"
+  ],
+  "pt-br": [
+   "chocolate"
+  ],
+  "pt-pt": [
+   "chocolate"
+  ],
+  "sv-se": [
+   "choklad"
+  ]
+ },
+ "cinnamon": {
+  "ca-es": [
+   "canyella"
+  ],
+  "da-dk": [
+   "kanel",
+   "cinnamomum verum",
+   "cinnamomum zeylandicum"
+  ],
+  "de-de": [
+   "zimt",
+   "kaneel"
+  ],
+  "en-us": [
+   "cinnamon",
+   "canel",
+   "canella"
+  ],
+  "es-es": [
+   "canela",
+   "te de canela",
+   "té de canela",
+   "laurus cinnamomum",
+   "cinnamomum zeylanicum",
+   "cinamono",
+   "camphora mauritiana"
+  ],
+  "eu-es": [
+   "kanela"
+  ],
+  "fr-fr": [
+   "cannelle"
+  ],
+  "gl-es": [
+   "canela"
+  ],
+  "it-it": [
+   "cannella",
+   "cinnamomum verum",
+   "cinnamomo",
+   "cinnamomum zeylanicum",
+   "cssia cinese"
+  ],
+  "nb-no": [
+   "kanel",
+   "cinnamomum zeylanicum",
+   "cinnamomum",
+   "ceylon-kanel",
+   "kaneltreet",
+   "cinnamontreet",
+   "ekte kanel",
+   "cinnamomum verum",
+   "ceylonkanel"
+  ],
+  "nl-nl": [
+   "kaneel",
+   "cinnamomum aromaticum",
+   "cinnamomum zeylanicum",
+   "cinnamomum verum",
+   "kaneelstokje",
+   "kassie",
+   "kaneelboom"
+  ],
+  "pt-br": [
+   "canela"
+  ],
+  "pt-pt": [
+   "canela",
+   "cinnamomum zeylanicum"
+  ],
+  "sv-se": [
+   "kanel"
+  ]
+ },
+ "cocoa": {
+  "ca-es": [
+   "cacau en pols",
+   "xocolata en pols"
+  ],
+  "da-dk": [
+   "kakaopulver"
+  ],
+  "de-de": [
+   "kakaopulver",
+   "kakao"
+  ],
+  "en-us": [
+   "cocoa powder",
+   "cocoa",
+   "cacao",
+   "cocoa solids"
+  ],
+  "es-es": [
+   "cacao en polvo",
+   "chocolate en polvo",
+   "polvo de cacao"
+  ],
+  "eu-es": [
+   "kakao hauts",
+   "kakao",
+   "kakao-hauts"
+  ],
+  "fr-fr": [
+   "cacao en poudre",
+   "cacao",
+   "poudre de cacao"
+  ],
+  "gl-es": [
+   "cacao en po"
+  ],
+  "it-it": [
+   "cacao in polvere",
+   "cacao",
+   "polvere di cacao"
+  ],
+  "nb-no": [
+   "kakaopulver"
+  ],
+  "nl-nl": [
+   "cacaopoeder"
+  ],
+  "pt-br": [],
+  "pt-pt": [
+   "cacau em pó",
+   "chocolate em pó"
+  ],
+  "sv-se": [
+   "kakaopulver",
+   "kakaotorrsubstans"
+  ]
+ },
+ "coconut": {
+  "ca-es": [
+   "cocoter",
+   "cocos nucifera"
+  ],
+  "da-dk": [
+   "kokospalme",
+   "kokos",
+   "cocos nucifera"
+  ],
+  "de-de": [
+   "kokospalme",
+   "cocos nucifera"
+  ],
+  "en-us": [
+   "cocos nucifera",
+   "coconut palm",
+   "coconut tree",
+   "coconut",
+   "cocoanut",
+   "coconut palm tree"
+  ],
+  "es-es": [
+   "cocos nucifera",
+   "cocotero"
+  ],
+  "eu-es": [
+   "kokondo",
+   "cocos nucifera"
+  ],
+  "fr-fr": [
+   "cocotier",
+   "cocos nucifera"
+  ],
+  "gl-es": [
+   "coco",
+   "cocos nucifera"
+  ],
+  "it-it": [
+   "cocos nucifera",
+   "palma da cocco",
+   "palme da cocco"
+  ],
+  "nb-no": [
+   "kokospalme",
+   "cocos nucifera"
+  ],
+  "nl-nl": [
+   "kokospalm",
+   "cocos nucifera"
+  ],
+  "pt-br": [
+   "coqueiro",
+   "cocos nucifera"
+  ],
+  "pt-pt": [
+   "coqueiro",
+   "cocos nucifera"
+  ],
+  "sv-se": [
+   "kokospalm",
+   "cocos nucifera"
+  ]
+ },
+ "cod": {
+  "ca-es": [
+   "bacallà"
+  ],
+  "da-dk": [
+   "torsk"
+  ],
+  "de-de": [
+   "kabeljau",
+   "dorsch"
+  ],
+  "en-us": [
+   "cod",
+   "cod as food",
+   "cod flesh",
+   "cod meat"
+  ],
+  "es-es": [],
+  "eu-es": [],
+  "fr-fr": [
+   "chair de morue",
+   "chair de cabillaud",
+   "morue",
+   "cabillaud"
+  ],
+  "gl-es": [],
+  "it-it": [],
+  "nb-no": [
+   "torsk"
+  ],
+  "nl-nl": [
+   "kabeljauw als voedsel"
+  ],
+  "pt-br": [],
+  "pt-pt": [],
+  "sv-se": [
+   "torsk"
+  ]
+ },
+ "coriander": {
+  "ca-es": [
+   "coriandre",
+   "cilandre",
+   "coriandrum sativum"
+  ],
+  "da-dk": [
+   "koriander"
+  ],
+  "de-de": [
+   "echter koriander",
+   "coriander",
+   "gartenkoriander",
+   "koriander",
+   "coriandrum sativum"
+  ],
+  "en-us": [
+   "coriandrum sativum",
+   "coriander",
+   "cilantro"
+  ],
+  "es-es": [
+   "coriandrum sativum",
+   "jilantro",
+   "xendro",
+   "ciliandro",
+   "celandria",
+   "anisillo",
+   "salandria",
+   "coriandropsis syriaca",
+   "selinum coriandrum",
+   "coendro",
+   "cilantro silvestre",
+   "coantrillo",
+   "coentro das hortas",
+   "cuantrillo",
+   "cilantro hortense",
+   "coriandrum globosum",
+   "coentro",
+   "tantsanacua",
+   "ceandro",
+   "sium coriaudrum",
+   "cilantro",
+   "coriandro",
+   "cilandro",
+   "bifora loureiroi",
+   "colentro",
+   "coriandreae",
+   "coriandrum diversifolium",
+   "coriandrum majus"
+  ],
+  "eu-es": [
+   "martorri",
+   "martorria",
+   "coriandrum sativum"
+  ],
+  "fr-fr": [
+   "coriandre",
+   "coriande",
+   "coto-mili",
+   "coriandrum sativum",
+   "persil chinois",
+   "persil arabe",
+   "coriandre chinoise"
+  ],
+  "gl-es": [
+   "coandro"
+  ],
+  "it-it": [
+   "coriandrum sativum",
+   "coriandolo",
+   "cilantro",
+   "prezzemolo cinese"
+  ],
+  "nb-no": [
+   "koriander",
+   "coriandrum sativum"
+  ],
+  "nl-nl": [
+   "koriander",
+   "ketoembar",
+   "coriandrum sativum"
+  ],
+  "pt-br": [
+   "coentro"
+  ],
+  "pt-pt": [
+   "coentro",
+   "coentros",
+   "coriandrum sativum"
+  ],
+  "sv-se": [
+   "koriander",
+   "koriandersläktet",
+   "coriandrum sativum"
+  ]
+ },
+ "corn": {
+  "ca-es": [
+   "dacsa",
+   "zea mays",
+   "panotxa",
+   "maís",
+   "blat de moro",
+   "blat de l'índia",
+   "panís",
+   "panolla",
+   "milloca",
+   "mill",
+   "moresc",
+   "capça",
+   "dacsera",
+   "milloquera",
+   "panissera",
+   "milloc",
+   "panolla de panís"
+  ],
+  "da-dk": [
+   "majs"
+  ],
+  "de-de": [
+   "mais",
+   "zea mays",
+   "kukuruz"
+  ],
+  "en-us": [
+   "maize",
+   "corn plant",
+   "maize plant",
+   "corn",
+   "zea mays"
+  ],
+  "es-es": [
+   "maíz",
+   "zea mays",
+   "z. mays"
+  ],
+  "eu-es": [
+   "arto"
+  ],
+  "fr-fr": [
+   "maïs",
+   "zea mays",
+   "blé d’inde"
+  ],
+  "gl-es": [
+   "millo"
+  ],
+  "it-it": [
+   "zea mays",
+   "z. mays",
+   "mais",
+   "granoturco",
+   "granturco"
+  ],
+  "nb-no": [
+   "mais",
+   "zea mays"
+  ],
+  "nl-nl": [
+   "mais",
+   "maïs"
+  ],
+  "pt-br": [
+   "zea mays",
+   "abati",
+   "avati",
+   "auati",
+   "planta de milho",
+   "planta do milho"
+  ],
+  "pt-pt": [
+   "milho",
+   "zea mays",
+   "planta de milho",
+   "planta do milho"
+  ],
+  "sv-se": [
+   "majs",
+   "zea mays"
+  ]
+ },
+ "cottage cheese": {
+  "ca-es": [
+   "cottage"
+  ],
+  "da-dk": [
+   "hytteost"
+  ],
+  "de-de": [
+   "hüttenkäse",
+   "körniger frischkäse",
+   "körniger käse"
+  ],
+  "en-us": [
+   "cottage cheese"
+  ],
+  "es-es": [
+   "requesón",
+   "cottage"
+  ],
+  "eu-es": [
+   "cottage gazta"
+  ],
+  "fr-fr": [
+   "cottage cheese"
+  ],
+  "gl-es": [
+   "requeixo"
+  ],
+  "it-it": [
+   "fiocchi di latte"
+  ],
+  "nb-no": [
+   "hytteost",
+   "cottage cheese"
+  ],
+  "nl-nl": [
+   "hüttenkäse"
+  ],
+  "pt-br": [],
+  "pt-pt": [
+   "cottage"
+  ],
+  "sv-se": [
+   "cottage cheese",
+   "keso",
+   "färskost",
+   "stugost"
+  ]
+ },
+ "couscous": {
+  "ca-es": [
+   "cuscús",
+   "cus cus"
+  ],
+  "da-dk": [
+   "couscous"
+  ],
+  "de-de": [
+   "couscous",
+   "hartweizengrieß",
+   "cous cous"
+  ],
+  "en-us": [
+   "couscous"
+  ],
+  "es-es": [
+   "cuscús",
+   "cous cous",
+   "alcuzcuz",
+   "alcuzcuzu",
+   "couscous",
+   "cous-cous",
+   "cuscus"
+  ],
+  "eu-es": [
+   "kus-kus"
+  ],
+  "fr-fr": [
+   "couscous"
+  ],
+  "gl-es": [
+   "cuscús"
+  ],
+  "it-it": [
+   "cuscus",
+   "cous cous",
+   "cus cus",
+   "maftul",
+   "couscous",
+   "cuscus africano"
+  ],
+  "nb-no": [
+   "couscous"
+  ],
+  "nl-nl": [
+   "couscous",
+   "kouskous"
+  ],
+  "pt-br": [
+   "cuscuz"
+  ],
+  "pt-pt": [
+   "cuscuz",
+   "cuzcuz",
+   "pão de milho",
+   "cuscus",
+   "cuscuz de côco",
+   "cuscuz de coco",
+   "receitas de cuscuz",
+   "couscous"
+  ],
+  "sv-se": [
+   "couscous",
+   "cous cous",
+   "cous-cous"
+  ]
+ },
+ "cranberry": {
+  "ca-es": [
+   "vaccinium oxycoccos"
+  ],
+  "da-dk": [
+   "almindelig tranebær"
+  ],
+  "de-de": [
+   "gewöhnliche moosbeere",
+   "vaccinium oxycoccos",
+   "gemeine moosbeere"
+  ],
+  "en-us": [
+   "vaccinium oxycoccos",
+   "oxycoccus palustris",
+   "common cranberry",
+   "northern cranberry",
+   "small cranberry",
+   "bog cranberry",
+   "swamp cranberry",
+   "cranberry"
+  ],
+  "es-es": [
+   "vaccinium oxycoccos"
+  ],
+  "eu-es": [
+   "vaccinium oxycoccos"
+  ],
+  "fr-fr": [
+   "vaccinium oxycoccos"
+  ],
+  "gl-es": [
+   "vaccinium oxycoccos"
+  ],
+  "it-it": [
+   "vaccinium oxycoccos",
+   "ossicocco comune"
+  ],
+  "nb-no": [
+   "stortranebær",
+   "tranebær"
+  ],
+  "nl-nl": [
+   "kleine veenbes",
+   "vaccinium oxycoccos"
+  ],
+  "pt-br": [
+   "vaccinium oxycoccos"
+  ],
+  "pt-pt": [
+   "vaccinium oxycoccos"
+  ],
+  "sv-se": [
+   "tranbär"
+  ]
+ },
+ "cream": {
+  "ca-es": [
+   "nata"
+  ],
+  "da-dk": [
+   "fløde"
+  ],
+  "de-de": [
+   "sahne",
+   "obers",
+   "nidel",
+   "rahm"
+  ],
+  "en-us": [
+   "cream",
+   "dairy cream",
+   "milk cream",
+   "sweet cream",
+   "heavy cream"
+  ],
+  "es-es": [
+   "crema de leche",
+   "nata"
+  ],
+  "eu-es": [
+   "esne-gain likido",
+   "esne-gain"
+  ],
+  "fr-fr": [
+   "crème"
+  ],
+  "gl-es": [
+   "crema de leite"
+  ],
+  "it-it": [
+   "panna",
+   "crema di latte"
+  ],
+  "nb-no": [
+   "fløte"
+  ],
+  "nl-nl": [
+   "room",
+   "melkvet"
+  ],
+  "pt-br": [
+   "nata",
+   "creme de leite"
+  ],
+  "pt-pt": [
+   "nata",
+   "creme de leite"
+  ],
+  "sv-se": [
+   "grädde"
+  ]
+ },
+ "cream cheese": {
+  "ca-es": [
+   "formatge cremós",
+   "crema de formatge"
+  ],
+  "da-dk": [
+   "flødeost"
+  ],
+  "de-de": [
+   "doppelrahmkäse",
+   "doppelrahmstufe"
+  ],
+  "en-us": [
+   "cream cheese"
+  ],
+  "es-es": [
+   "queso crema"
+  ],
+  "eu-es": [
+   "gazta-krema"
+  ],
+  "fr-fr": [
+   "cream cheese",
+   "fromage en crème"
+  ],
+  "gl-es": [
+   "queixo crema"
+  ],
+  "it-it": [
+   "formaggio spalmabile",
+   "cream cheese",
+   "formaggio cremoso"
+  ],
+  "nb-no": [
+   "kremost"
+  ],
+  "nl-nl": [
+   "roomkaas"
+  ],
+  "pt-br": [],
+  "pt-pt": [
+   "queijo cremoso",
+   "cream cheese"
+  ],
+  "sv-se": [
+   "cream cheese"
+  ]
+ },
+ "cucumber": {
+  "ca-es": [
+   "cucumis sativus",
+   "cogombre"
+  ],
+  "da-dk": [
+   "almindelig agurk",
+   "agurk",
+   "cucumis sativus"
+  ],
+  "de-de": [
+   "gurke",
+   "cucumis sativus",
+   "salatgurke"
+  ],
+  "en-us": [
+   "cucumis sativus",
+   "gherkin plant",
+   "cucumber",
+   "hard green cumplant"
+  ],
+  "es-es": [
+   "cucumis sativus",
+   "cucumis rumphii",
+   "cucumis sphaerocarpus",
+   "cucumis vilmorinii",
+   "cucumis hardwickii",
+   "cucumis esculentus",
+   "cucumis muricatus",
+   "combro",
+   "cogombro doméstico",
+   "pepino común",
+   "cohombro común",
+   "cogombro cultivado",
+   "cohombro cultivado",
+   "c. sativus",
+   "cogombro domestico",
+   "pepino comun",
+   "cohombro comun"
+  ],
+  "eu-es": [
+   "luzoker",
+   "kuia-luze",
+   "pepino",
+   "cucumis sativus"
+  ],
+  "fr-fr": [
+   "concombre",
+   "cocombre",
+   "cucumis sativus",
+   "concombre hollandais",
+   "concombre libanais",
+   "concombre noa",
+   "concombre long"
+  ],
+  "gl-es": [
+   "cogombro",
+   "cucumis sativus"
+  ],
+  "it-it": [
+   "cucumis sativus",
+   "cetrioli",
+   "cetriolo"
+  ],
+  "nb-no": [
+   "agurk",
+   "cucumis sativus"
+  ],
+  "nl-nl": [
+   "komkommerplant",
+   "komkommer plant",
+   "cucumis sativus"
+  ],
+  "pt-br": [
+   "cucumis sativus"
+  ],
+  "pt-pt": [
+   "pepino",
+   "pepinos",
+   "cucumis sativus"
+  ],
+  "sv-se": [
+   "gurka",
+   "cucumis sativus"
+  ]
+ },
+ "cumin": {
+  "ca-es": [
+   "comí",
+   "cuminum cyminum"
+  ],
+  "da-dk": [
+   "spidskommen",
+   "cuminum cyminum"
+  ],
+  "de-de": [
+   "kreuzkümmel",
+   "cuminum cyminum",
+   "mutterkümmel",
+   "kumin",
+   "cumin",
+   "römischer kümmel",
+   "weißer kümmel",
+   "welscher kümmel"
+  ],
+  "en-us": [
+   "cuminum cyminum",
+   "cumin plant",
+   "roman caraway",
+   "spice caraway",
+   "cumin",
+   "roman cumin",
+   "spice cumin",
+   "cheese cumin"
+  ],
+  "es-es": [
+   "cuminum cyminum",
+   "comino comun",
+   "cuminum odorum",
+   "cuminum officinale",
+   "ligusticum cuminum",
+   "comino",
+   "comino hortense",
+   "cuminum hispanicum",
+   "cyminon longeinvolucellatum",
+   "alcamonia",
+   "cominos",
+   "comino fino",
+   "comino real",
+   "comino común",
+   "luerssenia cyminum"
+  ],
+  "eu-es": [
+   "kumino",
+   "cuminum cyminum"
+  ],
+  "fr-fr": [
+   "cumin",
+   "cuminum cyminum",
+   "cumin blanc",
+   "cumin de maroc",
+   "faux anis"
+  ],
+  "gl-es": [
+   "comiño"
+  ],
+  "it-it": [
+   "cuminum cyminum",
+   "cumino",
+   "cumino romano"
+  ],
+  "nb-no": [
+   "spisskum",
+   "spisskummin",
+   "spisskarve",
+   "cuminum cyminum",
+   "cumin",
+   "spisskummen"
+  ],
+  "nl-nl": [
+   "komijn",
+   "djinten",
+   "cuminum cyminum",
+   "djintan"
+  ],
+  "pt-br": [
+   "cuminum cyminum"
+  ],
+  "pt-pt": [
+   "cominho",
+   "cominhos",
+   "cuminum cyminum"
+  ],
+  "sv-se": [
+   "spiskummin",
+   "cuminum cyminum",
+   "ostkummin"
+  ]
+ },
+ "curry": {
+  "ca-es": [
+   "curri"
+  ],
+  "da-dk": [
+   "karry"
+  ],
+  "de-de": [
+   "currypulver",
+   "curry",
+   "currygewürz",
+   "currymischung"
+  ],
+  "en-us": [
+   "curry powder"
+  ],
+  "es-es": [
+   "curry en polvo",
+   "polvo de curry",
+   "curry powder"
+  ],
+  "eu-es": [
+   "kurri hauts"
+  ],
+  "fr-fr": [
+   "curry",
+   "poudre de curry",
+   "curry en poudre",
+   "cari"
+  ],
+  "gl-es": [
+   "curry en po"
+  ],
+  "it-it": [
+   "curry",
+   "polvere di curry"
+  ],
+  "nb-no": [
+   "karri"
+  ],
+  "nl-nl": [
+   "kerrie",
+   "kerriepoeder"
+  ],
+  "pt-br": [],
+  "pt-pt": [
+   "caril"
+  ],
+  "sv-se": [
+   "curry"
+  ]
+ },
+ "dill": {
+  "ca-es": [
+   "anet",
+   "peucedanum graveolens",
+   "anethum graveolens"
+  ],
+  "da-dk": [
+   "dild",
+   "anethum graveolens"
+  ],
+  "de-de": [
+   "dill",
+   "dille",
+   "dillöl",
+   "anethum graveolens",
+   "gurkenkraut",
+   "dillkraut"
+  ],
+  "en-us": [
+   "anethum graveolens",
+   "dill"
+  ],
+  "es-es": [
+   "anethum graveolens",
+   "peucedanum sowa",
+   "eneldo",
+   "anetaverón",
+   "abezon domestico",
+   "aneldo",
+   "avezon doméstico",
+   "avezón doméstico",
+   "abezon doméstico",
+   "avezón domestico",
+   "neeneldo",
+   "avezon domestico",
+   "abeson",
+   "eneldo viscoso",
+   "abezón domestico",
+   "anega",
+   "anetaveron",
+   "hinojo fétido",
+   "anella",
+   "ferula marathrophylla",
+   "peucedanum graveolens",
+   "anethum sowa",
+   "abezón doméstico",
+   "hinojo hediondo",
+   "abesón",
+   "hinojo fetido",
+   "peucedanum anethum"
+  ],
+  "eu-es": [
+   "ezamihilu"
+  ],
+  "fr-fr": [
+   "aneth",
+   "aneth odorant",
+   "anethum graveolens",
+   "fenouil bâtard"
+  ],
+  "gl-es": [
+   "aneto"
+  ],
+  "it-it": [
+   "anethum graveolens",
+   "aneto"
+  ],
+  "nb-no": [
+   "dill",
+   "anethum graveolens"
+  ],
+  "nl-nl": [
+   "dille",
+   "anethum graveolens",
+   "gele dille"
+  ],
+  "pt-br": [
+   "endro",
+   "anethum graveolens"
+  ],
+  "pt-pt": [
+   "endro",
+   "aneto",
+   "anethum graveolens"
+  ],
+  "sv-se": [
+   "dill",
+   "anethum graveolens"
+  ]
+ },
+ "duck": {
+  "ca-es": [
+   "carn d'ànec"
+  ],
+  "da-dk": [
+   "and",
+   "andebryst"
+  ],
+  "de-de": [
+   "ente",
+   "entenbrust",
+   "entenfleisch"
+  ],
+  "en-us": [
+   "duck",
+   "duck meat",
+   "duck as food",
+   "duck flesh"
+  ],
+  "es-es": [
+   "pato"
+  ],
+  "eu-es": [],
+  "fr-fr": [
+   "viande de canard",
+   "canard",
+   "viande de cane",
+   "cane"
+  ],
+  "gl-es": [
+   "carne de pato"
+  ],
+  "it-it": [
+   "carne di anatra",
+   "carne d'anatra"
+  ],
+  "nb-no": [
+   "and"
+  ],
+  "nl-nl": [
+   "eendenvlees"
+  ],
+  "pt-br": [],
+  "pt-pt": [
+   "carne de pato"
+  ],
+  "sv-se": [
+   "anka"
+  ]
+ },
+ "egg": {
+  "ca-es": [
+   "ou"
+  ],
+  "da-dk": [
+   "æg"
+  ],
+  "de-de": [
+   "ei",
+   "eier"
+  ],
+  "en-us": [
+   "egg",
+   "eggs",
+   "egg as food"
+  ],
+  "es-es": [
+   "huevo",
+   "huevos"
+  ],
+  "eu-es": [
+   "arrautza"
+  ],
+  "fr-fr": [
+   "œuf",
+   "œufs"
+  ],
+  "gl-es": [
+   "ovo"
+  ],
+  "it-it": [
+   "uovo",
+   "uova"
+  ],
+  "nb-no": [
+   "egg",
+   "mategg"
+  ],
+  "nl-nl": [
+   "ei"
+  ],
+  "pt-br": [],
+  "pt-pt": [
+   "ovo como alimento",
+   "ovo",
+   "ovos",
+   "ovos como alimento"
+  ],
+  "sv-se": [
+   "ägg",
+   "ägg som mat"
+  ]
+ },
+ "eggplant": {
+  "ca-es": [
+   "alberginiera",
+   "albergínia"
+  ],
+  "da-dk": [
+   "aubergine"
+  ],
+  "de-de": [
+   "aubergine",
+   "eierfrucht",
+   "eierpflanze",
+   "melanzani"
+  ],
+  "en-us": [
+   "eggplant",
+   "eggfruit",
+   "mad apple",
+   "aubergine",
+   "brinjal",
+   "melongene",
+   "guinea squash",
+   "purple cucumber",
+   "white eggplant"
+  ],
+  "es-es": [
+   "berenjena"
+  ],
+  "eu-es": [
+   "aberjinia",
+   "berenjena"
+  ],
+  "fr-fr": [
+   "aubergine",
+   "aubergine violette",
+   "aubergine blanche",
+   "aubergine graffiti",
+   "aubergine longue",
+   "aubergine ronde"
+  ],
+  "gl-es": [
+   "berenxena"
+  ],
+  "it-it": [
+   "melanzana",
+   "melenzana"
+  ],
+  "nb-no": [
+   "aubergine"
+  ],
+  "nl-nl": [
+   "aubergine",
+   "white eggplant"
+  ],
+  "pt-br": [
+   "berinjela"
+  ],
+  "pt-pt": [
+   "beringela"
+  ],
+  "sv-se": [
+   "aubergine"
+  ]
+ },
+ "feta": {
+  "ca-es": [
+   "feta"
+  ],
+  "da-dk": [
+   "feta"
+  ],
+  "de-de": [
+   "feta",
+   "salzlakenkäse",
+   "balkankäse",
+   "fetakäse",
+   "feta käse"
+  ],
+  "en-us": [
+   "feta",
+   "feta cheese",
+   "φέτα"
+  ],
+  "es-es": [
+   "feta"
+  ],
+  "eu-es": [
+   "feta"
+  ],
+  "fr-fr": [
+   "feta",
+   "féta"
+  ],
+  "gl-es": [
+   "feta"
+  ],
+  "it-it": [
+   "feta"
+  ],
+  "nb-no": [
+   "feta"
+  ],
+  "nl-nl": [
+   "feta"
+  ],
+  "pt-br": [],
+  "pt-pt": [
+   "feta",
+   "fetta"
+  ],
+  "sv-se": [
+   "fetaost"
+  ]
+ },
+ "fig": {
+  "ca-es": [
+   "figa",
+   "figuera",
+   "cabrafiguera",
+   "ficus carica"
+  ],
+  "da-dk": [
+   "figen",
+   "almindelig figen"
+  ],
+  "de-de": [
+   "feige",
+   "echte feige",
+   "ficus carica",
+   "asvatha",
+   "feigenbaum"
+  ],
+  "en-us": [
+   "fig",
+   "ficus carica",
+   "common fig",
+   "fig plant"
+  ],
+  "es-es": [
+   "higo",
+   "ficus carica",
+   "higuera",
+   "ashuatta"
+  ],
+  "eu-es": [
+   "pikondo",
+   "ficus carica"
+  ],
+  "fr-fr": [
+   "figue",
+   "ficus carica",
+   "figuier commun",
+   "caprifiguier",
+   "figuier",
+   "figuier comestible"
+  ],
+  "gl-es": [
+   "figo",
+   "figueira"
+  ],
+  "it-it": [
+   "fico",
+   "ficus carica",
+   "ficoraccia",
+   "caprifico"
+  ],
+  "nb-no": [
+   "fiken",
+   "fikentre",
+   "ficus carica"
+  ],
+  "nl-nl": [
+   "vijg",
+   "vijgenboom",
+   "ficus carica"
+  ],
+  "pt-br": [
+   "figo",
+   "ficus carica"
+  ],
+  "pt-pt": [
+   "figo",
+   "figueira-comum",
+   "figueira da europa",
+   "figueira-da-europa",
+   "brebas"
+  ],
+  "sv-se": [
+   "fikon",
+   "ficus carica",
+   "fikonträd"
+  ]
+ },
+ "fish": {
+  "ca-es": [
+   "peix"
+  ],
+  "da-dk": [
+   "fisk",
+   "spisefisk"
+  ],
+  "de-de": [
+   "speisefisch",
+   "fisch"
+  ],
+  "en-us": [
+   "fish as food",
+   "edible fish",
+   "fish meat",
+   "fish flesh"
+  ],
+  "es-es": [
+   "pescado"
+  ],
+  "eu-es": [
+   "arrain",
+   "arrain jangarri",
+   "jateko arrain",
+   "arrainki"
+  ],
+  "fr-fr": [
+   "poisson",
+   "chair de poisson",
+   "viande de poisson",
+   "poisson comestible"
+  ],
+  "gl-es": [
+   "pescado"
+  ],
+  "it-it": [
+   "pesce"
+  ],
+  "nb-no": [
+   "fisk",
+   "matfisk"
+  ],
+  "nl-nl": [
+   "vis"
+  ],
+  "pt-br": [
+   "peixe como alimento",
+   "carne de peixe",
+   "pescado"
+  ],
+  "pt-pt": [],
+  "sv-se": [
+   "matfisk",
+   "fiskkött",
+   "fisk"
+  ]
+ },
+ "flour": {
+  "ca-es": [
+   "farina"
+  ],
+  "da-dk": [
+   "mel"
+  ],
+  "de-de": [
+   "mehl",
+   "universales mehl",
+   "universalmehl",
+   "glattes mehl",
+   "getreidemehl",
+   "mühlenfabrikat"
+  ],
+  "en-us": [
+   "flour"
+  ],
+  "es-es": [
+   "harina"
+  ],
+  "eu-es": [
+   "irin",
+   "hirin"
+  ],
+  "fr-fr": [
+   "farine"
+  ],
+  "gl-es": [
+   "fariña"
+  ],
+  "it-it": [
+   "farina"
+  ],
+  "nb-no": [
+   "mel",
+   "idealmel",
+   "mjøl",
+   "hvetemjøl",
+   "hvetemel"
+  ],
+  "nl-nl": [
+   "meel",
+   "tarwemeel",
+   "tarwebloem",
+   "bloem"
+  ],
+  "pt-br": [
+   "farinha"
+  ],
+  "pt-pt": [
+   "farinha"
+  ],
+  "sv-se": [
+   "mjöl",
+   "färskmjöl"
+  ]
+ },
+ "garlic": {
+  "ca-es": [
+   "all"
+  ],
+  "da-dk": [
+   "hvidløg"
+  ],
+  "de-de": [
+   "knoblauchzwiebel",
+   "knoblauch"
+  ],
+  "en-us": [
+   "garlic",
+   "head of garlic",
+   "bulb of garlic"
+  ],
+  "es-es": [
+   "ajo"
+  ],
+  "eu-es": [
+   "baratxuri",
+   "berakatz"
+  ],
+  "fr-fr": [
+   "tête d'ail",
+   "ail"
+  ],
+  "gl-es": [
+   "allo"
+  ],
+  "it-it": [
+   "aglio",
+   "agli",
+   "testa d'aglio",
+   "teste d'aglio",
+   "bulbo d'aglio",
+   "bulbi d'aglio"
+  ],
+  "nb-no": [
+   "hvitløk"
+  ],
+  "nl-nl": [
+   "knoflook"
+  ],
+  "pt-br": [],
+  "pt-pt": [
+   "alho"
+  ],
+  "sv-se": [
+   "vitlök"
+  ]
+ },
+ "gelatin": {
+  "ca-es": [
+   "gelatina"
+  ],
+  "da-dk": [
+   "gelatine",
+   "husblas"
+  ],
+  "de-de": [
+   "gelatine",
+   "speisegelatine",
+   "gelatinpulver",
+   "gelatinieren"
+  ],
+  "en-us": [
+   "gelatin",
+   "gelatine"
+  ],
+  "es-es": [
+   "gelatina",
+   "gelatinosa",
+   "grenetina",
+   "gelatinoso"
+  ],
+  "eu-es": [
+   "gelatina-hauts",
+   "gelatina"
+  ],
+  "fr-fr": [
+   "gélatine",
+   "gelatine",
+   "gélatine de porc"
+  ],
+  "gl-es": [
+   "xelatina"
+  ],
+  "it-it": [
+   "gelatina animale",
+   "gelatina"
+  ],
+  "nb-no": [
+   "gelatin"
+  ],
+  "nl-nl": [
+   "gelatine",
+   "geleermiddel"
+  ],
+  "pt-br": [],
+  "pt-pt": [
+   "gelatina"
+  ],
+  "sv-se": [
+   "gelatin"
+  ]
+ },
+ "ginger": {
+  "ca-es": [
+   "gingebre",
+   "zingiber officinale"
+  ],
+  "da-dk": [
+   "ægte ingefær",
+   "zingiber officinale",
+   "ingefær"
+  ],
+  "de-de": [
+   "ingwer",
+   "zingiber officinale",
+   "ingber"
+  ],
+  "en-us": [
+   "ginger",
+   "zingiber officinale",
+   "ginger root"
+  ],
+  "es-es": [
+   "zingiber officinale",
+   "kion",
+   "gengibre",
+   "jengibre",
+   "kión",
+   "cañacoros",
+   "ajengibre",
+   "canacoros"
+  ],
+  "eu-es": [
+   "jengibre",
+   "zingiber officinale"
+  ],
+  "fr-fr": [
+   "gingembre",
+   "zingiber officinale",
+   "zingiber officinalis",
+   "gingembre frais"
+  ],
+  "gl-es": [
+   "sinxebra",
+   "teudo",
+   "xenxibre"
+  ],
+  "it-it": [
+   "zingiber officinale",
+   "zenzero",
+   "zenzero comune"
+  ],
+  "nb-no": [
+   "ingefær",
+   "zingiber officinale"
+  ],
+  "nl-nl": [
+   "gember",
+   "zingiber officinale",
+   "ඉඟුරු"
+  ],
+  "pt-br": [
+   "zingiber officinale"
+  ],
+  "pt-pt": [
+   "gengibre",
+   "zingiber officinale",
+   "mangarataia"
+  ],
+  "sv-se": [
+   "ingefära",
+   "zingiber officinale"
+  ]
+ },
+ "grape": {
+  "ca-es": [
+   "raïm"
+  ],
+  "da-dk": [
+   "vindrue"
+  ],
+  "de-de": [
+   "weintraube",
+   "weinbeere",
+   "traube"
+  ],
+  "en-us": [
+   "grape",
+   "grapes"
+  ],
+  "es-es": [
+   "uva"
+  ],
+  "eu-es": [
+   "mahats"
+  ],
+  "fr-fr": [
+   "raisin"
+  ],
+  "gl-es": [
+   "uva"
+  ],
+  "it-it": [
+   "uva"
+  ],
+  "nb-no": [
+   "druer"
+  ],
+  "nl-nl": [
+   "druif",
+   "druiven"
+  ],
+  "pt-br": [
+   "uva"
+  ],
+  "pt-pt": [
+   "uva"
+  ],
+  "sv-se": [
+   "druva"
+  ]
+ },
+ "green bean": {
+  "ca-es": [
+   "mongeta tendra"
+  ],
+  "da-dk": [
+   "grønne bønner",
+   "bønnebelg"
+  ],
+  "de-de": [
+   "grüne bohne",
+   "stangenbohnen",
+   "keniabohnen",
+   "prinzessinnenbohnen"
+  ],
+  "en-us": [
+   "green bean",
+   "string bean",
+   "snap bean",
+   "filet bean",
+   "fine bean",
+   "french green bean"
+  ],
+  "es-es": [
+   "judía verde",
+   "frijolitos",
+   "frijolitos verdes",
+   "habichuelas",
+   "vainitas",
+   "chauchas",
+   "porotos verdes",
+   "judias verdes",
+   "sítao",
+   "ejote"
+  ],
+  "eu-es": [
+   "leka"
+  ],
+  "fr-fr": [
+   "haricot vert"
+  ],
+  "gl-es": [],
+  "it-it": [
+   "fagiolino",
+   "fagiolo mangiatutto",
+   "tegolina",
+   "cornetto",
+   "fagiolini"
+  ],
+  "nb-no": [
+   "aspargesbønner",
+   "brekkbønne"
+  ],
+  "nl-nl": [
+   "sperzieboon",
+   "sperziebonen",
+   "groene bonen",
+   "prinsessenboon",
+   "slaboon"
+  ],
+  "pt-br": [
+   "green beans"
+  ],
+  "pt-pt": [
+   "feijão-verde",
+   "vagem"
+  ],
+  "sv-se": [
+   "brytböna",
+   "haricots verts",
+   "brytbönor",
+   "gröna bönor"
+  ]
+ },
+ "ham": {
+  "ca-es": [
+   "pernil",
+   "cuixot"
+  ],
+  "da-dk": [
+   "skinke"
+  ],
+  "de-de": [
+   "schinken",
+   "hinterschinken",
+   "schinkenimitat",
+   "vorderschinken",
+   "formvorderschinken",
+   "nussschinken",
+   "gekochter schinken",
+   "schweineschinken"
+  ],
+  "en-us": [
+   "ham"
+  ],
+  "es-es": [
+   "jamón",
+   "jamon",
+   "pernil",
+   "jamones"
+  ],
+  "eu-es": [
+   "urdaiazpiko",
+   "pernil",
+   "xingar"
+  ],
+  "fr-fr": [
+   "jambon"
+  ],
+  "gl-es": [
+   "xamón"
+  ],
+  "it-it": [
+   "prosciutto"
+  ],
+  "nb-no": [
+   "skinke"
+  ],
+  "nl-nl": [
+   "ham",
+   "hesp",
+   "hamlap"
+  ],
+  "pt-br": [],
+  "pt-pt": [
+   "presunto",
+   "jimão",
+   "fiambre"
+  ],
+  "sv-se": [
+   "skinka",
+   "skinkor",
+   "pizzaskinka",
+   "helmuskelskinka",
+   "lufttorkad skinka",
+   "tumlad skinka"
+  ]
+ },
+ "hazelnut": {
+  "ca-es": [
+   "avellana"
+  ],
+  "da-dk": [
+   "hasselnød"
+  ],
+  "de-de": [
+   "haselnuss"
+  ],
+  "en-us": [
+   "hazelnut",
+   "filbert",
+   "cobnut",
+   "european hazelnut"
+  ],
+  "es-es": [
+   "avellana"
+  ],
+  "eu-es": [
+   "hur"
+  ],
+  "fr-fr": [
+   "noisette"
+  ],
+  "gl-es": [
+   "abelá"
+  ],
+  "it-it": [
+   "nocciola"
+  ],
+  "nb-no": [
+   "hasselnøtt"
+  ],
+  "nl-nl": [
+   "hazelnoot"
+  ],
+  "pt-br": [
+   "avelã"
+  ],
+  "pt-pt": [
+   "avelã"
+  ],
+  "sv-se": [
+   "hasselnöt"
+  ]
+ },
+ "herring": {
+  "ca-es": [],
+  "da-dk": [
+   "sild"
+  ],
+  "de-de": [
+   "hering"
+  ],
+  "en-us": [
+   "herring",
+   "herring as food",
+   "herring flesh",
+   "herring meat"
+  ],
+  "es-es": [],
+  "eu-es": [],
+  "fr-fr": [
+   "chair d'hareng",
+   "hareng"
+  ],
+  "gl-es": [],
+  "it-it": [],
+  "nb-no": [
+   "sild"
+  ],
+  "nl-nl": [],
+  "pt-br": [],
+  "pt-pt": [],
+  "sv-se": [
+   "sill"
+  ]
+ },
+ "honey": {
+  "ca-es": [
+   "mel"
+  ],
+  "da-dk": [
+   "honning"
+  ],
+  "de-de": [
+   "honig",
+   "bienenhonig"
+  ],
+  "en-us": [
+   "honey"
+  ],
+  "es-es": [
+   "miel",
+   "miel de abejas"
+  ],
+  "eu-es": [
+   "ezti"
+  ],
+  "fr-fr": [
+   "miel"
+  ],
+  "gl-es": [
+   "mel"
+  ],
+  "it-it": [
+   "miele"
+  ],
+  "nb-no": [
+   "honning"
+  ],
+  "nl-nl": [
+   "honing"
+  ],
+  "pt-br": [
+   "mel"
+  ],
+  "pt-pt": [
+   "mel"
+  ],
+  "sv-se": [
+   "honung"
+  ]
+ },
+ "jam": {
+  "ca-es": [
+   "conserva de fruita"
+  ],
+  "da-dk": [
+   "syltetøj",
+   "marmelade"
+  ],
+  "de-de": [
+   "marmelade",
+   "konfitüre",
+   "obstkonserve"
+  ],
+  "en-us": [
+   "jam",
+   "fruit preserves"
+  ],
+  "es-es": [
+   "conservas de frutas"
+  ],
+  "eu-es": [
+   "fruta kontserba"
+  ],
+  "fr-fr": [],
+  "gl-es": [
+   "conserva de froita"
+  ],
+  "it-it": [
+   "conserva di frutta"
+  ],
+  "nb-no": [
+   "syltetøy"
+  ],
+  "nl-nl": [],
+  "pt-br": [],
+  "pt-pt": [],
+  "sv-se": [
+   "sylt"
+  ]
+ },
+ "kale": {
+  "ca-es": [
+   "col verda",
+   "kale",
+   "col kale",
+   "col ploma"
+  ],
+  "da-dk": [
+   "grønkål"
+  ],
+  "de-de": [
+   "grünkohl",
+   "sabellinischer kohl",
+   "hochkohl",
+   "lippische palme",
+   "strunkkohl",
+   "federkohl",
+   "krauskohl",
+   "oldenburger palme",
+   "friesenpalme",
+   "friesische palme",
+   "winterkohl",
+   "zierkohl"
+  ],
+  "en-us": [
+   "kale",
+   "borecole"
+  ],
+  "es-es": [
+   "col rizada",
+   "grunkohl",
+   "col verde",
+   "kale portuguesa",
+   "col crespa"
+  ],
+  "eu-es": [
+   "aza berde",
+   "aza kizkur",
+   "kale aza",
+   "kale",
+   "kale kizkur"
+  ],
+  "fr-fr": [
+   "chou frisé",
+   "borecole",
+   "chou kale"
+  ],
+  "gl-es": [],
+  "it-it": [
+   "cavolo riccio"
+  ],
+  "nb-no": [
+   "grønnkål"
+  ],
+  "nl-nl": [
+   "boerenkool",
+   "krulkool",
+   "krolkool"
+  ],
+  "pt-br": [],
+  "pt-pt": [
+   "couve-de-folhas"
+  ],
+  "sv-se": [
+   "grönkål",
+   "prydnadskål"
+  ]
+ },
+ "ketchup": {
+  "ca-es": [
+   "quètxup",
+   "quetchup",
+   "kétchup",
+   "quetxup",
+   "ketchup"
+  ],
+  "da-dk": [
+   "ketchup"
+  ],
+  "de-de": [
+   "ketchup",
+   "ketschup",
+   "tomatenketchup"
+  ],
+  "en-us": [
+   "ketchup",
+   "catsup",
+   "tomato ketchup",
+   "sos coch",
+   "catchup"
+  ],
+  "es-es": [
+   "kétchup",
+   "catsup",
+   "cátsup",
+   "salsa cátsup",
+   "ketchup",
+   "salsa catsup"
+  ],
+  "eu-es": [
+   "ketchup"
+  ],
+  "fr-fr": [
+   "ketchup",
+   "le ketchup"
+  ],
+  "gl-es": [
+   "ketchup"
+  ],
+  "it-it": [
+   "ketchup"
+  ],
+  "nb-no": [
+   "ketchup",
+   "bananketchup",
+   "tomatketsjup",
+   "ketsjup",
+   "tomatketchup"
+  ],
+  "nl-nl": [
+   "tomatenketchup",
+   "ketchup"
+  ],
+  "pt-br": [],
+  "pt-pt": [
+   "ketchup",
+   "catchupe",
+   "catchup"
+  ],
+  "sv-se": [
+   "ketchup",
+   "catsup",
+   "tomatketchup",
+   "päppup"
+  ]
+ },
+ "lamb": {
+  "ca-es": [
+   "carn de xai",
+   "carn d'anyell",
+   "carn de corder"
+  ],
+  "da-dk": [
+   "lam",
+   "lammekød"
+  ],
+  "de-de": [
+   "lammfleisch",
+   "lämmernes"
+  ],
+  "en-us": [
+   "lamb meat",
+   "lamb"
+  ],
+  "es-es": [
+   "carne de cordero",
+   "cordero"
+  ],
+  "eu-es": [
+   "bildoski"
+  ],
+  "fr-fr": [
+   "viande d'agneau",
+   "agneau de lait",
+   "agneau"
+  ],
+  "gl-es": [
+   "carne de cordeiro"
+  ],
+  "it-it": [
+   "carne di agnello",
+   "abbacchio"
+  ],
+  "nb-no": [
+   "lammekjøtt"
+  ],
+  "nl-nl": [
+   "lamsvlees"
+  ],
+  "pt-br": [],
+  "pt-pt": [
+   "carne de cordeiro"
+  ],
+  "sv-se": [
+   "lammkött"
+  ]
+ },
+ "leek": {
+  "ca-es": [
+   "porro",
+   "allium porrum",
+   "allium ampeloprasum",
+   "all porro",
+   "ceballot",
+   "allium commutatum",
+   "allium multiflorum"
+  ],
+  "da-dk": [
+   "porre",
+   "allium porrum"
+  ],
+  "de-de": [
+   "lauch",
+   "allium porrum",
+   "porree",
+   "winterlauch",
+   "welschzwiebel",
+   "gemeiner lauch",
+   "spanischer lauch",
+   "fleischlauch",
+   "porrei"
+  ],
+  "en-us": [
+   "leek",
+   "leeks"
+  ],
+  "es-es": [
+   "puerro",
+   "allium porrum",
+   "alium porrum",
+   "ajo macho",
+   "ajos porros",
+   "puerros"
+  ],
+  "eu-es": [
+   "porru",
+   "allium ampeloprasum"
+  ],
+  "fr-fr": [
+   "poireau",
+   "allium porrum",
+   "poireaux",
+   "poireau baguette",
+   "poireau primeur"
+  ],
+  "gl-es": [
+   "allo porro"
+  ],
+  "it-it": [
+   "porro"
+  ],
+  "nb-no": [
+   "purreløk",
+   "allium porrum",
+   "purre"
+  ],
+  "nl-nl": [
+   "prei",
+   "allium porrum"
+  ],
+  "pt-br": [
+   "alho poró",
+   "poró",
+   "alho porrô",
+   "alho-porrô",
+   "alho porró",
+   "alho-porró",
+   "alho-poró",
+   "porró",
+   "porrô"
+  ],
+  "pt-pt": [
+   "alho-porro",
+   "alho porro",
+   "alho-francês",
+   "alho francês",
+   "allium porrum",
+   "allium ampeloprasum porrum",
+   "alho-macho",
+   "alho macho",
+   "porro",
+   "porro-bravo",
+   "porro bravo",
+   "porro-hortense",
+   "porro hortense"
+  ],
+  "sv-se": [
+   "purjolök",
+   "allium porrum",
+   "purjo",
+   "porjulök",
+   "purjulök",
+   "purjelök"
+  ]
+ },
+ "lemon": {
+  "ca-es": [
+   "llimoner",
+   "llima",
+   "llimó",
+   "llimera"
+  ],
+  "da-dk": [
+   "citron"
+  ],
+  "de-de": [
+   "zitrone",
+   "citrus ×limon",
+   "citrone",
+   "zitronenbaum",
+   "citrus limon"
+  ],
+  "en-us": [
+   "citrus × limon",
+   "citrus limon",
+   "citrus ×limon",
+   "lemon",
+   "citrus x limon",
+   "lemon tree"
+  ],
+  "es-es": [
+   "limonero",
+   "citrus × limon",
+   "citrus limon"
+  ],
+  "eu-es": [
+   "limoiondo",
+   "citrus × limon",
+   "zitroinondo",
+   "limoi",
+   "zitroin"
+  ],
+  "fr-fr": [
+   "citronnier",
+   "citrus × limon",
+   "citrus limon"
+  ],
+  "gl-es": [
+   "limoeiro"
+  ],
+  "it-it": [
+   "citrus × limon",
+   "limone",
+   "citrus x limon",
+   "citrus limon"
+  ],
+  "nb-no": [
+   "sitrontre",
+   "sitrustre",
+   "citrus ×limon",
+   "sitron",
+   "citronen"
+  ],
+  "nl-nl": [
+   "citroen",
+   "citrus limon"
+  ],
+  "pt-br": [
+   "citrus ×limon"
+  ],
+  "pt-pt": [
+   "limão",
+   "limoeiro",
+   "citrus × limon",
+   "citrus limon"
+  ],
+  "sv-se": [
+   "citron",
+   "citrus × limon"
+  ]
+ },
+ "lentil": {
+  "ca-es": [
+   "llentilla",
+   "lens culinaris",
+   "llentilles",
+   "llenties",
+   "llentia"
+  ],
+  "da-dk": [
+   "linser",
+   "ægte linse",
+   "lens culinaris",
+   "lens orientalis",
+   "ægte_linse"
+  ],
+  "de-de": [
+   "linse",
+   "lens culinaris",
+   "tellerlinse",
+   "küchen-linse",
+   "küchenlinse",
+   "lens esculenta",
+   "speiselinse"
+  ],
+  "en-us": [
+   "lens culinaris",
+   "lentil plant"
+  ],
+  "es-es": [
+   "lenteja",
+   "lens lens",
+   "ervum lens",
+   "vicia lens",
+   "lenteja verde",
+   "lens culinaris",
+   "l. culinaris"
+  ],
+  "eu-es": [
+   "dilista",
+   "lens culinaris",
+   "ziziri",
+   "ilar xabal"
+  ],
+  "fr-fr": [
+   "lentille cultivée",
+   "lens culinaris",
+   "lentille cultivee",
+   "lentille"
+  ],
+  "gl-es": [
+   "lentella",
+   "lens culinaris"
+  ],
+  "it-it": [
+   "lens culinaris",
+   "lenticchia"
+  ],
+  "nb-no": [
+   "linse",
+   "lens culinaris"
+  ],
+  "nl-nl": [
+   "linze",
+   "lens culinaris",
+   "linzen"
+  ],
+  "pt-br": [
+   "lens culinaris"
+  ],
+  "pt-pt": [
+   "lentilhas"
+  ],
+  "sv-se": [
+   "lins",
+   "lens culinaris",
+   "röda linser",
+   "linser"
+  ]
+ },
+ "lettuce": {
+  "ca-es": [
+   "enciam",
+   "enciams",
+   "lactuca sativa",
+   "encisam"
+  ],
+  "da-dk": [
+   "salat"
+  ],
+  "de-de": [
+   "gartensalat",
+   "lactuca sativa",
+   "salat"
+  ],
+  "en-us": [
+   "lactuca sativa",
+   "lettuce"
+  ],
+  "es-es": [
+   "lechuga",
+   "lactuca sativa",
+   "lechugón",
+   "lechugon"
+  ],
+  "eu-es": [
+   "uraza",
+   "letxuga",
+   "lactuca sativa"
+  ],
+  "fr-fr": [
+   "laitue",
+   "celtuce",
+   "laitue pommée",
+   "lactuca sativa",
+   "laitue iceberg",
+   "laitue cultivee"
+  ],
+  "gl-es": [
+   "leituga"
+  ],
+  "it-it": [
+   "lactuca sativa",
+   "lattuga"
+  ],
+  "nb-no": [
+   "hagesalat"
+  ],
+  "nl-nl": [
+   "sla",
+   "botersla",
+   "kropsla"
+  ],
+  "pt-br": [
+   "alface",
+   "lactuca sativa"
+  ],
+  "pt-pt": [
+   "alface",
+   "lactuca sativa"
+  ],
+  "sv-se": [
+   "sallat",
+   "lactuca sativa"
+  ]
+ },
+ "lime": {
+  "ca-es": [
+   "llimona dolça"
+  ],
+  "da-dk": [
+   "lime"
+  ],
+  "de-de": [
+   "limette",
+   "süße zitrone"
+  ],
+  "en-us": [
+   "lime",
+   "lime fruit",
+   "green lemon",
+   "sour lime"
+  ],
+  "es-es": [
+   "lima",
+   "limón verde",
+   "limón"
+  ],
+  "eu-es": [
+   "lima"
+  ],
+  "fr-fr": [
+   "lime",
+   "citron vert",
+   "lime acide"
+  ],
+  "gl-es": [
+   "lima"
+  ],
+  "it-it": [
+   "limetta",
+   "lime",
+   "lima"
+  ],
+  "nb-no": [
+   "lime"
+  ],
+  "nl-nl": [
+   "limoen",
+   "citroen"
+  ],
+  "pt-br": [
+   "lima",
+   "limão verde",
+   "limão",
+   "fruto da limeira"
+  ],
+  "pt-pt": [
+   "lima",
+   "limão verde",
+   "fruto da limeira"
+  ],
+  "sv-se": [
+   "lime"
+  ]
+ },
+ "mackerel": {
+  "ca-es": [],
+  "da-dk": [
+   "makrel"
+  ],
+  "de-de": [
+   "makrele"
+  ],
+  "en-us": [
+   "mackerel",
+   "mackerel as food",
+   "mackerel flesh",
+   "mackerel meat"
+  ],
+  "es-es": [],
+  "eu-es": [
+   "berdel"
+  ],
+  "fr-fr": [
+   "chair de maquereau",
+   "maquereau"
+  ],
+  "gl-es": [],
+  "it-it": [],
+  "nb-no": [
+   "makrell"
+  ],
+  "nl-nl": [],
+  "pt-br": [],
+  "pt-pt": [],
+  "sv-se": [
+   "makrill"
+  ]
+ },
+ "mango": {
+  "ca-es": [
+   "mango"
+  ],
+  "da-dk": [
+   "mango"
+  ],
+  "de-de": [
+   "mango",
+   "mangofrucht",
+   "mangopflaume",
+   "mangifera indica"
+  ],
+  "en-us": [
+   "mango",
+   "mangoes",
+   "mangifera indica"
+  ],
+  "es-es": [
+   "mango"
+  ],
+  "eu-es": [
+   "mango"
+  ],
+  "fr-fr": [
+   "mangue",
+   "mangue sauvage"
+  ],
+  "gl-es": [
+   "manga"
+  ],
+  "it-it": [
+   "mango"
+  ],
+  "nb-no": [
+   "mango",
+   "mangifera indica"
+  ],
+  "nl-nl": [
+   "mango"
+  ],
+  "pt-br": [
+   "manga",
+   "mangifera indica l."
+  ],
+  "pt-pt": [
+   "manga"
+  ],
+  "sv-se": [
+   "mango"
+  ]
+ },
+ "mayonnaise": {
+  "ca-es": [
+   "maionesa",
+   "maonesa",
+   "maioneses"
+  ],
+  "da-dk": [
+   "mayonnaise",
+   "mayonaise",
+   "majonæse"
+  ],
+  "de-de": [
+   "mayonnaise",
+   "majonaise",
+   "majonäse",
+   "mayo",
+   "majo"
+  ],
+  "en-us": [
+   "mayonnaise",
+   "mayo"
+  ],
+  "es-es": [
+   "mayonesa",
+   "mahonesa"
+  ],
+  "eu-es": [
+   "maionesa"
+  ],
+  "fr-fr": [
+   "mayonnaise",
+   "sauce mayonnaise"
+  ],
+  "gl-es": [
+   "maionesa"
+  ],
+  "it-it": [
+   "maionese"
+  ],
+  "nb-no": [
+   "majones"
+  ],
+  "nl-nl": [
+   "mayonaise",
+   "saus mayonnaise",
+   "mayonnaise",
+   "mayonnaisesaus",
+   "mayo"
+  ],
+  "pt-br": [
+   "maionese"
+  ],
+  "pt-pt": [
+   "maionese"
+  ],
+  "sv-se": [
+   "majonnäs",
+   "äkta majonnäs",
+   "majonäs"
+  ]
+ },
+ "milk": {
+  "ca-es": [
+   "llet de vaca"
+  ],
+  "da-dk": [
+   "mælk",
+   "sødmælk",
+   "letmælk",
+   "komælk"
+  ],
+  "de-de": [
+   "kuhmilch",
+   "milch"
+  ],
+  "en-us": [
+   "cow's milk",
+   "cow milk",
+   "milk",
+   "whole milk"
+  ],
+  "es-es": [
+   "leche de vaca"
+  ],
+  "eu-es": [
+   "behi-esne",
+   "behi esne"
+  ],
+  "fr-fr": [
+   "lait de vache"
+  ],
+  "gl-es": [
+   "leite de vaca"
+  ],
+  "it-it": [
+   "latte vaccino"
+  ],
+  "nb-no": [
+   "melk",
+   "kumelk"
+  ],
+  "nl-nl": [
+   "koemelk"
+  ],
+  "pt-br": [],
+  "pt-pt": [
+   "leite de vaca"
+  ],
+  "sv-se": [
+   "mjölk",
+   "komjölk"
+  ]
+ },
+ "minced meat": {
+  "ca-es": [
+   "carn picada"
+  ],
+  "da-dk": [
+   "hakket oksekød",
+   "fars",
+   "hakkekød",
+   "hakket kød"
+  ],
+  "de-de": [
+   "hackfleisch",
+   "gehacktes",
+   "faschiertes",
+   "gewiegtes",
+   "haschee"
+  ],
+  "en-us": [
+   "ground beef",
+   "minced beef",
+   "mince",
+   "minced meat",
+   "ground meat",
+   "ground round"
+  ],
+  "es-es": [
+   "carne picada"
+  ],
+  "eu-es": [
+   "haragi xehetu"
+  ],
+  "fr-fr": [
+   "viande hachée"
+  ],
+  "gl-es": [
+   "carne picada"
+  ],
+  "it-it": [
+   "carne macinata",
+   "carne trita",
+   "macinato",
+   "trita"
+  ],
+  "nb-no": [
+   "kjøttdeig"
+  ],
+  "nl-nl": [
+   "gehakt"
+  ],
+  "pt-br": [],
+  "pt-pt": [],
+  "sv-se": [
+   "köttfärs"
+  ]
+ },
+ "mint": {
+  "ca-es": [
+   "menta",
+   "mint"
+  ],
+  "da-dk": [
+   "mynte"
+  ],
+  "de-de": [
+   "minzen",
+   "basilikumminze",
+   "nudelminze",
+   "braune minze",
+   "minze",
+   "zitronenminze",
+   "bergamotteminze",
+   "orangenminze"
+  ],
+  "en-us": [
+   "menta",
+   "mint",
+   "mints"
+  ],
+  "es-es": [
+   "audibertia",
+   "preslia",
+   "yerba mota",
+   "hierbahuerto",
+   "menthella",
+   "pulegio"
+  ],
+  "eu-es": [
+   "menda"
+  ],
+  "fr-fr": [
+   "menthe",
+   "menthe verte",
+   "menthe poivrée",
+   "menthe marocaine",
+   "menthe fraîche",
+   "menthe douce"
+  ],
+  "gl-es": [
+   "menta"
+  ],
+  "it-it": [
+   "menta romana"
+  ],
+  "nb-no": [
+   "mynteslekta",
+   "mynte"
+  ],
+  "nl-nl": [
+   "munt",
+   "edelmunt",
+   "gembermunt"
+  ],
+  "pt-br": [],
+  "pt-pt": [
+   "levante miuda",
+   "hortelãs",
+   "levante-miúda",
+   "mentha citrata",
+   "hortelã",
+   "eré tuntún"
+  ],
+  "sv-se": [
+   "myntasläktet",
+   "mynta",
+   "mint",
+   "myntor"
+  ]
+ },
+ "mozzarella": {
+  "ca-es": [
+   "mozzarella"
+  ],
+  "da-dk": [
+   "mozzarella"
+  ],
+  "de-de": [
+   "mozzarella",
+   "fior di latte"
+  ],
+  "en-us": [
+   "mozzarella",
+   "mozzarella cheese"
+  ],
+  "es-es": [
+   "mozzarella",
+   "queso mozzarella",
+   "queso muzzarella",
+   "artes culinarias/ingredientes/queso mozzarella"
+  ],
+  "eu-es": [
+   "mozzarella",
+   "mozzarella gazta"
+  ],
+  "fr-fr": [
+   "mozzarella"
+  ],
+  "gl-es": [
+   "mozzarella"
+  ],
+  "it-it": [
+   "mozzarella",
+   "mozzarella tradizionale stg"
+  ],
+  "nb-no": [
+   "mozzarella",
+   "mozzarella di bufala",
+   "mozzarellaost"
+  ],
+  "nl-nl": [
+   "mozzarella"
+  ],
+  "pt-br": [],
+  "pt-pt": [
+   "mozarela",
+   "mozzarella",
+   "muçarela",
+   "mussarela"
+  ],
+  "sv-se": [
+   "mozzarella"
+  ]
+ },
+ "mushroom": {
+  "ca-es": [
+   "bolet comestible",
+   "bolets comestibles"
+  ],
+  "da-dk": [
+   "svampe",
+   "champignon",
+   "champignoner",
+   "spiselige svampe"
+  ],
+  "de-de": [
+   "pilze",
+   "champignons",
+   "speisepilz",
+   "speisepilze",
+   "eßbarer pilz"
+  ],
+  "en-us": [
+   "edible mushroom",
+   "mushroom",
+   "edible mushrooms",
+   "edible fungi",
+   "mushrooms as food"
+  ],
+  "es-es": [
+   "seta comestible",
+   "hongo comestible"
+  ],
+  "eu-es": [
+   "onddo jangarri",
+   "ziza jangarri"
+  ],
+  "fr-fr": [
+   "champignon comestible"
+  ],
+  "gl-es": [
+   "cogomelo comestible"
+  ],
+  "it-it": [
+   "fungo commestibile",
+   "fungo edule",
+   "fungo mangereccio"
+  ],
+  "nb-no": [
+   "sopp",
+   "champignon",
+   "matsopp",
+   "spiselig sopp"
+  ],
+  "nl-nl": [
+   "eetbare paddenstoel",
+   "eetbare paddestoel"
+  ],
+  "pt-br": [
+   "cogumelo comestível"
+  ],
+  "pt-pt": [
+   "cogumelo comestível",
+   "cogumelos comestíveis",
+   "recolectores de cogumelos"
+  ],
+  "sv-se": [
+   "svamp",
+   "champinjoner",
+   "matsvamp",
+   "handelssvamp"
+  ]
+ },
+ "mussel": {
+  "ca-es": [],
+  "da-dk": [
+   "muslinger",
+   "blåmuslinger"
+  ],
+  "de-de": [
+   "muschel",
+   "miesmuschel"
+  ],
+  "en-us": [
+   "mussel",
+   "mussel as food",
+   "mussel flesh",
+   "mussel meat"
+  ],
+  "es-es": [],
+  "eu-es": [],
+  "fr-fr": [
+   "chair de moule",
+   "moule"
+  ],
+  "gl-es": [],
+  "it-it": [],
+  "nb-no": [
+   "blåskjell"
+  ],
+  "nl-nl": [],
+  "pt-br": [],
+  "pt-pt": [],
+  "sv-se": [
+   "musslor"
+  ]
+ },
+ "mustard": {
+  "ca-es": [
+   "mostassa"
+  ],
+  "da-dk": [
+   "sennep"
+  ],
+  "de-de": [
+   "senf",
+   "mostrich",
+   "senfkörner"
+  ],
+  "en-us": [
+   "mustard",
+   "mustard condiment",
+   "culinary mustard"
+  ],
+  "es-es": [
+   "mostaza",
+   "jenabe"
+  ],
+  "eu-es": [
+   "mostaza",
+   "ziape"
+  ],
+  "fr-fr": [
+   "moutarde"
+  ],
+  "gl-es": [
+   "mostaza"
+  ],
+  "it-it": [
+   "senape"
+  ],
+  "nb-no": [
+   "sennep",
+   "sennepssaus"
+  ],
+  "nl-nl": [
+   "mosterd",
+   "dijonmosterd"
+  ],
+  "pt-br": [],
+  "pt-pt": [
+   "mostarda"
+  ],
+  "sv-se": [
+   "senap",
+   "bordssenap",
+   "senapsgul"
+  ]
+ },
+ "noodles": {
+  "ca-es": [
+   "fideus xinesos"
+  ],
+  "da-dk": [
+   "nudler",
+   "nudel"
+  ],
+  "de-de": [
+   "nudel",
+   "teigware",
+   "nudeln"
+  ],
+  "en-us": [
+   "noodle",
+   "noodles"
+  ],
+  "es-es": [
+   "fideo",
+   "aletría",
+   "fideos",
+   "tallarin",
+   "aletria"
+  ],
+  "eu-es": [
+   "ziriol",
+   "bermizela",
+   "fideo"
+  ],
+  "fr-fr": [
+   "nouille",
+   "nouilles chinoises",
+   "nouilles"
+  ],
+  "gl-es": [
+   "fideo chinés"
+  ],
+  "it-it": [
+   "pasta lunga",
+   "noodle",
+   "nudolini"
+  ],
+  "nb-no": [
+   "nudler",
+   "nudel"
+  ],
+  "nl-nl": [
+   "noedels",
+   "noedel",
+   "noodle",
+   "noodles"
+  ],
+  "pt-br": [
+   "talharim"
+  ],
+  "pt-pt": [
+   "talharim"
+  ],
+  "sv-se": [
+   "nudlar",
+   "snabbnudlar",
+   "nudel",
+   "aggnudlar"
+  ]
+ },
+ "nutmeg": {
+  "ca-es": [
+   "nou moscada",
+   "myristica fragrans"
+  ],
+  "da-dk": [
+   "muskatnød",
+   "muskatblomme",
+   "myristica"
+  ],
+  "de-de": [
+   "muskatnuss",
+   "muskat"
+  ],
+  "en-us": [
+   "nutmeg",
+   "nutmeg seed"
+  ],
+  "es-es": [
+   "nuez moscada"
+  ],
+  "eu-es": [
+   "intxaur muskatu"
+  ],
+  "fr-fr": [
+   "noix de muscade",
+   "noix muscade"
+  ],
+  "gl-es": [
+   "noz moscada"
+  ],
+  "it-it": [
+   "noce moscata"
+  ],
+  "nb-no": [
+   "muskatnøttslekten",
+   "muskatt",
+   "muskatnøtt",
+   "myristica fragrans"
+  ],
+  "nl-nl": [
+   "nootmuskaat",
+   "muskaatnoot",
+   "muskaat",
+   "myristica fragans",
+   "muskaatnoten"
+  ],
+  "pt-br": [
+   "noz-moscada"
+  ],
+  "pt-pt": [
+   "noz-moscada",
+   "moscadeira",
+   "nogueira moscada",
+   "noz moscada",
+   "nogueira-moscada",
+   "myristica fragans"
+  ],
+  "sv-se": [
+   "muskot",
+   "myristica fragrans",
+   "muskotnöt"
+  ]
+ },
+ "oats": {
+  "ca-es": [
+   "flocs de civada"
+  ],
+  "da-dk": [
+   "havregryn"
+  ],
+  "de-de": [
+   "haferflocken",
+   "schmelzflocken"
+  ],
+  "en-us": [
+   "rolled oats",
+   "oat flakes"
+  ],
+  "es-es": [
+   "copos de avena",
+   "cereal de avena"
+  ],
+  "eu-es": [
+   "olo-malutak"
+  ],
+  "fr-fr": [
+   "flocon d'avoine"
+  ],
+  "gl-es": [],
+  "it-it": [
+   "fiocchi d'avena"
+  ],
+  "nb-no": [
+   "havregryn"
+  ],
+  "nl-nl": [
+   "havermout"
+  ],
+  "pt-br": [
+   "flocos de aveia"
+  ],
+  "pt-pt": [
+   "flocos de aveia"
+  ],
+  "sv-se": [
+   "havregryn",
+   "valsade havregryn"
+  ]
+ },
+ "olive": {
+  "ca-es": [
+   "olivera",
+   "oliverar",
+   "oliveres"
+  ],
+  "da-dk": [
+   "oliven",
+   "olive"
+  ],
+  "de-de": [
+   "olivenbaum",
+   "oleaster",
+   "schwarze olive",
+   "echter ölbaum"
+  ],
+  "en-us": [
+   "olea europaea",
+   "olive tree",
+   "olive"
+  ],
+  "es-es": [
+   "olivo",
+   "olea europea",
+   "jocote de mico",
+   "aceituno",
+   "acebuche",
+   "empeltre",
+   "olivera"
+  ],
+  "eu-es": [
+   "olibondo",
+   "olibondo basatia",
+   "olibondo basati"
+  ],
+  "fr-fr": [
+   "olivier européen",
+   "olivier",
+   "bois d'olive noir",
+   "olivier d'europe"
+  ],
+  "gl-es": [
+   "oliveira"
+  ],
+  "it-it": [
+   "olea europaea",
+   "olivo",
+   "ulivi",
+   "olivi",
+   "patogeni chiave dell'olivo",
+   "olivastro",
+   "ulivo"
+  ],
+  "nb-no": [
+   "oliven",
+   "oliventre",
+   "europeisk oliventre"
+  ],
+  "nl-nl": [
+   "olijf",
+   "olijven",
+   "olijfboom"
+  ],
+  "pt-br": [
+   "oliveira"
+  ],
+  "pt-pt": [
+   "oliveira"
+  ],
+  "sv-se": [
+   "olivträd",
+   "olivkvist"
+  ]
+ },
+ "olive oil": {
+  "ca-es": [
+   "oli d'oliva",
+   "oli d’oliva"
+  ],
+  "da-dk": [
+   "olivenolie"
+  ],
+  "de-de": [
+   "olivenöl",
+   "baumöl",
+   "blume des öls",
+   "flor de aceite"
+  ],
+  "en-us": [
+   "olive oil",
+   "olive oils"
+  ],
+  "es-es": [
+   "aceite de oliva"
+  ],
+  "eu-es": [
+   "oliba olio",
+   "oliba-olio birjina",
+   "oliba-olio"
+  ],
+  "fr-fr": [
+   "huile d'olive",
+   "huile d’olive"
+  ],
+  "gl-es": [
+   "aceite de oliva"
+  ],
+  "it-it": [
+   "olio di oliva",
+   "olio d'oliva"
+  ],
+  "nb-no": [
+   "olivenolje"
+  ],
+  "nl-nl": [
+   "olijfolie"
+  ],
+  "pt-br": [
+   "azeite"
+  ],
+  "pt-pt": [
+   "azeite",
+   "oleicultura",
+   "azeite de oliva",
+   "óleo de oliva"
+  ],
+  "sv-se": [
+   "olivolja",
+   "extra virgin oil",
+   "virgin oil",
+   "extra jungfruolja",
+   "jungfruolja"
+  ]
+ },
+ "onion": {
+  "ca-es": [
+   "cebera"
+  ],
+  "da-dk": [
+   "løg",
+   "kepaløg"
+  ],
+  "de-de": [
+   "zwiebel",
+   "luftzwiebel",
+   "zwiebeln",
+   "sommerzwiebel",
+   "etagenzwiebel",
+   "speisezwiebel",
+   "gartenzwiebel",
+   "hauszwiebel",
+   "küchenzwiebel",
+   "gemeine zwiebel",
+   "zwiebellauch",
+   "allium cepa"
+  ],
+  "en-us": [
+   "onion",
+   "onion plant",
+   "allium cepa l."
+  ],
+  "es-es": [
+   "allium cepa",
+   "cebolla"
+  ],
+  "eu-es": [
+   "tipula",
+   "allium cepa",
+   "kipula"
+  ],
+  "fr-fr": [
+   "oignon",
+   "allium cepa",
+   "ognon",
+   "oignons"
+  ],
+  "gl-es": [
+   "cebola",
+   "allium"
+  ],
+  "it-it": [
+   "cipolla",
+   "allium coepa",
+   "allium cepa l."
+  ],
+  "nb-no": [
+   "vanlig løk",
+   "matløk",
+   "kepaløk",
+   "allium cepa",
+   "gul løk",
+   "rødløk",
+   "sølvløk",
+   "vårløk"
+  ],
+  "nl-nl": [
+   "ui",
+   "uien",
+   "juin",
+   "plantui",
+   "allium cepa",
+   "rode ui",
+   "ajuin"
+  ],
+  "pt-br": [
+   "cebola"
+  ],
+  "pt-pt": [
+   "cebola",
+   "allium cepa",
+   "cebolo"
+  ],
+  "sv-se": [
+   "lök",
+   "allium cepa",
+   "potatislök",
+   "röd lök",
+   "gul lök",
+   "gullök",
+   "matlök",
+   "rödlök",
+   "silverlök"
+  ]
+ },
+ "orange": {
+  "ca-es": [
+   "taronja"
+  ],
+  "da-dk": [
+   "appelsin"
+  ],
+  "de-de": [
+   "orange",
+   "apfelsine"
+  ],
+  "en-us": [
+   "orange",
+   "orange fruit",
+   "citrus orange"
+  ],
+  "es-es": [
+   "naranja"
+  ],
+  "eu-es": [
+   "laranja",
+   "laranjondo",
+   "citrus sinensis",
+   "urre-sagar"
+  ],
+  "fr-fr": [
+   "orange"
+  ],
+  "gl-es": [
+   "laranxa"
+  ],
+  "it-it": [
+   "arancia"
+  ],
+  "nb-no": [
+   "appelsin"
+  ],
+  "nl-nl": [
+   "sinaasappel",
+   "appelsien"
+  ],
+  "pt-br": [
+   "laranja"
+  ],
+  "pt-pt": [
+   "laranja"
+  ],
+  "sv-se": [
+   "apelsin"
+  ]
+ },
+ "oregano": {
+  "ca-es": [
+   "orenga",
+   "origanum vulgare",
+   "orégano",
+   "origan"
+  ],
+  "da-dk": [
+   "almindelig merian",
+   "origanum vulgare",
+   "vild merian",
+   "oregano"
+  ],
+  "de-de": [
+   "oregano",
+   "origanum vulgare",
+   "gemeiner dost",
+   "echter dost",
+   "dostenkraut",
+   "origano",
+   "gewöhnlicher dost",
+   "wilder majoran",
+   "dost",
+   "origan"
+  ],
+  "en-us": [
+   "origanum vulgare",
+   "wild marjoram",
+   "oregano"
+  ],
+  "es-es": [
+   "origanum vulgare",
+   "origanum creticum",
+   "origanum purpurescens",
+   "origanum virens",
+   "oreganin",
+   "urégano",
+   "origanum anglicum",
+   "origanum pruinosum",
+   "origanum minus",
+   "origanum oblongatum",
+   "origanum loureiroi",
+   "origanum barcense",
+   "furiegano",
+   "origanum humile",
+   "origanum angustifolium",
+   "origanum strobilaceum",
+   "uregano",
+   "orégano",
+   "órgano",
+   "oreganín",
+   "orégano común",
+   "orégano nano",
+   "orégano trenzado",
+   "orégano turco",
+   "orenga",
+   "oriégano",
+   "furiégano",
+   "mejorana silvestre",
+   "perigüel",
+   "uriégano",
+   "uriéganu"
+  ],
+  "eu-es": [
+   "oregano",
+   "origanum vulgare"
+  ],
+  "fr-fr": [
+   "origanum vulgare",
+   "origan",
+   "marjolaine sauvage"
+  ],
+  "gl-es": [
+   "ourego",
+   "origanum vulgare"
+  ],
+  "it-it": [
+   "origanum vulgare",
+   "origano"
+  ],
+  "nb-no": [
+   "bergmynte",
+   "origanum vulgare",
+   "kung"
+  ],
+  "nl-nl": [
+   "wilde marjolein",
+   "origanum vulgare",
+   "oregano"
+  ],
+  "pt-br": [
+   "orégano"
+  ],
+  "pt-pt": [
+   "orégano",
+   "origanum vulgare",
+   "orégãos",
+   "oregano",
+   "hissopo",
+   "orégão"
+  ],
+  "sv-se": [
+   "kungsmynta",
+   "origanum vulgare",
+   "vildmejram",
+   "konig",
+   "oregano",
+   "dosta",
+   "frimodig",
+   "vild mejram",
+   "koning",
+   "origan"
+  ]
+ },
+ "paprika": {
+  "ca-es": [
+   "pebre roig",
+   "piment vermell",
+   "pebre vermell",
+   "pebre bord",
+   "pimentó"
+  ],
+  "da-dk": [
+   "paprika"
+  ],
+  "de-de": [
+   "paprika",
+   "paprikapulver"
+  ],
+  "en-us": [
+   "paprika"
+  ],
+  "es-es": [
+   "pimentón",
+   "ají de color",
+   "paprika",
+   "páprica",
+   "pimenton",
+   "aji de color",
+   "paprica"
+  ],
+  "eu-es": [
+   "piperrauts"
+  ],
+  "fr-fr": [
+   "paprika"
+  ],
+  "gl-es": [
+   "pemento"
+  ],
+  "it-it": [
+   "paprica",
+   "paprika"
+  ],
+  "nb-no": [
+   "paprika"
+  ],
+  "nl-nl": [
+   "paprikapoeder"
+  ],
+  "pt-br": [
+   "páprica"
+  ],
+  "pt-pt": [
+   "páprica",
+   "colorau"
+  ],
+  "sv-se": [
+   "paprikapulver"
+  ]
+ },
+ "parmesan": {
+  "ca-es": [
+   "formatge parmesà",
+   "formatge de parma",
+   "parmigiano reggiano",
+   "parmesà"
+  ],
+  "da-dk": [
+   "parmesan",
+   "parmigiano-reggiano",
+   "parmesanost"
+  ],
+  "de-de": [
+   "parmesan",
+   "parmesankäse",
+   "parmigiano reggiano",
+   "parmigiano-reggiano",
+   "parmigiano"
+  ],
+  "en-us": [
+   "parmesan",
+   "parmesan cheese",
+   "parmigiano-reggiano",
+   "parmigiano reggiano",
+   "parmigiano"
+  ],
+  "es-es": [
+   "queso parmesano",
+   "parmesano",
+   "parmigiano reggiano",
+   "reggiano"
+  ],
+  "eu-es": [
+   "parmako gazta",
+   "parmigiano-reggiano",
+   "parmigiano reggiano",
+   "parmesano"
+  ],
+  "fr-fr": [
+   "parmigiano reggiano",
+   "parmesan",
+   "parmiggiano reggiano dop",
+   "parmigiano reggiano dop",
+   "parmesan reggien"
+  ],
+  "gl-es": [
+   "parmesano",
+   "queixo parmesano"
+  ],
+  "it-it": [
+   "parmigiano-reggiano",
+   "parmigiano reggiano",
+   "parmigiano"
+  ],
+  "nb-no": [
+   "parmesan",
+   "parmesanost",
+   "parmigiano reggiano",
+   "grana padano",
+   "parmigiano"
+  ],
+  "nl-nl": [
+   "parmezaanse kaas",
+   "parmigiano-reggiano",
+   "parmigiano reggiano"
+  ],
+  "pt-br": [
+   "parmesão"
+  ],
+  "pt-pt": [
+   "parmesão",
+   "parmigiano reggiano",
+   "parmigiano-reggiano",
+   "queijo parmesão"
+  ],
+  "sv-se": [
+   "parmesan",
+   "parmesanost",
+   "parmigiano"
+  ]
+ },
+ "parsley": {
+  "ca-es": [
+   "julivert",
+   "petroselinum crispum",
+   "junivert"
+  ],
+  "da-dk": [
+   "persille"
+  ],
+  "de-de": [
+   "petersilie",
+   "petersil",
+   "petroselinum crispum",
+   "peterling",
+   "petergrün"
+  ],
+  "en-us": [
+   "parsley",
+   "garden parsley",
+   "petroselinum crispum"
+  ],
+  "es-es": [
+   "petroselinum crispum",
+   "petroselinum hortense",
+   "perejil",
+   "ligustico peregrino",
+   "apio de piedras",
+   "perexil",
+   "perejil rizo",
+   "prexil",
+   "perejil en rama",
+   "petroselino",
+   "peregil",
+   "prejilo"
+  ],
+  "eu-es": [
+   "perrexil",
+   "petroselinum hortense",
+   "petroselinum crispum"
+  ],
+  "fr-fr": [
+   "persil",
+   "petroselinum sativum",
+   "petroselinum crispum",
+   "persil plat",
+   "persil frisé",
+   "persil italien",
+   "persil commun",
+   "grand persil"
+  ],
+  "gl-es": [
+   "perexil",
+   "pirixel"
+  ],
+  "it-it": [
+   "petroselinum crispum",
+   "petroselinum hortense",
+   "prezzemolo"
+  ],
+  "nb-no": [
+   "persille",
+   "petroselinum",
+   "petroselinum crispum"
+  ],
+  "nl-nl": [
+   "peterselie",
+   "petroselinum crispum",
+   "tuinpeterselie"
+  ],
+  "pt-br": [
+   "salsinha",
+   "cheiro-verde"
+  ],
+  "pt-pt": [
+   "salsa",
+   "petroselinum crispum",
+   "cheiro verde",
+   "ligustico do reino"
+  ],
+  "sv-se": [
+   "persilja",
+   "petroselinum crispum",
+   "petroselinum neapolitanum",
+   "persiljerot",
+   "bladpersilja"
+  ]
+ },
+ "pasta": {
+  "ca-es": [
+   "pasta"
+  ],
+  "da-dk": [
+   "pasta"
+  ],
+  "de-de": [
+   "pasta"
+  ],
+  "en-us": [
+   "pasta"
+  ],
+  "es-es": [
+   "pasta"
+  ],
+  "eu-es": [
+   "pasta",
+   "oreki"
+  ],
+  "fr-fr": [
+   "pâtes alimentaires",
+   "pasta",
+   "pâtes"
+  ],
+  "gl-es": [
+   "pasta"
+  ],
+  "it-it": [
+   "pasta italiana",
+   "pasta alimentare"
+  ],
+  "nb-no": [
+   "pasta"
+  ],
+  "nl-nl": [
+   "pasta"
+  ],
+  "pt-br": [
+   "massa alimentícia",
+   "pasta",
+   "massa"
+  ],
+  "pt-pt": [
+   "massa alimentícia"
+  ],
+  "sv-se": [
+   "pasta"
+  ]
+ },
+ "pea": {
+  "ca-es": [
+   "pisum sativum",
+   "xítxero",
+   "pésol",
+   "pesol",
+   "pesolera",
+   "pèsol",
+   "pesoler"
+  ],
+  "da-dk": [
+   "ærter",
+   "ært",
+   "almindelig ært"
+  ],
+  "de-de": [
+   "erbse",
+   "gartenerbse",
+   "schalerbse",
+   "speiseerbse",
+   "markerbse",
+   "erbsenpflanze"
+  ],
+  "en-us": [
+   "pisum sativum",
+   "pea plant",
+   "peas",
+   "pea"
+  ],
+  "es-es": [
+   "guisante",
+   "pisum vulgare",
+   "alverja",
+   "arveja",
+   "chícharo",
+   "p. sativum",
+   "chicharo"
+  ],
+  "eu-es": [
+   "ilar",
+   "ilarra",
+   "pisum sativum"
+  ],
+  "fr-fr": [
+   "pois",
+   "pois mangetout",
+   "pois commun",
+   "pois gourmand",
+   "pois cassé",
+   "pois cassés",
+   "pois sec",
+   "pois fourrager",
+   "petits pois"
+  ],
+  "gl-es": [
+   "chícharo",
+   "tirabeque",
+   "ervella"
+  ],
+  "it-it": [
+   "pisum sativum",
+   "pisello"
+  ],
+  "nb-no": [
+   "erter",
+   "pisum sativum",
+   "hageert",
+   "ert"
+  ],
+  "nl-nl": [
+   "erwt",
+   "spliterwt",
+   "tuinerwt",
+   "doperwt",
+   "erwten",
+   "märgärt"
+  ],
+  "pt-br": [
+   "ervilha"
+  ],
+  "pt-pt": [
+   "ervilha",
+   "ervilheira",
+   "ervilhas"
+  ],
+  "sv-se": [
+   "ärtor",
+   "ärt",
+   "gula ärter",
+   "gula ärtor",
+   "ärta",
+   "sockerärtor",
+   "trädgårdsärter",
+   "råa ärtor",
+   "ärter",
+   "märgärt"
+  ]
+ },
+ "peach": {
+  "ca-es": [
+   "préssec"
+  ],
+  "da-dk": [
+   "ferskenfrugt",
+   "fersken"
+  ],
+  "de-de": [
+   "pfirsich",
+   "nektarine"
+  ],
+  "en-us": [
+   "peach",
+   "peach fruit",
+   "peachfruit"
+  ],
+  "es-es": [
+   "melocotón",
+   "malacatón",
+   "durazno"
+  ],
+  "eu-es": [
+   "mertxika"
+  ],
+  "fr-fr": [
+   "pêche",
+   "pêche de vigne"
+  ],
+  "gl-es": [
+   "pexego"
+  ],
+  "it-it": [
+   "pesca"
+  ],
+  "nb-no": [
+   "fersken"
+  ],
+  "nl-nl": [
+   "perzik"
+  ],
+  "pt-br": [],
+  "pt-pt": [],
+  "sv-se": [
+   "persika"
+  ]
+ },
+ "peanut": {
+  "ca-es": [
+   "cacauet",
+   "maní",
+   "arachis hypogaea",
+   "cacauets"
+  ],
+  "da-dk": [
+   "jordnød",
+   "peanut",
+   "peanuts"
+  ],
+  "de-de": [
+   "erdnuss",
+   "aschantinuss",
+   "kamerunnuss",
+   "arachis hypogaea",
+   "arachisnuss"
+  ],
+  "en-us": [
+   "peanut",
+   "arachis hypogaea",
+   "groundnut",
+   "earthnut",
+   "goober",
+   "pindar",
+   "monkey nut",
+   "peanuts",
+   "ground nuts",
+   "peanuts, raw"
+  ],
+  "es-es": [
+   "arachis hypogaea",
+   "maníes",
+   "cacahuate",
+   "lathyrus esquirolii",
+   "cacahuete",
+   "alcahué",
+   "manies",
+   "alcahue",
+   "maní",
+   "arachis nambyquarae"
+  ],
+  "eu-es": [
+   "kakahuete"
+  ],
+  "fr-fr": [
+   "arachide",
+   "arachis hypogaea",
+   "cacahouète",
+   "cacahuete",
+   "arachides",
+   "cacahouette",
+   "cacahuètes",
+   "cacahuète",
+   "pinotte",
+   "karako"
+  ],
+  "gl-es": [
+   "cacahuete",
+   "maní"
+  ],
+  "it-it": [
+   "arachis hypogaea"
+  ],
+  "nb-no": [
+   "peanøtt",
+   "peanøttplante",
+   "arachis hypogaea"
+  ],
+  "nl-nl": [
+   "pinda",
+   "arachis hypogaea",
+   "grondnoot",
+   "aardnoot",
+   "doppinda",
+   "pindanoot",
+   "apennoot"
+  ],
+  "pt-br": [
+   "arachis hypogaea"
+  ],
+  "pt-pt": [
+   "amendoim",
+   "arachis hypogaea",
+   "caranga",
+   "mepinda",
+   "amendoins",
+   "ginguba",
+   "manobi",
+   "cacauete",
+   "alcagoita",
+   "amendoin",
+   "groundnuts",
+   "aráquide",
+   "jiguba",
+   "carango",
+   "mancarra",
+   "alcagoitas"
+  ],
+  "sv-se": [
+   "jordnöt",
+   "arachis hypogaea",
+   "jordnötter"
+  ]
+ },
+ "pear": {
+  "ca-es": [
+   "perera"
+  ],
+  "da-dk": [
+   "pære"
+  ],
+  "de-de": [
+   "birnen",
+   "pyrus"
+  ],
+  "en-us": [
+   "pyrus",
+   "pear genus",
+   "pear",
+   "pear trees",
+   "pear tree"
+  ],
+  "es-es": [
+   "pyrus"
+  ],
+  "eu-es": [
+   "udareondo"
+  ],
+  "fr-fr": [
+   "pyrus",
+   "poiriers"
+  ],
+  "gl-es": [
+   "pyrus"
+  ],
+  "it-it": [
+   "pyrus",
+   "pero"
+  ],
+  "nb-no": [
+   "pære",
+   "pæreslekta"
+  ],
+  "nl-nl": [
+   "peer",
+   "pyrus"
+  ],
+  "pt-br": [
+   "pyrus"
+  ],
+  "pt-pt": [
+   "pera"
+  ],
+  "sv-se": [
+   "päron",
+   "päronsläktet"
+  ]
+ },
+ "pineapple": {
+  "ca-es": [
+   "ananàs",
+   "pinya americana",
+   "pinya tropical",
+   "ananas comosus",
+   "pinya d'amèrica"
+  ],
+  "da-dk": [
+   "almindelig ananas",
+   "ananas comosus"
+  ],
+  "de-de": [
+   "ananas comosus"
+  ],
+  "en-us": [
+   "ananas comosus",
+   "pineapple",
+   "ananas",
+   "anana"
+  ],
+  "es-es": [
+   "ananas comosus",
+   "ananá",
+   "piña",
+   "anana"
+  ],
+  "eu-es": [
+   "anana",
+   "ananas comosus"
+  ],
+  "fr-fr": [
+   "ananas comosus"
+  ],
+  "gl-es": [
+   "ananás",
+   "ananas comosus"
+  ],
+  "it-it": [
+   "ananas comosus"
+  ],
+  "nb-no": [
+   "vanlig ananas",
+   "ananas",
+   "ananas comosus"
+  ],
+  "nl-nl": [
+   "ananas",
+   "ananas comosus"
+  ],
+  "pt-br": [
+   "abacaxizeiro",
+   "abacaxi",
+   "ananas comosus",
+   "ananás"
+  ],
+  "pt-pt": [
+   "ananás",
+   "abacaxi",
+   "abacaxi-branco",
+   "aberas",
+   "ananá",
+   "ananaseiro",
+   "nanás",
+   "nanaseiro",
+   "ananas comosus"
+  ],
+  "sv-se": [
+   "ananas",
+   "ananas comosus"
+  ]
+ },
+ "plum": {
+  "ca-es": [
+   "pruna"
+  ],
+  "da-dk": [
+   "blomme"
+  ],
+  "de-de": [
+   "pflaumen",
+   "pflaume",
+   "quetsche"
+  ],
+  "en-us": [
+   "plum",
+   "plums"
+  ],
+  "es-es": [
+   "ciruela"
+  ],
+  "eu-es": [
+   "aran",
+   "okaran"
+  ],
+  "fr-fr": [
+   "prune"
+  ],
+  "gl-es": [
+   "ameixa"
+  ],
+  "it-it": [
+   "susina"
+  ],
+  "nb-no": [
+   "plomme",
+   "plommer"
+  ],
+  "nl-nl": [
+   "pruim"
+  ],
+  "pt-br": [],
+  "pt-pt": [
+   "ameixa"
+  ],
+  "sv-se": [
+   "plommon"
+  ]
+ },
+ "pork": {
+  "ca-es": [
+   "carn de porc",
+   "carn magra"
+  ],
+  "da-dk": [
+   "svinekød",
+   "flæsk"
+  ],
+  "de-de": [
+   "schweinefleisch",
+   "schwein"
+  ],
+  "en-us": [
+   "pork",
+   "pigmeat",
+   "pig meat",
+   "pork meat"
+  ],
+  "es-es": [
+   "carne de cerdo",
+   "carne de puerco",
+   "carne porcina",
+   "carne de porcino"
+  ],
+  "eu-es": [
+   "txerriki"
+  ],
+  "fr-fr": [
+   "viande de porc",
+   "viande de cochon",
+   "porc"
+  ],
+  "gl-es": [
+   "carne de porco",
+   "carne porcina",
+   "carne suína"
+  ],
+  "it-it": [
+   "carne di maiale",
+   "carne di porco",
+   "carne suina",
+   "suino",
+   "porco",
+   "maiale"
+  ],
+  "nb-no": [
+   "svinekjøtt",
+   "svin",
+   "grisekjøtt"
+  ],
+  "nl-nl": [
+   "varkensvlees"
+  ],
+  "pt-br": [
+   "carne de porco"
+  ],
+  "pt-pt": [
+   "carne de porco",
+   "carne suína"
+  ],
+  "sv-se": [
+   "fläskkött",
+   "sidfläsk",
+   "griskött",
+   "fläsk"
+  ]
+ },
+ "potato": {
+  "ca-es": [
+   "patata",
+   "creïlla",
+   "pataca",
+   "queraïlla",
+   "creaïlla",
+   "crilla",
+   "queredilla",
+   "queradilla",
+   "quereguilla",
+   "querilla",
+   "trumfa",
+   "trufa"
+  ],
+  "da-dk": [
+   "kartoffel"
+  ],
+  "de-de": [
+   "kartoffelknolle",
+   "erdapfel",
+   "grundbirne",
+   "grumbeer",
+   "herdöpfel",
+   "kartoffel"
+  ],
+  "en-us": [
+   "potato",
+   "spud"
+  ],
+  "es-es": [
+   "papa",
+   "patata",
+   "batata"
+  ],
+  "eu-es": [
+   "patata"
+  ],
+  "fr-fr": [
+   "pomme de terre",
+   "patate",
+   "pomme-de-terre"
+  ],
+  "gl-es": [
+   "pataca",
+   "baloca",
+   "castaña da terra"
+  ],
+  "it-it": [
+   "patata"
+  ],
+  "nb-no": [
+   "potet",
+   "jordeple"
+  ],
+  "nl-nl": [
+   "aardappel"
+  ],
+  "pt-br": [],
+  "pt-pt": [
+   "batata"
+  ],
+  "sv-se": [
+   "potatis"
+  ]
+ },
+ "pumpkin": {
+  "ca-es": [
+   "carabassa",
+   "cucurbita",
+   "carbassera de rabequet",
+   "carbassa"
+  ],
+  "da-dk": [
+   "græskar",
+   "cucurbita"
+  ],
+  "de-de": [
+   "kürbis"
+  ],
+  "en-us": [
+   "pumpkin"
+  ],
+  "es-es": [
+   "calabaza gigante"
+  ],
+  "eu-es": [
+   "kuia"
+  ],
+  "fr-fr": [
+   "citrouille"
+  ],
+  "gl-es": [],
+  "it-it": [
+   "zucca"
+  ],
+  "nb-no": [
+   "gresskar",
+   "cucurbita",
+   "graskar"
+  ],
+  "nl-nl": [
+   "pompoen",
+   "cucurbita",
+   "pompoenbloem",
+   "pompoenpit"
+  ],
+  "pt-br": [
+   "abóbora"
+  ],
+  "pt-pt": [
+   "abóbora",
+   "jerimum"
+  ],
+  "sv-se": [
+   "pumpa"
+  ]
+ },
+ "quinoa": {
+  "ca-es": [
+   "quinoa"
+  ],
+  "da-dk": [
+   "quinoa"
+  ],
+  "de-de": [
+   "quinoa",
+   "chenopodium quinoa",
+   "andenhirse",
+   "inkakorn",
+   "inkareis",
+   "perureis",
+   "reismelde",
+   "reisspinat"
+  ],
+  "en-us": [
+   "chenopodium quinoa",
+   "quinua",
+   "quinoa"
+  ],
+  "es-es": [
+   "chenopodium quinoa",
+   "quinua",
+   "quínoa",
+   "kinwa",
+   "quinoa",
+   "arroz andino"
+  ],
+  "eu-es": [
+   "kinoa"
+  ],
+  "fr-fr": [
+   "quinoa",
+   "chenopodium quinoa"
+  ],
+  "gl-es": [
+   "quinoa"
+  ],
+  "it-it": [
+   "chenopodium quinoa",
+   "quinoa"
+  ],
+  "nb-no": [
+   "quinoa"
+  ],
+  "nl-nl": [
+   "quinoa",
+   "chenopodium quinoa"
+  ],
+  "pt-br": [
+   "chenopodium quinoa"
+  ],
+  "pt-pt": [
+   "quinoa"
+  ],
+  "sv-se": [
+   "quinoa"
+  ]
+ },
+ "radish": {
+  "ca-es": [
+   "rave",
+   "raphanus sativus"
+  ],
+  "da-dk": [
+   "radise"
+  ],
+  "de-de": [
+   "garten-rettich",
+   "radieschen",
+   "raphanus sativus",
+   "rettich"
+  ],
+  "en-us": [
+   "raphanus sativus",
+   "radish"
+  ],
+  "es-es": [
+   "rábano",
+   "raphanus sativus",
+   "rabano"
+  ],
+  "eu-es": [
+   "errefau"
+  ],
+  "fr-fr": [
+   "radis",
+   "radis rose",
+   "radis noir",
+   "radis botte"
+  ],
+  "gl-es": [
+   "ravo"
+  ],
+  "it-it": [
+   "ravanello",
+   "raphanus sativus"
+  ],
+  "nb-no": [
+   "reddik",
+   "raphanus sativus"
+  ],
+  "nl-nl": [
+   "radijs"
+  ],
+  "pt-br": [
+   "rabanete"
+  ],
+  "pt-pt": [
+   "rabanete",
+   "raphanus sativus"
+  ],
+  "sv-se": [
+   "rädisa",
+   "raphanus sativus"
+  ]
+ },
+ "raisin": {
+  "ca-es": [
+   "pansa"
+  ],
+  "da-dk": [
+   "rosin"
+  ],
+  "de-de": [
+   "rosine",
+   "korinthe"
+  ],
+  "en-us": [
+   "raisin",
+   "dried raisin",
+   "raisins"
+  ],
+  "es-es": [
+   "pasa",
+   "pasas",
+   "uva pasa"
+  ],
+  "eu-es": [
+   "mahaspasa",
+   "mahats pasa"
+  ],
+  "fr-fr": [
+   "raisin sec",
+   "raisin de corinthe",
+   "sultanine"
+  ],
+  "gl-es": [
+   "pasa"
+  ],
+  "it-it": [
+   "uva passa",
+   "uvetta"
+  ],
+  "nb-no": [
+   "rosin"
+  ],
+  "nl-nl": [
+   "rozijn",
+   "rozijnen",
+   "krent",
+   "krenten",
+   "krenten en rozijnen"
+  ],
+  "pt-br": [
+   "passa"
+  ],
+  "pt-pt": [
+   "passa"
+  ],
+  "sv-se": [
+   "russin"
+  ]
+ },
+ "raspberry": {
+  "ca-es": [
+   "rubus",
+   "gerd",
+   "rubus idaeus"
+  ],
+  "da-dk": [
+   "hindbær"
+  ],
+  "de-de": [
+   "himbeere",
+   "rubus idaeus"
+  ],
+  "en-us": [
+   "rubus idaeus",
+   "red raspberry",
+   "european raspberry",
+   "raspberry",
+   "european red raspberry"
+  ],
+  "es-es": [
+   "rubus idaeus",
+   "frambuesa",
+   "frambueso"
+  ],
+  "eu-es": [
+   "mugurdiondo",
+   "rubus idaeus"
+  ],
+  "fr-fr": [
+   "framboisier",
+   "rubus idaeus",
+   "framboise"
+  ],
+  "gl-es": [
+   "rubus idaeus",
+   "framboeseiro"
+  ],
+  "it-it": [
+   "rubus idaeus",
+   "lampone rosso",
+   "lampone europeo",
+   "lampone"
+  ],
+  "nb-no": [
+   "bringebær",
+   "rubus idaeus"
+  ],
+  "nl-nl": [
+   "framboos"
+  ],
+  "pt-br": [
+   "rubus idaeus"
+  ],
+  "pt-pt": [
+   "framboesa",
+   "framboeseira"
+  ],
+  "sv-se": [
+   "hallon",
+   "rubus idaeus"
+  ]
+ },
+ "rhubarb": {
+  "ca-es": [
+   "ruibarbre"
+  ],
+  "da-dk": [
+   "rabarber"
+  ],
+  "de-de": [
+   "rhabarber"
+  ],
+  "en-us": [
+   "rhubarb"
+  ],
+  "es-es": [
+   "ruibarbo"
+  ],
+  "eu-es": [],
+  "fr-fr": [
+   "rhubarbe"
+  ],
+  "gl-es": [],
+  "it-it": [
+   "rabarbaro"
+  ],
+  "nb-no": [
+   "rabarbra"
+  ],
+  "nl-nl": [
+   "rabarber"
+  ],
+  "pt-br": [],
+  "pt-pt": [
+   "ruibarbo"
+  ],
+  "sv-se": [
+   "rabarber"
+  ]
+ },
+ "rice": {
+  "ca-es": [
+   "arròs"
+  ],
+  "da-dk": [
+   "ris"
+  ],
+  "de-de": [
+   "reis"
+  ],
+  "en-us": [
+   "rice"
+  ],
+  "es-es": [
+   "arroz"
+  ],
+  "eu-es": [
+   "arroz"
+  ],
+  "fr-fr": [
+   "riz"
+  ],
+  "gl-es": [
+   "arroz"
+  ],
+  "it-it": [
+   "riso"
+  ],
+  "nb-no": [
+   "ris"
+  ],
+  "nl-nl": [
+   "rijst"
+  ],
+  "pt-br": [
+   "arroz"
+  ],
+  "pt-pt": [
+   "arroz"
+  ],
+  "sv-se": [
+   "ris"
+  ]
+ },
+ "rosemary": {
+  "ca-es": [
+   "romaní"
+  ],
+  "da-dk": [
+   "rosmarin"
+  ],
+  "de-de": [
+   "rosmarin"
+  ],
+  "en-us": [
+   "rosemary"
+  ],
+  "es-es": [
+   "romero",
+   "romeral",
+   "romareda"
+  ],
+  "eu-es": [],
+  "fr-fr": [
+   "romarin",
+   "romarin officinal",
+   "salvia rosmarinus"
+  ],
+  "gl-es": [],
+  "it-it": [
+   "rosmarino",
+   "foglia di rosmarino"
+  ],
+  "nb-no": [],
+  "nl-nl": [
+   "rozemarijn"
+  ],
+  "pt-br": [],
+  "pt-pt": [
+   "alecrim"
+  ],
+  "sv-se": [
+   "rosmarin"
+  ]
+ },
+ "rye": {
+  "ca-es": [
+   "sègol"
+  ],
+  "da-dk": [
+   "almindelig rug",
+   "rug"
+  ],
+  "de-de": [
+   "roggen",
+   "secale cereale"
+  ],
+  "en-us": [
+   "secale cereale",
+   "the rye plant",
+   "rye"
+  ],
+  "es-es": [
+   "centeno",
+   "secale cereale",
+   "s. cereale"
+  ],
+  "eu-es": [
+   "zekale"
+  ],
+  "fr-fr": [
+   "seigle"
+  ],
+  "gl-es": [
+   "centeo"
+  ],
+  "it-it": [
+   "secale cereale",
+   "segala",
+   "segale"
+  ],
+  "nb-no": [
+   "rug",
+   "dyrket rug"
+  ],
+  "nl-nl": [
+   "rogge"
+  ],
+  "pt-br": [
+   "secale cereale"
+  ],
+  "pt-pt": [
+   "centeio"
+  ],
+  "sv-se": [
+   "råg"
+  ]
+ },
+ "salmon": {
+  "ca-es": [
+   "salmó"
+  ],
+  "da-dk": [
+   "laks"
+  ],
+  "de-de": [
+   "lachs"
+  ],
+  "en-us": [
+   "salmon",
+   "salmon as food",
+   "salmon meat",
+   "salmon flesh"
+  ],
+  "es-es": [],
+  "eu-es": [
+   "izokin"
+  ],
+  "fr-fr": [
+   "chair de saumon",
+   "saumon",
+   "viande de saumon"
+  ],
+  "gl-es": [
+   "carne de salmón"
+  ],
+  "it-it": [
+   "salmone"
+  ],
+  "nb-no": [
+   "laks"
+  ],
+  "nl-nl": [],
+  "pt-br": [],
+  "pt-pt": [],
+  "sv-se": [
+   "lax"
+  ]
+ },
+ "sausage": {
+  "ca-es": [
+   "salsitxa",
+   "butifarra",
+   "salsitxa de frankfurt",
+   "salsitxa de viena",
+   "llonganissa"
+  ],
+  "da-dk": [
+   "pølse"
+  ],
+  "de-de": [
+   "wurst",
+   "schmierwurst",
+   "verwurster",
+   "handwurst",
+   "verwurstung",
+   "würstchen"
+  ],
+  "en-us": [
+   "sausage"
+  ],
+  "es-es": [
+   "salchicha",
+   "salchicha de frankfurt",
+   "salchicha de viena"
+  ],
+  "eu-es": [
+   "saltxitxa"
+  ],
+  "fr-fr": [
+   "saucisse"
+  ],
+  "gl-es": [
+   "salchicha"
+  ],
+  "it-it": [
+   "insaccato",
+   "salume insaccato"
+  ],
+  "nb-no": [
+   "pølse",
+   "kjøttpølse"
+  ],
+  "nl-nl": [
+   "worst",
+   "worstje"
+  ],
+  "pt-br": [],
+  "pt-pt": [
+   "salsicha"
+  ],
+  "sv-se": [
+   "korv",
+   "vurst"
+  ]
+ },
+ "semolina": {
+  "ca-es": [
+   "sèmola",
+   "sémola"
+  ],
+  "da-dk": [
+   "semulje"
+  ],
+  "de-de": [
+   "grieß"
+  ],
+  "en-us": [
+   "semolina",
+   "semolina flour"
+  ],
+  "es-es": [
+   "sémola",
+   "semola",
+   "semolina"
+  ],
+  "eu-es": [
+   "irin larri",
+   "ertirin",
+   "semola"
+  ],
+  "fr-fr": [
+   "semoule"
+  ],
+  "gl-es": [
+   "sémola"
+  ],
+  "it-it": [
+   "semolino"
+  ],
+  "nb-no": [
+   "semule",
+   "semulegryn"
+  ],
+  "nl-nl": [
+   "tarwegries",
+   "griezen",
+   "griesmeel"
+  ],
+  "pt-br": [],
+  "pt-pt": [
+   "sêmola",
+   "sémola",
+   "semolina"
+  ],
+  "sv-se": [
+   "mannagryn"
+  ]
+ },
+ "sesame": {
+  "ca-es": [
+   "sèsam"
+  ],
+  "da-dk": [
+   "sesam"
+  ],
+  "de-de": [
+   "sesam"
+  ],
+  "en-us": [
+   "sesamum indicum",
+   "sesame plant",
+   "sim sim",
+   "sesame"
+  ],
+  "es-es": [
+   "sésamo",
+   "sesamum indicum",
+   "sesamo",
+   "anjolí",
+   "ajonjolí"
+  ],
+  "eu-es": [
+   "sesamo"
+  ],
+  "fr-fr": [
+   "sésame"
+  ],
+  "gl-es": [
+   "sésamo"
+  ],
+  "it-it": [
+   "sesamum indicum",
+   "sesamo"
+  ],
+  "nb-no": [
+   "sesam"
+  ],
+  "nl-nl": [
+   "sesam"
+  ],
+  "pt-br": [],
+  "pt-pt": [
+   "gergelim"
+  ],
+  "sv-se": [
+   "sesam"
+  ]
+ },
+ "shallot": {
+  "ca-es": [
+   "escalunya"
+  ],
+  "da-dk": [
+   "skalotteløg"
+  ],
+  "de-de": [
+   "schalotte",
+   "schalotten"
+  ],
+  "en-us": [
+   "shallot",
+   "french red shallot"
+  ],
+  "es-es": [],
+  "eu-es": [],
+  "fr-fr": [
+   "échalote"
+  ],
+  "gl-es": [],
+  "it-it": [
+   "scalogno"
+  ],
+  "nb-no": [
+   "sjalottløk"
+  ],
+  "nl-nl": [],
+  "pt-br": [],
+  "pt-pt": [],
+  "sv-se": [
+   "schalottenlök"
+  ]
+ },
+ "shrimp": {
+  "ca-es": [],
+  "da-dk": [
+   "rejer",
+   "reje"
+  ],
+  "de-de": [
+   "garnele",
+   "krabben",
+   "hummerkrabben",
+   "garnelen",
+   "tiefseegarnelen",
+   "tiefseekrabben",
+   "hummerkrabbe"
+  ],
+  "en-us": [
+   "shrimp",
+   "prawn",
+   "shrimp as food",
+   "prawn as food",
+   "shrimp flesh",
+   "prawn flesh",
+   "shrimp meat",
+   "prawn meat"
+  ],
+  "es-es": [
+   "gamba o langostino"
+  ],
+  "eu-es": [
+   "langostino",
+   "otarrainxka"
+  ],
+  "fr-fr": [
+   "chair de crevette",
+   "crevette",
+   "viande de crevette"
+  ],
+  "gl-es": [],
+  "it-it": [
+   "gambero",
+   "gamberetto"
+  ],
+  "nb-no": [
+   "reker"
+  ],
+  "nl-nl": [],
+  "pt-br": [],
+  "pt-pt": [],
+  "sv-se": [
+   "räkor",
+   "räka"
+  ]
+ },
+ "sour cream": {
+  "ca-es": [
+   "crema agra"
+  ],
+  "da-dk": [
+   "rømme"
+  ],
+  "de-de": [
+   "saure sahne",
+   "sauerrahm"
+  ],
+  "en-us": [
+   "sour cream",
+   "soured cream"
+  ],
+  "es-es": [
+   "crema agria",
+   "nata agria",
+   "crema ácida",
+   "crema acida"
+  ],
+  "eu-es": [
+   "krema mikatz",
+   "krema garratz"
+  ],
+  "fr-fr": [
+   "crème aigre",
+   "crème sure",
+   "sour cream"
+  ],
+  "gl-es": [],
+  "it-it": [
+   "panna acida"
+  ],
+  "nb-no": [
+   "rømme"
+  ],
+  "nl-nl": [
+   "zure room"
+  ],
+  "pt-br": [],
+  "pt-pt": [
+   "creme azedo",
+   "sour cream",
+   "natas azedas",
+   "natas ácidas"
+  ],
+  "sv-se": [
+   "syrad grädde"
+  ]
+ },
+ "soy sauce": {
+  "ca-es": [
+   "salsa de soia",
+   "salsa de soja"
+  ],
+  "da-dk": [
+   "sojasovs"
+  ],
+  "de-de": [
+   "sojasauce",
+   "sojasoße"
+  ],
+  "en-us": [
+   "soy sauce",
+   "shoyu",
+   "ganjang",
+   "jiangyou",
+   "soya sauce",
+   "soy"
+  ],
+  "es-es": [
+   "salsa de soya",
+   "ganjang",
+   "sho yu",
+   "sillau",
+   "shoyu",
+   "tamari",
+   "shō-yu",
+   "sillao",
+   "shō yu",
+   "sho-yu",
+   "salsas de soja",
+   "salsa de soja",
+   "salsa soja"
+  ],
+  "eu-es": [
+   "soja",
+   "soja saltsa",
+   "soja-saltsa"
+  ],
+  "fr-fr": [
+   "sauce soja",
+   "shôyu",
+   "soyu",
+   "shoyu",
+   "siave",
+   "sauces de soja",
+   "shōyu",
+   "siaw",
+   "sauce au soja",
+   "soyou",
+   "sauce de soja"
+  ],
+  "gl-es": [
+   "mollo de soia"
+  ],
+  "it-it": [
+   "salsa di soia",
+   "shoyu",
+   "ganjang",
+   "jiangyou"
+  ],
+  "nb-no": [
+   "soyasaus"
+  ],
+  "nl-nl": [
+   "sojasaus",
+   "sojasauzen"
+  ],
+  "pt-br": [
+   "molho de soja"
+  ],
+  "pt-pt": [
+   "molho de soja"
+  ],
+  "sv-se": [
+   "sojasås",
+   "xoyasås"
+  ]
+ },
+ "spaghetti": {
+  "ca-es": [
+   "espagueti"
+  ],
+  "da-dk": [
+   "spaghetti"
+  ],
+  "de-de": [
+   "spaghetti",
+   "spa­get­ti"
+  ],
+  "en-us": [
+   "spaghetti",
+   "spaghetti noodle"
+  ],
+  "es-es": [
+   "espagueti"
+  ],
+  "eu-es": [
+   "espageti"
+  ],
+  "fr-fr": [
+   "spaghetti"
+  ],
+  "gl-es": [
+   "espaguetes"
+  ],
+  "it-it": [
+   "spaghetti"
+  ],
+  "nb-no": [
+   "spagetti",
+   "spaghetti"
+  ],
+  "nl-nl": [
+   "spaghetti"
+  ],
+  "pt-br": [
+   "espaguete"
+  ],
+  "pt-pt": [
+   "esparguete",
+   "macarronete"
+  ],
+  "sv-se": [
+   "spagetti",
+   "spaghetti"
+  ]
+ },
+ "spinach": {
+  "ca-es": [
+   "espinac",
+   "espinacs",
+   "spinacia oleracea"
+  ],
+  "da-dk": [
+   "spinat"
+  ],
+  "de-de": [
+   "spinat",
+   "blattspinat",
+   "echter spinat",
+   "spinacia oleracea",
+   "chenopodium oleraceum e.h.l.krause",
+   "spinacia glabra",
+   "spinacia inermis",
+   "spinacia spinosa",
+   "spinacia domestica",
+   "spinacia sessiliflora"
+  ],
+  "en-us": [
+   "spinacia oleracea",
+   "spinach plant",
+   "spinach"
+  ],
+  "es-es": [
+   "spinacia oleracea",
+   "espinaca macho",
+   "espinaca de invierno",
+   "espinacas",
+   "spinacia glabra",
+   "espinaca común",
+   "espinaca hembra",
+   "espinaca de holanda",
+   "espinaca",
+   "spinacia spinosa",
+   "spinacia inermis",
+   "espinaca de verano",
+   "chenopodium oleraceum",
+   "espinaca comun"
+  ],
+  "eu-es": [
+   "ziazerba",
+   "spinacia oleracea",
+   "espinaka"
+  ],
+  "fr-fr": [
+   "épinard",
+   "épinards",
+   "epinard",
+   "epinards",
+   "spinacia oleracea",
+   "épinard frais",
+   "pousses d'épinard"
+  ],
+  "gl-es": [
+   "espinaca"
+  ],
+  "it-it": [
+   "spinacia oleracea",
+   "spinaci",
+   "spinacio"
+  ],
+  "nb-no": [
+   "spinat",
+   "spinatplante"
+  ],
+  "nl-nl": [
+   "spinazie",
+   "spinacia oleracea"
+  ],
+  "pt-br": [
+   "spinacia oleracea"
+  ],
+  "pt-pt": [
+   "espinafre",
+   "spinacia oleracea"
+  ],
+  "sv-se": [
+   "spenat",
+   "spinacia oleracea"
+  ]
+ },
+ "stock": {
+  "ca-es": [
+   "brou"
+  ],
+  "da-dk": [
+   "bouillon",
+   "fond"
+  ],
+  "de-de": [
+   "brühe",
+   "klare suppe"
+  ],
+  "en-us": [
+   "broth",
+   "clear soup",
+   "bouillon",
+   "stock",
+   "bone broth"
+  ],
+  "es-es": [
+   "caldo"
+  ],
+  "eu-es": [
+   "salda"
+  ],
+  "fr-fr": [
+   "bouillon",
+   "fumet"
+  ],
+  "gl-es": [
+   "caldo"
+  ],
+  "it-it": [
+   "brodo"
+  ],
+  "nb-no": [
+   "buljong"
+  ],
+  "nl-nl": [
+   "bouillon",
+   "vleesnat",
+   "vleesaftreksel"
+  ],
+  "pt-br": [
+   "caldo"
+  ],
+  "pt-pt": [
+   "caldo"
+  ],
+  "sv-se": [
+   "buljong",
+   "köttbuljong"
+  ]
+ },
+ "strawberry": {
+  "ca-es": [
+   "maduixa",
+   "fraula",
+   "fresa",
+   "fraga",
+   "madoixa"
+  ],
+  "da-dk": [
+   "jordbær"
+  ],
+  "de-de": [
+   "erdbeere"
+  ],
+  "en-us": [
+   "strawberry",
+   "strawberries"
+  ],
+  "es-es": [
+   "fresa",
+   "frutilla"
+  ],
+  "eu-es": [
+   "marrubi",
+   "mailuki",
+   "arrega"
+  ],
+  "fr-fr": [
+   "fraise"
+  ],
+  "gl-es": [
+   "amorodo"
+  ],
+  "it-it": [
+   "fragola"
+  ],
+  "nb-no": [
+   "jordbær"
+  ],
+  "nl-nl": [
+   "aardbei"
+  ],
+  "pt-br": [],
+  "pt-pt": [
+   "morango"
+  ],
+  "sv-se": [
+   "jordgubbe"
+  ]
+ },
+ "sugar": {
+  "ca-es": [
+   "sucre blanc"
+  ],
+  "da-dk": [
+   "sukker",
+   "rørsukker",
+   "hvidt sukker"
+  ],
+  "de-de": [
+   "zucker",
+   "weißzucker"
+  ],
+  "en-us": [
+   "sugar",
+   "white sugar",
+   "white refined sugar",
+   "white granulated sugar",
+   "regular sugar",
+   "table sugar",
+   "refined sugar"
+  ],
+  "es-es": [
+   "azúcar blanco",
+   "azúcar refinado",
+   "azúcar refino"
+  ],
+  "eu-es": [
+   "azukre zuri"
+  ],
+  "fr-fr": [
+   "sucre semoule",
+   "sucre blanc",
+   "sucre fin"
+  ],
+  "gl-es": [
+   "azucre branco"
+  ],
+  "it-it": [
+   "zucchero bianco",
+   "zucchero da tavola",
+   "zucchero bianco raffinato"
+  ],
+  "nb-no": [
+   "sukker",
+   "strøsukker",
+   "farin",
+   "hvitt sukker"
+  ],
+  "nl-nl": [
+   "kristalsuiker"
+  ],
+  "pt-br": [
+   "açúcar refinado",
+   "açúcar branco"
+  ],
+  "pt-pt": [],
+  "sv-se": [
+   "socker",
+   "strösocker"
+  ]
+ },
+ "sweet potato": {
+  "ca-es": [
+   "moniato",
+   "ipomoea batatas",
+   "boniato",
+   "camote",
+   "batata"
+  ],
+  "da-dk": [
+   "sød kartoffel"
+  ],
+  "de-de": [
+   "süßkartoffel",
+   "kūmara",
+   "suesskartoffel",
+   "ipomoea batatas",
+   "bataten",
+   "batate",
+   "sweet potato",
+   "süsskartoffel"
+  ],
+  "en-us": [
+   "sweet potato"
+  ],
+  "es-es": [
+   "ipomoea batatas",
+   "convolvulus denticulatus",
+   "ipomoea purpusii",
+   "convolvulus apiculata",
+   "ipomoea triloba",
+   "ipomoea praetermissa",
+   "convolvulus esculentus",
+   "ipomoea simplex",
+   "moniatos",
+   "ipomoea denticulata",
+   "moniato",
+   "convolvulus batatas",
+   "ipomoea mesenterioides",
+   "patatas de málaga",
+   "ipomoea bolusiana",
+   "convolvulus varius",
+   "camote",
+   "patata dulce",
+   "boniato",
+   "batatas edulis",
+   "papa dulce",
+   "convolvulus edulis",
+   "convolvulus tuberosus",
+   "boniatos",
+   "ipomoea tiliacea",
+   "buniato",
+   "ipomoea vulsa",
+   "ipomoea setifera",
+   "patata de málaga",
+   "ipomoea angustisecta",
+   "ipomoea edulis",
+   "batata",
+   "camotes",
+   "convolvulus hederaceus",
+   "convolvulus tiliaceus",
+   "patatas de malaga",
+   "batata dulce",
+   "ipomoea confertiflora",
+   "convolvulus attenuatus",
+   "patata de malaga",
+   "rapadura",
+   "ipomoea davidsoniae",
+   "ipomoea fastigiata",
+   "convolvulus candicans"
+  ],
+  "eu-es": [
+   "batata",
+   "ipomea batata"
+  ],
+  "fr-fr": [
+   "patate douce",
+   "ipomoea batatas",
+   "ipomea batatas",
+   "patates douces",
+   "camote"
+  ],
+  "gl-es": [
+   "ipomoea batatas"
+  ],
+  "it-it": [
+   "ipomoea batatas",
+   "batata",
+   "patata dolce",
+   "patata americana",
+   "patata raffreddata"
+  ],
+  "nb-no": [
+   "søtpotet",
+   "søtpoteter",
+   "ipomoea batatas",
+   "kumara",
+   "batate-grønnsak",
+   "kamote"
+  ],
+  "nl-nl": [
+   "zoete aardappel",
+   "zoete patat",
+   "bataat",
+   "ipomoea batatas"
+  ],
+  "pt-br": [],
+  "pt-pt": [
+   "batata-doce",
+   "batatas-doces",
+   "ipomoea batatas",
+   "batata doce",
+   "kunkundukunku"
+  ],
+  "sv-se": [
+   "sötpotatis",
+   "batater",
+   "batat",
+   "ipomoea batatas"
+  ]
+ },
+ "thyme": {
+  "ca-es": [
+   "farigola",
+   "thymus aestivus",
+   "thymus vulgaris",
+   "tomell",
+   "thym commun"
+  ],
+  "da-dk": [
+   "have-timian",
+   "thymus vulgaris",
+   "timian"
+  ],
+  "de-de": [
+   "echter thymian",
+   "thymus vulgaris",
+   "römischer quendel",
+   "gartenthymian",
+   "kuttelkraut",
+   "thym commun"
+  ],
+  "en-us": [
+   "thymus vulgaris",
+   "thyme"
+  ],
+  "es-es": [
+   "thymus vulgaris",
+   "tomillo",
+   "tomillo común",
+   "tomillo limonero"
+  ],
+  "eu-es": [
+   "ezkai",
+   "thymus vulgaris"
+  ],
+  "fr-fr": [
+   "thymus vulgaris",
+   "thym commun",
+   "farigoule",
+   "frigoule"
+  ],
+  "gl-es": [
+   "tomiño",
+   "tomentelo",
+   "thymus vulgaris"
+  ],
+  "it-it": [
+   "thymus vulgaris",
+   "timo"
+  ],
+  "nb-no": [],
+  "nl-nl": [
+   "echte tijm",
+   "thymus vulgaris"
+  ],
+  "pt-br": [
+   "tomilho"
+  ],
+  "pt-pt": [
+   "tomilho-vulgar",
+   "thymus vulgaris",
+   "tomilho"
+  ],
+  "sv-se": [
+   "kryddtimjan",
+   "äkta timjan",
+   "thymus vulgaris",
+   "thym commun"
+  ]
+ },
+ "tofu": {
+  "ca-es": [
+   "tofu",
+   "formatge de soia",
+   "mató de soia",
+   "tōfu"
+  ],
+  "da-dk": [
+   "tofu"
+  ],
+  "de-de": [
+   "tofu",
+   "dofu",
+   "sojaprodukt",
+   "sojaquark",
+   "doufu",
+   "bohnenquark",
+   "tōfu",
+   "schwammtofu",
+   "dubu",
+   "bohnenkäse",
+   "seidentofu"
+  ],
+  "en-us": [
+   "tofu",
+   "bean curd",
+   "beancurd",
+   "doufu",
+   "dòufu",
+   "dubu",
+   "soya curd",
+   "soy bean curd",
+   "awara",
+   "soybean curd",
+   "soybeans",
+   "silken tofu"
+  ],
+  "es-es": [
+   "tofu",
+   "toufu",
+   "tōfu",
+   "tofú",
+   "queso de soja",
+   "doufu",
+   "tocua"
+  ],
+  "eu-es": [
+   "tofu"
+  ],
+  "fr-fr": [
+   "tofu",
+   "pâte de soja",
+   "tōfu",
+   "yudofu",
+   "doufu",
+   "tofou",
+   "fromage de soja"
+  ],
+  "gl-es": [
+   "tofu"
+  ],
+  "it-it": [
+   "tofu",
+   "tōfu"
+  ],
+  "nb-no": [
+   "tofu"
+  ],
+  "nl-nl": [
+   "tofoe",
+   "taufoe",
+   "tofu",
+   "doufu",
+   "sojakaas"
+  ],
+  "pt-br": [],
+  "pt-pt": [
+   "tofu",
+   "kit para tofu",
+   "tōfu"
+  ],
+  "sv-se": [
+   "tofu",
+   "silkestofu",
+   "tou-fu",
+   "bomullstofu",
+   "kinugoshi tofu",
+   "bönost",
+   "doufu",
+   "bönkvark",
+   "sojabönsost"
+  ]
+ },
+ "tomato": {
+  "ca-es": [
+   "tomàquet",
+   "tomàtiga",
+   "tomàtec",
+   "tomàtic",
+   "tomaquet",
+   "tomata",
+   "tomatigueres",
+   "tomatera",
+   "tomaquera",
+   "tomatiguera",
+   "tomaca",
+   "tomaqueres",
+   "tomàquets",
+   "tomates"
+  ],
+  "da-dk": [
+   "tomat",
+   "tomater"
+  ],
+  "de-de": [
+   "tomate",
+   "peruanischer apfel",
+   "fleischtomate",
+   "cherrytomaten",
+   "cherrytomate",
+   "kirschtomate",
+   "pomidore",
+   "wolfspfirsich",
+   "cherry-tomate",
+   "lycopersicon esculentum cerasiforme",
+   "cocktailtomate",
+   "paradeiser",
+   "goldapfel",
+   "liebesapfel",
+   "datteltomate"
+  ],
+  "en-us": [
+   "tomato",
+   "garden tomato",
+   "love apple",
+   "tomato plant"
+  ],
+  "es-es": [
+   "solanum lycopersicum",
+   "tomatera"
+  ],
+  "eu-es": [
+   "tomate"
+  ],
+  "fr-fr": [
+   "tomate",
+   "lycopersicum esculentum",
+   "tomates",
+   "plant de tomate"
+  ],
+  "gl-es": [
+   "tomate"
+  ],
+  "it-it": [
+   "solanum lycopersicum",
+   "pomidoro",
+   "pomodoro",
+   "pomodori"
+  ],
+  "nb-no": [
+   "tomatplante",
+   "tomater",
+   "tomattre"
+  ],
+  "nl-nl": [
+   "tomatenplant",
+   "lycopersicon",
+   "tomaten",
+   "vleestomaat"
+  ],
+  "pt-br": [
+   "tomate"
+  ],
+  "pt-pt": [
+   "tomateiro",
+   "tomate"
+  ],
+  "sv-se": [
+   "tomat",
+   "tomaten",
+   "tomater",
+   "soltorkade tomater",
+   "potatis tomaat"
+  ]
+ },
+ "tortilla": {
+  "ca-es": [
+   "tortilla"
+  ],
+  "da-dk": [
+   "tortilla"
+  ],
+  "de-de": [
+   "tortilla"
+  ],
+  "en-us": [
+   "tortilla"
+  ],
+  "es-es": [
+   "tortilla"
+  ],
+  "eu-es": [
+   "tortilla"
+  ],
+  "fr-fr": [
+   "tortilla"
+  ],
+  "gl-es": [
+   "tortilla"
+  ],
+  "it-it": [
+   "tortilla"
+  ],
+  "nb-no": [
+   "tortilla"
+  ],
+  "nl-nl": [
+   "mexicaanse tortilla"
+  ],
+  "pt-br": [],
+  "pt-pt": [
+   "tortilha",
+   "tortilla"
+  ],
+  "sv-se": [
+   "tortilla"
+  ]
+ },
+ "tuna": {
+  "ca-es": [],
+  "da-dk": [
+   "tun"
+  ],
+  "de-de": [
+   "thunfisch"
+  ],
+  "en-us": [
+   "tuna",
+   "tuna as food",
+   "tuna flesh",
+   "tuna meat"
+  ],
+  "es-es": [],
+  "eu-es": [],
+  "fr-fr": [
+   "chair de thon",
+   "thon"
+  ],
+  "gl-es": [],
+  "it-it": [],
+  "nb-no": [
+   "tunfisk"
+  ],
+  "nl-nl": [],
+  "pt-br": [],
+  "pt-pt": [],
+  "sv-se": [
+   "tonfisk"
+  ]
+ },
+ "turkey": {
+  "ca-es": [
+   "carn de titot",
+   "carn de tito"
+  ],
+  "da-dk": [
+   "kalkun"
+  ],
+  "de-de": [
+   "pute",
+   "truthahn",
+   "truthahnfleisch",
+   "putenfleisch"
+  ],
+  "en-us": [
+   "turkey",
+   "turkey meat",
+   "turkey as food",
+   "turkey flesh"
+  ],
+  "es-es": [
+   "carne de pavo",
+   "pavo"
+  ],
+  "eu-es": [],
+  "fr-fr": [
+   "viande de dinde",
+   "dinde",
+   "viande de dindon",
+   "dindon"
+  ],
+  "gl-es": [
+   "carne de pavo"
+  ],
+  "it-it": [
+   "carne di tacchino"
+  ],
+  "nb-no": [
+   "kalkun",
+   "kalkunkjøtt"
+  ],
+  "nl-nl": [
+   "kalkoenvlees"
+  ],
+  "pt-br": [
+   "carne de peru",
+   "peru"
+  ],
+  "pt-pt": [
+   "carne de peru"
+  ],
+  "sv-se": [
+   "kalkon",
+   "kalkonkött"
+  ]
+ },
+ "vanilla": {
+  "ca-es": [
+   "vanilla"
+  ],
+  "da-dk": [
+   "vanilje"
+  ],
+  "de-de": [
+   "vanille",
+   "vanilla",
+   "vanilovník"
+  ],
+  "en-us": [
+   "vanilla",
+   "vanilovník"
+  ],
+  "es-es": [
+   "vanilla"
+  ],
+  "eu-es": [
+   "banilla"
+  ],
+  "fr-fr": [
+   "vanilla",
+   "vaniller",
+   "vanillier"
+  ],
+  "gl-es": [
+   "vanilla"
+  ],
+  "it-it": [
+   "vanilla"
+  ],
+  "nb-no": [
+   "vaniljeslekten"
+  ],
+  "nl-nl": [
+   "vanilla"
+  ],
+  "pt-br": [
+   "vanilla"
+  ],
+  "pt-pt": [
+   "vanilla",
+   "vainilla"
+  ],
+  "sv-se": [
+   "vaniljsläktet",
+   "vanillophorum",
+   "myrobroma"
+  ]
+ },
+ "vinegar": {
+  "ca-es": [
+   "vinagre",
+   "vinagre de vi",
+   "vinagre de cava",
+   "vinagre de poma"
+  ],
+  "da-dk": [
+   "eddike"
+  ],
+  "de-de": [
+   "essig",
+   "orleansverfahren",
+   "acetum",
+   "orleans-verfahren",
+   "orléansverfahren",
+   "essiggärung",
+   "speiseessig",
+   "schnellessigverfahren",
+   "orléans-verfahren"
+  ],
+  "en-us": [
+   "vinegar",
+   "spirit of vinegar",
+   "spirits of vinegar",
+   "acetic acid"
+  ],
+  "es-es": [
+   "vinagre",
+   "vinagre de vino"
+  ],
+  "eu-es": [
+   "ozpin",
+   "ozpina"
+  ],
+  "fr-fr": [
+   "vinaigre",
+   "mère de vinaigre"
+  ],
+  "gl-es": [
+   "vinagre"
+  ],
+  "it-it": [
+   "aceto",
+   "aceti"
+  ],
+  "nb-no": [
+   "eddik",
+   "vineddik",
+   "gjæringseddik"
+  ],
+  "nl-nl": [
+   "azijn",
+   "alcoholazijn",
+   "keukenazijn",
+   "natuurazijn"
+  ],
+  "pt-br": [],
+  "pt-pt": [
+   "vinagre"
+  ],
+  "sv-se": [
+   "vinäger",
+   "vinättika"
+  ]
+ },
+ "walnut": {
+  "ca-es": [
+   "noguer comú",
+   "nou",
+   "calottier"
+  ],
+  "da-dk": [
+   "valnød",
+   "valnødder",
+   "almindelig valnød"
+  ],
+  "de-de": [
+   "walnuss",
+   "walnüsse",
+   "echte walnuss",
+   "walnussbaum",
+   "calottier",
+   "juglans regia"
+  ],
+  "en-us": [
+   "juglans regia",
+   "common walnut",
+   "old world walnut",
+   "walnut",
+   "persian walnut",
+   "juglans fallax"
+  ],
+  "es-es": [
+   "juglans regia",
+   "nogal común",
+   "nogal",
+   "nogal persa",
+   "juglans fallax",
+   "noguer",
+   "nogueira",
+   "nou",
+   "nogal de castilla",
+   "nogal europeo",
+   "nogal español"
+  ],
+  "eu-es": [
+   "intxaurrondo arrunt"
+  ],
+  "fr-fr": [
+   "noyer commun",
+   "noyer",
+   "noyer royal",
+   "calottier",
+   "écalonnier",
+   "gojeutier"
+  ],
+  "gl-es": [
+   "nogueira común"
+  ],
+  "it-it": [
+   "juglans regia",
+   "noce da frutto",
+   "noce bianco"
+  ],
+  "nb-no": [
+   "valnøtter",
+   "valnøtt"
+  ],
+  "nl-nl": [
+   "walnoot",
+   "notelaar",
+   "okkernoot",
+   "okkernotenboom"
+  ],
+  "pt-br": [
+   "nogueira-comum"
+  ],
+  "pt-pt": [
+   "nogueira-comum",
+   "nogueira",
+   "nozes"
+  ],
+  "sv-se": [
+   "valnöt",
+   "calottier"
+  ]
+ },
+ "wine": {
+  "ca-es": [
+   "vi"
+  ],
+  "da-dk": [
+   "vin"
+  ],
+  "de-de": [
+   "wein"
+  ],
+  "en-us": [
+   "wine",
+   "vino"
+  ],
+  "es-es": [
+   "vino"
+  ],
+  "eu-es": [
+   "ardoa",
+   "arnoa"
+  ],
+  "fr-fr": [
+   "vin"
+  ],
+  "gl-es": [
+   "viño"
+  ],
+  "it-it": [
+   "vino"
+  ],
+  "nb-no": [
+   "vin"
+  ],
+  "nl-nl": [
+   "wijn"
+  ],
+  "pt-br": [
+   "vinho"
+  ],
+  "pt-pt": [
+   "vinho"
+  ],
+  "sv-se": [
+   "vin"
+  ]
+ },
+ "yeast": {
+  "ca-es": [
+   "llevat de forner"
+  ],
+  "da-dk": [
+   "bagegær"
+  ],
+  "de-de": [
+   "backhefe",
+   "hefe",
+   "germ"
+  ],
+  "en-us": [
+   "baker's yeast",
+   "yeast",
+   "bread yeast"
+  ],
+  "es-es": [
+   "levadura de panadería"
+  ],
+  "eu-es": [
+   "legami-hauts",
+   "okindegiko legamia",
+   "okin-legamia",
+   "legami"
+  ],
+  "fr-fr": [
+   "levure de boulanger",
+   "levure boulangère"
+  ],
+  "gl-es": [
+   "lévedo de panadeiro"
+  ],
+  "it-it": [],
+  "nb-no": [],
+  "nl-nl": [
+   "bakkersgist"
+  ],
+  "pt-br": [],
+  "pt-pt": [
+   "fermento de padeiro"
+  ],
+  "sv-se": [
+   "bakjäst",
+   "jäst"
+  ]
+ },
+ "yogurt": {
+  "ca-es": [
+   "iogurt"
+  ],
+  "da-dk": [
+   "yoghurt"
+  ],
+  "de-de": [
+   "joghurt",
+   "jogurt"
+  ],
+  "en-us": [
+   "yogurt",
+   "yoghurt",
+   "zabadi",
+   "yaghurt"
+  ],
+  "es-es": [
+   "yogur",
+   "yogurt",
+   "yogourt",
+   "yoghourt"
+  ],
+  "eu-es": [
+   "jogurt",
+   "jogurt natural"
+  ],
+  "fr-fr": [
+   "yaourt",
+   "yoghourt",
+   "yogourt"
+  ],
+  "gl-es": [
+   "iogur"
+  ],
+  "it-it": [
+   "yogurt"
+  ],
+  "nb-no": [
+   "yoghurt"
+  ],
+  "nl-nl": [
+   "yoghurt"
+  ],
+  "pt-br": [
+   "iogurte"
+  ],
+  "pt-pt": [
+   "iogurte"
+  ],
+  "sv-se": [
+   "yoghurt"
+  ]
+ },
+ "zucchini": {
+  "ca-es": [
+   "carbassó"
+  ],
+  "da-dk": [
+   "squash",
+   "zucchini",
+   "courgette"
+  ],
+  "de-de": [
+   "zucchini"
+  ],
+  "en-us": [
+   "zucchini",
+   "courgette",
+   "baby marrow"
+  ],
+  "es-es": [
+   "cucurbita pepo"
+  ],
+  "eu-es": [
+   "kuiatxo"
+  ],
+  "fr-fr": [
+   "courgette",
+   "courgette jaune",
+   "courgette ronde",
+   "courgette trompette",
+   "courgette fleur",
+   "courgette verte"
+  ],
+  "gl-es": [],
+  "it-it": [
+   "zucchina",
+   "zucchino"
+  ],
+  "nb-no": [
+   "squash",
+   "skvåsj"
+  ],
+  "nl-nl": [
+   "courgette"
+  ],
+  "pt-br": [
+   "abobrinha"
+  ],
+  "pt-pt": [
+   "curgete"
+  ],
+  "sv-se": [
+   "squash"
+  ]
+ }
+}

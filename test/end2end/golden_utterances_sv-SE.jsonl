@@ -1,0 +1,9 @@
+{"utterance": "recept på pannkakor", "lang": "sv-SE", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "recipe"}
+{"utterance": "ett recept på pannkakor", "lang": "sv-SE", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "recipe"}
+{"utterance": "receptet på pannkakor", "lang": "sv-SE", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "recipe"}
+{"utterance": "vad kan jag laga med kyckling och ärtor", "lang": "sv-SE", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "with_ingredients"}
+{"utterance": "nästa steg", "lang": "sv-SE", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "next_step"}
+{"utterance": "föregående steg", "lang": "sv-SE", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "previous_step"}
+{"utterance": "upprepa steget", "lang": "sv-SE", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "repeat_step"}
+{"utterance": "läs ingredienserna igen", "lang": "sv-SE", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "ingredients"}
+{"utterance": "var var jag", "lang": "sv-SE", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "where"}

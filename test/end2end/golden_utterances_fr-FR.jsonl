@@ -1,0 +1,9 @@
+{"utterance": "recette de crêpes", "lang": "fr-FR", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "recipe"}
+{"utterance": "une recette de crêpes", "lang": "fr-FR", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "recipe"}
+{"utterance": "la recette de crêpes", "lang": "fr-FR", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "recipe"}
+{"utterance": "que puis-je faire avec poulet et petits pois", "lang": "fr-FR", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "with_ingredients"}
+{"utterance": "étape suivante", "lang": "fr-FR", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "next_step"}
+{"utterance": "étape précédente", "lang": "fr-FR", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "previous_step"}
+{"utterance": "répète l'étape", "lang": "fr-FR", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "repeat_step"}
+{"utterance": "relis les ingrédients", "lang": "fr-FR", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "ingredients"}
+{"utterance": "où en étais-je", "lang": "fr-FR", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "where"}

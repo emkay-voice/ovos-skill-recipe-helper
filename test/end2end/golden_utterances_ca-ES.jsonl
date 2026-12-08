@@ -1,0 +1,9 @@
+{"utterance": "recepta de creps", "lang": "ca-ES", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "recipe"}
+{"utterance": "una recepta de creps", "lang": "ca-ES", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "recipe"}
+{"utterance": "la recepta de creps", "lang": "ca-ES", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "recipe"}
+{"utterance": "què puc fer amb pollastre i pèsols", "lang": "ca-ES", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "with_ingredients"}
+{"utterance": "següent pas", "lang": "ca-ES", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "next_step"}
+{"utterance": "pas anterior", "lang": "ca-ES", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "previous_step"}
+{"utterance": "repeteix el pas", "lang": "ca-ES", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "repeat_step"}
+{"utterance": "torna a llegir els ingredients", "lang": "ca-ES", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "ingredients"}
+{"utterance": "on m'havia quedat", "lang": "ca-ES", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "where"}

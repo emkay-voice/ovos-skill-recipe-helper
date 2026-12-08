@@ -1,0 +1,9 @@
+{"utterance": "krepe errezeta", "lang": "eu-ES", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "recipe"}
+{"utterance": "krepe errezeta bat", "lang": "eu-ES", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "recipe"}
+{"utterance": "krepe egiteko errezeta", "lang": "eu-ES", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "recipe"}
+{"utterance": "zer egin dezaket oilaskoa eta ilarrak erabiliz", "lang": "eu-ES", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "with_ingredients"}
+{"utterance": "hurrengo urratsa", "lang": "eu-ES", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "next_step"}
+{"utterance": "aurreko urratsa", "lang": "eu-ES", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "previous_step"}
+{"utterance": "errepikatu urratsa", "lang": "eu-ES", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "repeat_step"}
+{"utterance": "irakurri osagaiak berriro", "lang": "eu-ES", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "ingredients"}
+{"utterance": "non nengoen", "lang": "eu-ES", "skill_id": "ovos-skill-recipe-helper.emkay-voice", "intent_label": "where"}

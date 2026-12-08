@@ -1,204 +1,132 @@
-# Recipe Helper — v1 working end-to-end
+# Development
 
-**Status: v1 fully working end-to-end (2026-08-21) - data pipeline
-run for all 3 native languages, skill lookup logic implemented and
-tested against the real bundled data (native lookup + English-pivot
-translation fallback both confirmed live, including with a real
-NLLB model). Not yet done: `setup.py`/CI validation of the packaged
-skill, and no real device/OVOS-instance testing yet - only direct
-Python-level testing so far.**
+How the recipe helper is built, and why. The README says what it does.
 
-## Data pipeline status (2026-08-21)
+## The data
 
-`data/build_data.py` discovers and parses recipes for the three
-native languages. Verified against real pages, not just written and
-assumed correct - three parsing bugs were found and fixed this way
-(see commit history), and one gap was found and deliberately left
-open rather than papered over:
+Everything in `data/` is made by the scripts beside it and committed; the
+skill never fetches anything while it runs.
 
-- **en-us, de-de, da-dk** all parse correctly on spot-checked pages.
-- **da-dk hit rate**: 12/20 on a live sample after fixing the
-  list-style assumption (numbered-only missed real recipes using `*`
-  or `:` instead of `#`) - remaining misses are a mix of genuine
-  non-recipe pages (technique articles, category-index pages) and...
-- **decided, permanently out of scope**: ~20% of da-dk recipes use a
-  third infobox family (`{{WikiKogebogen/Mangor}}`), prose-only
-  historical recipes with no ingredients/steps structure to extract.
-  Decided 2026-08-21 ([#4](https://github.com/andlo/ovos-skill-recipe-helper/issues/4),
-  closed) to exclude these from this skill entirely rather than
-  force-fit or special-case them - da-dk-only, prose content, not
-  the ingredients+steps interaction this skill is built around. If
-  ever built, the right shape is a separate skill (offline
-  historical/heritage-recipe reader), not an extension of this one.
-- No full data run has been executed yet (`python3 data/build_data.py
-  <lang>` against the complete candidate list) - only small live
-  samples during development. Full runs, and de-de/en-us hit-rate
-  numbers at scale, are still open.
+| Step | Script | Makes |
+|---|---|---|
+| 1. The cookbooks | `build_data.py <lang>` | `recipes_<lang>.json` for `en-us`, `da-dk`, `de-de` |
+| 2. Clean them again | `build_data.py --clean` | the same files, markup removed (no refetch) |
+| 3. Translate the titles | `translate_titles.py [langs]` | `titles.json`, `titles_<lang>.json` |
+| 4. Ingredients | `build_ingredients.py [--index]` | `ingredients.json`, `ingredient_index.json` |
 
-**Full runs completed (2026-08-21) - actual yield:**
+Steps 3 and 4 must be run again after step 1 or 2.
 
-| Lang | Candidates | Recipes saved | Coverage |
-|---|---|---|---|
-| en-us | 3,850 | **3,129** | 81.3% |
-| de-de | 640 | **341** | 53.3% |
-| da-dk | 458 | **156** | 34.1% |
+### 1. The cookbooks
 
-da-dk/de-de's smaller yield (partly the Mangor exclusion above,
-partly the genuine size difference between Wikibooks' English
-Cookbook and its Danish/German counterparts - see "Multi-language"
-table) is why the skill's lookup logic doesn't stop at native data -
-see "Lookup architecture" below.
+Each Wikibooks cookbook is its own collection, not a translation of the
+English one, and is laid out a little differently:
 
-## Lookup architecture: native-first, English-pivot fallback
+- **en-us**: `{{recipesummary}}` infobox, `== Ingredients ==` bulleted,
+  `== Procedure ==` numbered. Found through `Category:Recipes`.
+- **de-de**: `{{:Kochbuch/_Vorlage/_RezeptBox}}`, `== Zutaten ==`,
+  `== Zubereitung ==` bulleted. Found through its category.
+- **da-dk**: `{{Infoboks opskrift}}`, `== Ingredienser ==`,
+  `== Fremgangsmåde ==`. No category tree – found as subpages of
+  `WikiKogebogen/`.
 
-Given the yield numbers above, a Danish or German query that misses
-the small native corpus very likely still exists in the 3,129-recipe
-English one. So `__init__.py`'s `get_recipe_answer()` generalizes
-wiki-offline's Path A/Path B pattern from "per-language, all or
-nothing" to "per-query, native falls through to translated": every
-language - INCLUDING da-dk/de-de themselves - retries via
-"translate the phrase to English, look up in the big English corpus,
-translate the matched recipe back" whenever its own native lookup
-misses. Confirmed working end-to-end 2026-08-21 (real NLLB
-translation, a da-dk query for "Kachumbari" - which only exists
-natively in English - correctly found, translated, and spoken back
-in Danish, framing sentences included).
+A page is kept when it has both an ingredient list and steps; the infobox is
+only metadata (some real recipes have none). Coverage from the run in August
+2026: en-us 3,129 of 3,850 pages, de-de 341 of 640, da-dk 156 of 458.
 
-## The idea
+About a fifth of the Danish pages use `{{WikiKogebogen/Mangor}}`: historical
+recipes in prose, with no list of ingredients or steps. They are left out on
+purpose (#4) – a step-at-a-time reader has nothing to step through there.
 
-"Hvordan laver jeg pandekager", "hvad skal jeg bruge til carbonara",
-"hvor mange gram er 2 dl mel" - offline recipes plus the ingredient/
-measurement conversion `ovos-skill-convert` already solves.
+French, Dutch, Spanish, Portuguese and Italian have cookbooks too (from about
+800 to 2,100 pages), but less regular: missing infoboxes, steps as template
+parameters (Spanish), lists not numbered. They are not built yet; a recipe in
+those languages is found through the translated titles instead.
 
-## Sourcing: same wiki family, same method as wiki-offline
+`steps` is kept as a list of strings all the way, which is what made the
+step-at-a-time reading (#2) cheap.
 
-**Wikibooks Cookbook** (`en.wikibooks.org/wiki/Cookbook:Table_of_Contents`)
-is a real, actively-maintained, CC-BY-SA-4.0-licensed recipe
-collection - same license family as Wikipedia itself, same MediaWiki
-platform, and (per a third-party dump found during research,
-[gossminn/wikibooks-cookbook on Hugging Face](https://huggingface.co/datasets/gossminn/wikibooks-cookbook))
-confirmed to contain real, structured recipe pages with titles,
-ingredients, and instructions.
+### 3. The titles, translated ahead of time
 
-This means `ovos-skill-wiki-offline/data/build_data.py`'s existing
-approach - fetch wikitext via the MediaWiki API, extract structured
-content, verify against a second source before trusting completeness
-- is directly adaptable here, fetching straight from
-`wikibooks.org` rather than depending on a third-party dump.
+A title is short, and with it a recipe can be found in every language without
+translating anything while the skill runs – also in Emkay, which has no
+translation plugin in the browser, and also in the fallback's quick "can you
+answer this?", where loading a translation model (NLLB takes ~40 s the first
+time) is out of the question.
 
-**Verified 2026-08-21** (live MediaWiki API calls, `en.wikibooks.org`):
-recipe wikitext parses *more* cleanly than vital-articles prose did.
-Every sample recipe checked wraps its data in a `{{recipesummary}}`
-infobox template (category, servings, time, difficulty, image) followed
-by `== Ingredients ==` (bulleted, wikilinked ingredient names) and
-`== Procedure ==` (numbered steps). A quality-flag template,
-`{{Incomplete recipe|reason=...}}`, appears on some pages and can be
-used to skip/deprioritize low-quality entries, same spirit as
-stub-filtering in wiki-offline.
+- English is the hub: Danish and German titles are first translated to
+  English, every other language from English – Norwegian too. Emkay
+  translates its other Norwegian from Danish, but the Danish-to-Norwegian
+  model mostly hands a Danish title back unchanged, so here the
+  English-to-Scandinavian model (`tc-big-en-gmq`) does it.
+- The models are Helsinki-NLP's OPUS-MT, the same family ovos-localize and
+  Emkay's own in-browser translation use. They run on a CPU in minutes.
+- A translation that comes back broken is dropped (empty, far too long, a
+  word stuttered three times, words glued together – "BobotieCity in Italy").
+  The original title is always searchable too, and a dish's name is often the
+  same everywhere.
+- Some translations are plainly wrong (a carrot cake that became "beetroot").
+  That is why a language's own cookbook is always searched first, in full,
+  before any translated title: a recipe that can be read to you beats one that
+  can't.
 
-Filtering is also easier than assumed: `Category:Cookbook` (the
-parent) holds only 37 non-recipe pages (Equipment, Ingredients,
-Ethics, Manual of Style, etc.) - the actual recipes live separately
-under `Category:Recipes` (3,824+ pages across 15 subcategories). No
-guesswork needed to tell them apart.
+Only titles, not whole recipes: translating ~55,000 lines of ingredients and
+steps per language would make the skill much bigger and its quality would
+need checking first. Where the device has a translator, the one recipe asked
+for is translated when it is read.
 
-## Relationship to ovos-skill-convert
+### 4. Ingredients
 
-Not a competing measurement-conversion implementation - this skill
-would depend on `ovos-skill-convert` for any unit conversion inside a
-recipe ("how many grams is 2 dl of flour"), reusing its 19 existing
-categories rather than duplicating that logic.
+"What can I make with chicken, peas and oranges?" needs the same ingredient in
+every language – and in the three cookbooks' own languages, to find it in the
+recipes. Machine translating single words goes badly (no context), so the
+names are Wikidata's labels and aliases for about 140 common ingredients,
+written by people. Where Wikidata names the plant or the animal rather than
+what a kitchen says ("chicken"), `EXTRA` adds the kitchen word by hand.
 
-## Multi-language: verified 2026-08-21, resolved
+The index (`ingredient_index.json`) says which recipes use which ingredient,
+by looking for the names – in the cookbook's language, also plural and at the
+end of a compound ("hvedemel") – in each recipe's ingredient list. Recipes
+are numbers there (their place among the sorted keys in `titles.json`), to
+keep the file small.
 
-Wikibooks has editions in other languages, and as expected each
-Cookbook is its own independently-grown collection, not symmetric
-with English. Checked all 8 target languages live against each
-language's MediaWiki API (subpage counts are raw - unfiltered
-totals under the cookbook root, include some non-recipe pages, so
-treat as upper bounds not final corpus sizes):
+Suggestions are the recipes using most of what you have; then those from your
+own language's cookbook; then those needing the fewest other ingredients.
 
-| Lang | Root page | Raw subpage count | Structured infobox? | Steps |
-|---|---|---|---|---|
-| en-us | `Cookbook:` (`Category:Recipes`) | 3,824+ | Yes, `{{recipesummary}}` | numbered |
-| de-de | `Kochbuch/ Alle Rezepte` | 500+ (capped, likely more) | not directly checked, same category pattern as en | - |
-| nl-nl | `Kookboek/` | 1,113 | Yes, `{{Infobox recept}}` | - |
-| fr-fr | `Livre de cuisine/` | 1,523 | Inconsistent - breadcrumb template only, no data infobox on some pages | bulleted, not always numbered |
-| pt-pt | `Livro de receitas/` | 2,128 | Inconsistent - some recipes lack any infobox | numbered |
-| es-es | `Artes culinarias/Recetas/` | 1,588 | Yes, but ingredients+steps are template *parameters* (`{{Artes culinarias/Datos de receta|...}}`), not separate sections | numbered |
-| it-it | `Libro di cucina/` | 842 | No infobox found in samples, plain prose+bullets | bulleted, not numbered |
-| da-dk | `WikiKogebogen/<name>` (subpages, no Category tree) | 458 | Yes, `{{Infoboks opskrift}}` | numbered |
+## Finding a recipe
 
-Danish is structurally the odd one out for *discovery*: no
-`Category:` tree at all, just subpages under `WikiKogebogen/` listed
-via a manually-maintained index page - discovery needs
-`action=query&list=allpages&apprefix=WikiKogebogen/` instead of
-category traversal. But the *per-recipe* structure (infobox +
-Ingredienser + Fremgangsmåde) is practically identical to English -
-same parser, different discovery step.
+`resolve()` looks in tiers: your own language's cookbook first, then the other
+cookbooks (translated titles, then original titles). In each tier: the exact
+title, a fuzzy match (speech-to-text gets words a little wrong), then the dish
+as a word in a title, shortest first ("pancakes" → "Corn Pancakes"; in
+languages that build compounds also at the end of a word, "pandekager" →
+"Kikærtepandekage").
 
-**Translation strategy: adopt wiki-offline's Path A / Path B pattern
-directly**, no new design needed. Native/bundled data (Path A) is
-worth the build+maintenance cost only for languages likely to be
-asked about often - candidates: en-us, likely de-de, and da-dk
-(despite smaller raw count, it's the primary language this skill will
-actually be spoken in). Everything else defaults to Path B: on-demand
-translation of question and answer via whatever OVOS translate
-plugin is configured (`ovos-translate-plugin-nllb` recommended, local
-model, no third-party runtime dependency) - zero bundled data, zero
-extra code, ~2-5s added latency. No language is blocked; unsupported
-just means "translated" rather than "unavailable."
+How a question is asked comes from `question.voc`, a pattern per line with
+`{dish}` anywhere in it ("{dish} nola egiten da" in Basque).
 
-## Open questions
+## Cooking along
 
-**Resolved 2026-08-21:**
-- ~~Usable Cookbook subset size~~ - `Category:Recipes` (en) cleanly
-  separates recipes from the 37 non-recipe pages; other languages'
-  exact filterable/non-recipe split still needs the same per-language
-  pass build_data.py will do at build time, but the *mechanism*
-  (category or `{{AutoCat}}`/quality-template signals) exists in every
-  language checked.
-- ~~Multi-language scope~~ - see table above; wiki-offline's Path A/B
-  pattern reused directly.
-- ~~Wikitext parseability~~ - confirmed cleaner than expected
-  (infobox template + `==Ingredients==`/`==Procedure==` sections),
-  though es-es needs a different parser branch (ingredients/steps as
-  template params, not sections) and fr-fr/it-it/pt-pt need
-  tolerance for missing infoboxes and non-numbered step lists.
+Where you are is `cooking.json` in the skill's folder: the recipe, the
+language and the step, with a time. It is forgotten after `COOKING_HOURS`
+(12). The step commands are intents, so they work whenever – after an hour
+in the oven and a game in between. Plain "next"/"again"/"back" are only taken
+in `converse()` (right after the skill spoke) and only as the whole sentence,
+so "next song" stays the music's.
 
-**Still open (deferred to v1 implementation, not blocking scaffold):**
-- es-es parser needs to live as its own function in a per-language
-  dispatch table (`PARSERS = {"en-us": parse_en, "es-es": parse_es,
-  ...}`) rather than branching inside one generic parser - the
-  template-param structure is different enough to want isolation, not
-  an if/else tangle.
-- fr-fr/it-it/pt-pt: parser should degrade gracefully (skip/flag
-  pages that don't parse cleanly, same spirit as `{{Incomplete
-  recipe}}` filtering) rather than guess at missing structure -
-  and log a per-language parse-coverage percentage during build,
-  same idea as `ovos_localize`'s coverage scoring, so there's a real
-  number instead of an assumption.
+A recipe from another cookbook, read with a translator, is translated once
+(`prepare()` is cached), not again at every step.
 
-**Decided 2026-08-21, tracked as enhancement issues (not v1):**
-- Recipe search/matching: v1 ships exact-title lookup only (like
-  wiki-offline). Ingredient-based search ("recipes containing
-  chicken") is a meaningfully bigger feature - reverse index,
-  multi-result handling, cross-language ingredient-name matching -
-  tracked as [#1](https://github.com/andlo/ovos-skill-recipe-helper/issues/1).
-- Step-by-step spoken walkthrough: v1 reads the whole recipe in one
-  response. Conversational step-by-step ("next step") needs real
-  session state this portfolio doesn't have yet - tracked as
-  [#2](https://github.com/andlo/ovos-skill-recipe-helper/issues/2).
-  **v1 constraint to keep this cheap later:** store `steps` as a
-  list of strings all the way through the data pipeline, not
-  flattened into one blob at parse time.
-- `[mcp]` extra: same pattern as geography/geometry/holidays/
-  calculator/convert/wiki-offline, blocked on the `ovos-tool-adapters`
-  fork landing first - tracked as
-  [#3](https://github.com/andlo/ovos-skill-recipe-helper/issues/3).
+## The screen
 
-## Category
-**Daily**
+Cards are SVG pictures (800 × 480) on the system image page, as the exercise
+coach does it, so they look the same on Emkay, a Mark II and any other screen,
+and need nothing fetched. Tests check that no text runs off a card for any
+recipe.
 
-## Tags
-#recipes #cooking #food #idea #design-doc
+## Still open
+
+- An optional MCP extra (#3).
+- The other Wikibooks cookbooks (French, Dutch, Spanish, Portuguese,
+  Italian).
+- Whole recipes translated ahead of time, if a trial shows the quality is
+  good enough.
