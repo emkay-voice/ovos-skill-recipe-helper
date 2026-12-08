@@ -22,9 +22,11 @@ Writes cookbooks/<lang>.json.gz:
 - Quantities are never translated: every number, fraction, range and the
   unit written with it as a symbol ("2", "½", "1-2", "350 °F", "200 g") is
   masked before the model sees it and put back after, as ovos-localize does
-  with slots. A line whose masks don't all come back, or comes back broken,
-  drops its whole recipe from that language - a recipe with a wrong amount
-  is worse than none; the skill then shows the original.
+  with slots. A sentence whose masks don't all come back gets a second
+  chance unmasked, kept only if exactly the same numbers come out. One that
+  still fails, or comes back broken, drops its whole recipe from that
+  language - a recipe with a wrong amount is worse than none; the skill
+  then shows the original.
 
 The files are not part of the PyPI package: the skill fetches only its own
 language's file from GitHub, for the version it is, the first time it needs
@@ -107,6 +109,31 @@ def unmask(text, found):
     return MASK_RE.sub(lambda m: found[int(m.group(1))], text)
 
 
+NUMBER_RE = re.compile(r"\d+(?:[.,]\d+)?|[½⅓⅔¼¾⅛⅜⅝⅞]")
+
+
+FRACTIONS = {"½": "1/2", "⅓": "1/3", "⅔": "2/3", "¼": "1/4", "¾": "3/4", "⅛": "1/8", "⅜": "3/8",
+             "⅝": "5/8", "⅞": "7/8"}
+
+
+#: "1⁄2" (the fraction slash a model writes) back to "½", as the recipe had it
+SLASHED_RE = re.compile(r"\d⁄\d")
+UNSLASH = {written.replace("/", "⁄"): fraction for fraction, written in FRACTIONS.items()}
+
+
+def numbers(text):
+    """The numbers in a text, in order - "1,5" and "1.5" alike, and "½" as
+    "1⁄2" or "1/2", as models often write it."""
+    for fraction, written in FRACTIONS.items():
+        text = text.replace(fraction, f" {written} ")
+    return [n.replace(",", ".") for n in NUMBER_RE.findall(text)]
+
+
+def restore(masked, found):
+    """The sentence as it was before masking."""
+    return MASK_RE.sub(lambda m: found[int(m.group(1))], masked)
+
+
 def broken(source, text):
     return (not text or len(text) > 3 * len(source) + 30
             or (REPEAT_RE.search(text) and not REPEAT_RE.search(source))
@@ -125,10 +152,20 @@ def translate_recipes(model_name, recipes, prefix=None):
                     masked, found = mask(sentence)
                     pieces.append((key, field, n, s, masked, found))
     texts = translate_texts(model_name, [p[4] for p in pieces], prefix)
+    results = [unmask(text, p[5]) if not broken(p[4], text) else None for p, text in zip(pieces, texts)]
+    # a second chance for what lost its masks (small models, e.g. Basque and
+    # Swedish, mangle them): the sentence as it is, kept only if exactly the
+    # same numbers come out as went in
+    again = [i for i, r in enumerate(results) if r is None]
+    if again:
+        print(f"  {len(again)} sentences again, without masks", flush=True)
+        plain = [restore(pieces[i][4], pieces[i][5]) for i in again]
+        for i, source, text in zip(again, plain, translate_texts(model_name, plain, prefix)):
+            if not broken(source, text) and numbers(text) == numbers(source):
+                results[i] = SLASHED_RE.sub(lambda m: UNSLASH.get(m.group(0), m.group(0)), text)
     lines, bad = {}, set()
-    for (key, field, n, s, masked, found), text in zip(pieces, texts):
-        restored = unmask(text, found)
-        if restored is None or broken(masked, text):
+    for (key, field, n, s, masked, found), restored in zip(pieces, results):
+        if restored is None:
             bad.add(key)
             continue
         lines.setdefault((key, field, n), {})[s] = restored
