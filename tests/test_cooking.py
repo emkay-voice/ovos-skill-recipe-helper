@@ -1,5 +1,6 @@
 """A step at a time (issue #2), and where you are kept while you do
 something else."""
+import gzip
 import json
 import time
 
@@ -83,19 +84,17 @@ def test_nothing_to_go_on_with(skill):
     assert skill.spoken == ["You're not cooking anything with me right now. Ask me for a recipe."]
 
 
-def test_a_recipe_in_danish(tmp_path, monkeypatch):
-    monkeypatch.setattr(module, "_get_translator", lambda: None)
+def test_a_recipe_in_danish(tmp_path):
     skill = make_skill(tmp_path, "da-dk")
     skill.handle_recipe(msg("opskrift på asparges med bacon", "da-dk", dish="asparges med bacon"))
     assert skill.spoken[0].startswith("Til Asparges med Bacon skal du bruge:")
     assert skill.spoken[1].startswith("Sådan gør du. Trin 1:")
 
 
-def test_only_in_english_is_shown_and_stepped_through(tmp_path, monkeypatch):
-    """No translator (as in Emkay): it says so in your language and shows
-    the recipe; the steps still go on, on the screen."""
-    monkeypatch.setattr(module, "_get_translator", lambda: None)
-    module.prepare.cache_clear()
+def test_only_in_english_is_shown_and_stepped_through(tmp_path):
+    """No translated cookbook to be had (no network the first time): it
+    says so in your language and shows the recipe; the steps still go on,
+    on the screen."""
     skill = make_skill(tmp_path, "da-dk")
     skill.handle_recipe(msg("opskrift på kachumbari", "da-dk", dish="kachumbari"))
     assert skill.spoken[0].startswith("Jeg har kun opskriften på") and "engelsk" in skill.spoken[0]
@@ -105,24 +104,48 @@ def test_only_in_english_is_shown_and_stepped_through(tmp_path, monkeypatch):
     assert state["source"] == "en-us" and state["step"] == 1
 
 
-def test_with_a_translator_the_recipe_is_read_in_your_language(tmp_path, monkeypatch):
-    class Upper:
-        calls = 0
+def danish_cookbook():
+    kachumbari = module.recipes("en-us")["Cookbook:Kachumbari"]
+    return {"en-us": {"Cookbook:Kachumbari": {
+        "title": "Kachumbari", "ingredients": ["2 TOMATER"] + kachumbari["ingredients"][1:],
+        "steps": [f"TRIN {n}" for n, _ in enumerate(kachumbari["steps"], 1)]}}}
 
-        def translate(self, text, target, source):
-            Upper.calls += 1
-            return text.upper()
 
-    monkeypatch.setattr(module, "_get_translator", lambda: Upper())
-    module.prepare.cache_clear()
+def test_the_translated_cookbook_is_fetched_once_and_read(tmp_path, monkeypatch):
+    fetched = []
+
+    def fetch(lang, version):
+        fetched.append((lang, version))
+        return gzip.compress(json.dumps(danish_cookbook()).encode())
+
+    monkeypatch.setattr(module, "_fetch", fetch)
+    monkeypatch.setattr(module, "_version", lambda: "0.2.0a2")
     skill = make_skill(tmp_path, "da-dk")
     skill.handle_recipe(msg("opskrift på kachumbari", "da-dk", dish="kachumbari"))
-    assert skill.spoken[0].startswith("Til ") and skill.spoken[0].isupper() is False
-    assert "TOMATO" in skill.spoken[0] or "ONION" in skill.spoken[0]
-    calls = Upper.calls
-    skill.handle_next_step(msg())
-    assert Upper.calls == calls           # translated once, not at every step
-    module.prepare.cache_clear()
+    assert skill.spoken[0].startswith("Til Kachumbari skal du bruge: 2 TOMATER")
+    assert skill.spoken[1].startswith("Sådan gør du. Trin 1: TRIN 1")
+    assert fetched == [("da-dk", "0.2.0a2")]
+    assert (tmp_path / "cookbook_da-dk_0.2.0a2.json.gz").exists()
+    # a restart: read from the skill's folder, not fetched again
+    module._cookbooks.clear()
+    again = make_skill(tmp_path, "da-dk")
+    again.handle_next_step(msg())
+    assert again.spoken[-1].startswith("Trin 2: TRIN 2")
+    assert len(fetched) == 1
+
+
+def test_a_failed_fetch_is_not_tried_again_at_once(tmp_path, monkeypatch):
+    calls = []
+
+    def fetch(lang, version):
+        calls.append(lang)
+        raise OSError("offline")
+
+    monkeypatch.setattr(module, "_fetch", fetch)
+    monkeypatch.setattr(module, "_version", lambda: "0.2.0a2")
+    assert module.cookbook("fr-fr") is None
+    assert module.cookbook("fr-fr") is None
+    assert calls == ["fr-fr"]
 
 
 def test_common_query_starts_cooking_along(skill):

@@ -7,3 +7,4 @@ dist/
 data/*.log
 data/candidates_*.json
 data/progress_*.log
+ct2/

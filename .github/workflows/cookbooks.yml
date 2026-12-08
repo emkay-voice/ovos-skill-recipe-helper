@@ -1,0 +1,104 @@
+# A cookbook for every Emkay language (data/translate_recipes.py), one job
+# per language. Runs only when what the cookbooks are made from has changed -
+# the recipes, the translated titles or the scripts - or when started by hand;
+# a push or a release on its own does not translate anything.
+#
+# The translated cookbooks are committed to cookbooks/ on main. Tag a release
+# after this has finished: the skill fetches cookbooks/<lang>.json.gz from its
+# own version's tag.
+name: Cookbooks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/recipes_*.json"
+      - "data/titles_*.json"
+      - "data/translate_recipes.py"
+      - "data/translate_titles.py"
+  workflow_dispatch:
+    inputs:
+      langs:
+        description: "Languages to translate, e.g. fr-fr it-it (empty: all)"
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cookbooks
+  cancel-in-progress: true
+
+jobs:
+  # which languages: all when the recipes or the scripts changed, else only
+  # those whose translated titles changed
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      langs: ${{ steps.plan.outputs.langs }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: plan
+        env:
+          BEFORE: ${{ github.event.before }}
+          WANTED: ${{ inputs.langs }}
+        run: |
+          all=$(ls locale)
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            langs="${WANTED:-$all}"
+          elif git diff --name-only "$BEFORE" HEAD | grep -qE '^data/(recipes_.*\.json|translate_recipes\.py|translate_titles\.py)$'; then
+            langs="$all"
+          else
+            langs=$(git diff --name-only "$BEFORE" HEAD | sed -n 's|^data/titles_\(.*\)\.json$|\1|p')
+          fi
+          echo "langs=$(echo $langs | python3 -c 'import json,sys; print(json.dumps(sys.stdin.read().split()))')" >> "$GITHUB_OUTPUT"
+          echo "Translating: $langs"
+
+  translate:
+    needs: plan
+    if: needs.plan.outputs.langs != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: ${{ fromJSON(needs.plan.outputs.langs) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q ctranslate2 transformers sentencepiece sacremoses
+      - name: Translate
+        run: python3 data/translate_recipes.py ${{ matrix.lang }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cookbook-${{ matrix.lang }}
+          path: cookbooks/${{ matrix.lang }}.json.gz
+
+  commit:
+    needs: translate
+    if: always() && needs.translate.result != 'skipped'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cookbook-*
+          path: cookbooks
+          merge-multiple: true
+      - name: Commit the cookbooks
+        run: |
+          git add cookbooks
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Cookbooks translated again: $(git diff --cached --name-only | sed 's|cookbooks/||; s|.json.gz||' | xargs)"
+          git push

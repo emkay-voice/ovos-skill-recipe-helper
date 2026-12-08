@@ -16,7 +16,8 @@
 
 The recipes come with the skill (data/recipes_<lang>.json), from three
 cookbooks: English (about 3,100 recipes), German (about 340) and Danish
-(about 150). Nothing is fetched while it runs.
+(about 150) - and a translated cookbook for every Emkay language, fetched
+once for the language the device speaks (see READING IT IN YOUR LANGUAGE).
 
 FINDING A RECIPE IN ANY LANGUAGE. Every recipe's title is translated
 ahead of time into every Emkay language (data/titles_<lang>.json, made by
@@ -27,14 +28,12 @@ other recipe's title as it is (a dish's name is often the same
 everywhere). No translation happens to find a recipe - so finding one is
 quick, in every language, also in the fallback's ping.
 
-READING IT IN YOUR LANGUAGE. A recipe from a cookbook in your language is
-read as it is. Otherwise:
-- with a translator configured (language.translation_module, e.g.
-  ovos-translate-plugin-nllb), the one recipe asked for is translated at
-  answer time - never the whole cookbook;
-- without one (Emkay, in a browser, has none), the skill says in your
-  language that it only has that recipe in English (or Danish, German)
-  and shows it on the screen.
+READING IT IN YOUR LANGUAGE. A recipe from your language's own cookbook is
+read as it is. The others are read from your language's translated
+cookbook (cookbooks/<lang>.json.gz, made ahead of time by
+data/translate_recipes.py), fetched from GitHub the first time it is needed
+and kept - no translator on the device. Where it can't be had, the skill
+says it only has that recipe in English (or Danish, German) and shows it.
 
 A STEP AT A TIME. The skill reads what you need and step 1, then waits for
 "next step" (or "repeat", "previous", "the ingredients", "where was I?").
@@ -52,8 +51,10 @@ Unit conversion inside a recipe ("how many grams is 2 dl of flour") is
 ovos-skill-convert's, not this skill's.
 """
 import base64
+import gzip
 import json
 import re
+import threading
 import time
 from functools import lru_cache
 from pathlib import Path
@@ -78,8 +79,6 @@ FUZZY_MATCH_THRESHOLD = 0.85
 SCREEN_SECONDS = 600
 #: how long the skill remembers where you are in a recipe
 COOKING_HOURS = 12
-
-SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
 
 #: plural and compound endings per language, for "pancakes" -> "Corn
 #: Pancakes" and "pandekager" -> "Kikærtepandekage". Languages that build
@@ -280,49 +279,68 @@ def is_exact(phrase, lang):
     return bool(dish) and _strip_article(dish, lang) in all_titles(lang)
 
 
-# --- reading a recipe in another language -----------------------------
+# --- the cookbook in your language -----------------------------------
 
-_translator_cache = {}
+REPO = "emkay-voice/ovos-skill-recipe-helper"
+COOKBOOK_URL = "https://raw.githubusercontent.com/{repo}/v{version}/cookbooks/{lang}.json.gz"
+#: after a failed fetch, wait this long before trying again
+RETRY_SECONDS = 600
+
+_cookbooks = {}          # lang -> cookbook, once it is here
+_failed = {}             # lang -> when fetching it last failed
+_cache = {"dir": None}   # the skill's own folder, set in initialize()
+_lock = threading.Lock()  # one fetch at a time (initialize's and a recipe's)
 
 
-def _translator_configured():
-    """Cheap and non-blocking: is a translation plugin configured?"""
+def _version():
     try:
-        from ovos_config import Configuration
-        return bool(Configuration().get("language", {}).get("translation_module"))
+        from importlib.metadata import version
+        return version("ovos-skill-recipe-helper")
     except Exception:
-        return False
+        return None
 
 
-def _get_translator():
-    """The configured translation plugin, loaded once. Can block for tens
-    of seconds the first time (NLLB loads its model) - so only when a
-    recipe is read, never in can_answer()."""
-    if "translator" not in _translator_cache:
-        translator = None
-        if _translator_configured():
-            try:
-                from ovos_plugin_manager.language import OVOSLangTranslationFactory
-                translator = OVOSLangTranslationFactory.create()
-            except Exception:
-                translator = None
-        _translator_cache["translator"] = translator
-    return _translator_cache["translator"]
+def _fetch(lang, version):
+    """The translated cookbook from GitHub, as bytes (gzipped JSON)."""
+    import requests
+    url = COOKBOOK_URL.format(repo=REPO, version=version, lang=lang)
+    r = requests.get(url, timeout=30)
+    r.raise_for_status()
+    return r.content
 
 
-def _translate_text(translator, text, target, source):
-    """Sentence by sentence: NLLB quietly keeps only the first sentence of
-    a longer text."""
-    sentences = SENTENCE_SPLIT_RE.split(text.strip())
-    return " ".join(translator.translate(s, target, source) for s in sentences)
+def cookbook(lang):
+    """The recipes of the other cookbooks translated into a language, made
+    ahead of time by data/translate_recipes.py: {source: {key: recipe}}, or
+    None while it can't be had. Not in the PyPI package: fetched once from
+    GitHub, for the skill's own version, and kept in the skill's folder -
+    so a device only ever fetches its own language, once."""
+    with _lock:
+        return _cookbook(lang)
 
 
-def translate_recipe(recipe, source, target, translator):
-    """The recipe with its ingredients and steps translated; the title is
-    the one already translated ahead of time, when there is one."""
-    return dict(recipe,
-                ingredients=[_translate_text(translator, i, target, source) for i in recipe["ingredients"]],
-                steps=[_translate_text(translator, s, target, source) for s in recipe["steps"]])
+def _cookbook(lang):
+    if lang in _cookbooks:
+        return _cookbooks[lang]
+    version = _version()
+    folder = _cache["dir"]
+    path = folder / f"cookbook_{lang}_{version}.json.gz" if folder and version else None
+    try:
+        if path and path.exists():
+            raw = path.read_bytes()
+        else:
+            if version is None or time.time() - _failed.get(lang, 0) < RETRY_SECONDS:
+                return None
+            raw = _fetch(lang, version)
+            if path:
+                for old in folder.glob(f"cookbook_{lang}_*.json.gz"):
+                    old.unlink()
+                path.write_bytes(raw)
+        _cookbooks[lang] = json.loads(gzip.decompress(raw).decode("utf-8"))
+    except Exception:
+        _failed[lang] = time.time()
+        return None
+    return _cookbooks[lang]
 
 
 def title_in(source, key, lang):
@@ -332,25 +350,21 @@ def title_in(source, key, lang):
     return _titles(lang).get(source, {}).get(key) or recipes(source)[key]["title"]
 
 
-@lru_cache(maxsize=16)
 def prepare(source, key, lang):
     """What to read and show for a recipe asked for in a language:
     (recipe to read in lang or None, recipe to show, notice or None).
-    The notice is the "I only have it in English" sentence. Kept for a
-    while, so a recipe is translated once, not at every step."""
+    A recipe from another cookbook is read from your language's translated
+    cookbook; where that can't be had (no network the first time, or the
+    recipe didn't translate cleanly) the notice says it is only in English
+    (or German, Danish) and the original is shown."""
     lang = norm_lang(lang)
     recipe = recipes(source)[key]
     if source == lang:
         return recipe, recipe, None
-    title = title_in(source, key, lang)
-    translator = _get_translator()
-    if translator is not None:
-        try:
-            read = dict(translate_recipe(recipe, source, lang, translator), title=title)
-            return read, read, None
-        except Exception:
-            pass
-    return None, recipe, text(lang, f"{ONLY_IN[source]}.dialog", title=title)
+    translated = (cookbook(lang) or {}).get(source, {}).get(key)
+    if translated:
+        return translated, translated, None
+    return None, recipe, text(lang, f"{ONLY_IN[source]}.dialog", title=title_in(source, key, lang))
 
 
 def opening(recipe, lang):
@@ -482,8 +496,15 @@ class RecipeHelper(FallbackSkill):
     """
 
     def initialize(self):
-        self._recipe = None      # the recipe being cooked, as it is read
-        self._shown = None       # ... and as it is shown
+        self._recipe = None      # the recipe being cooked: (key, as read, as shown)
+        _cache["dir"] = Path(self.file_system.path)
+        # fetch this device's translated cookbook now, so the first recipe
+        # from another cookbook doesn't wait for it - where threads can run
+        # (not in a browser: there it is fetched when first needed)
+        try:
+            threading.Thread(target=cookbook, args=(norm_lang(self.lang),), daemon=True).start()
+        except RuntimeError:
+            pass
 
     # -- where you are --------------------------------------------------
 
@@ -511,8 +532,7 @@ class RecipeHelper(FallbackSkill):
 
     def _cooking(self):
         """(state, recipe to read or None, recipe to show) for the recipe
-        being cooked, or None. After a restart the recipe is prepared
-        again (translated again, where a translator does that)."""
+        being cooked, or None. After a restart the recipe is found again."""
         state = self._load_state()
         if state is None:
             return None

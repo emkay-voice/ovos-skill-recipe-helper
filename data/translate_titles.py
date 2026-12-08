@@ -5,10 +5,9 @@ its name in any of them.
     python3 data/translate_titles.py              # all languages
     python3 data/translate_titles.py fr-fr it-it  # just these
 
-Only the titles are translated, not the recipes: a title is short, and with
-it a French "recette de bobotie" or a Danish "opskrift på kachumbari" finds
-the recipe, which is then read in its own language (or translated at answer
-time, where the device has a translator - see __init__.py).
+The titles are translated on their own, short and quick: with them a French
+"recette de bobotie" or a Danish "opskrift på kachumbari" finds the recipe.
+The recipes themselves are translated by translate_recipes.py.
 
 Writes data/titles.json (every cookbook's own titles, so the skill finds
 a recipe without loading the big recipe files) and data/titles_<lang>.json,

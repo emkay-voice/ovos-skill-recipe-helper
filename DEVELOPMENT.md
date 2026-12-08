@@ -4,8 +4,9 @@ How the recipe helper is built, and why. The README says what it does.
 
 ## The data
 
-Everything in `data/` is made by the scripts beside it and committed; the
-skill never fetches anything while it runs.
+Everything in `data/` and `cookbooks/` is made by the scripts in `data/` and
+committed. The skill fetches only one thing while it runs: its language's
+translated cookbook, once.
 
 | Step | Script | Makes |
 |---|---|---|
@@ -13,8 +14,13 @@ skill never fetches anything while it runs.
 | 2. Clean them again | `build_data.py --clean` | the same files, markup removed (no refetch) |
 | 3. Translate the titles | `translate_titles.py [langs]` | `titles.json`, `titles_<lang>.json` |
 | 4. Ingredients | `build_ingredients.py [--index]` | `ingredients.json`, `ingredient_index.json` |
+| 5. Translate the cookbooks | `translate_recipes.py <lang>` | `../cookbooks/<lang>.json.gz` |
 
-Steps 3 and 4 must be run again after step 1 or 2.
+Steps 3–5 must be run again after step 1 or 2. Step 5 runs by itself in
+GitHub Actions (the "Cookbooks" workflow), one job per language, but only
+when the recipes, the titles or the scripts changed – not at every push or
+release. It commits the cookbooks to `cookbooks/`; tag a release after it
+has finished.
 
 ### 1. The cookbooks
 
@@ -69,10 +75,28 @@ time) is out of the question.
   before any translated title: a recipe that can be read to you beats one that
   can't.
 
-Only titles, not whole recipes: translating ~55,000 lines of ingredients and
-steps per language would make the skill much bigger and its quality would
-need checking first. Where the device has a translator, the one recipe asked
-for is translated when it is read.
+### 5. A cookbook for every language
+
+All the recipes, translated ahead of time, one file per language
+(`cookbooks/<lang>.json.gz`, about 1 MB gzipped). So a recipe is read in your
+language on any device, with no translator on it – an NLLB model on the
+device took ~40 s to load and was out of reach for Emkay in a browser.
+
+- Same hub and models as the titles, run with CTranslate2 (int8), many times
+  faster on a CPU than transformers. Lines are cut into sentences first, as a
+  model cuts a long line short.
+- **Amounts are never translated.** Every number, fraction, range and the
+  unit written with it as a symbol ("2", "½", "1–2", "350 °F", "200 g") is
+  masked before the model sees it and put back after, as ovos-localize masks
+  slots. A line whose masks don't all come back, or comes back broken, drops
+  its whole recipe from that language – a wrong amount is worse than none.
+- Words for units ("cup", "TL") go through the model and may come out as
+  they were.
+- Not in the PyPI package (14 × 1 MB would be heavy in a browser): the skill
+  fetches its own language's file from this repo, at its own version's tag
+  (raw.githubusercontent.com answers a browser), keeps it in its folder and
+  never fetches it again for that version. No network: it shows the
+  original, as before.
 
 ### 4. Ingredients
 
@@ -113,9 +137,6 @@ in the oven and a game in between. Plain "next"/"again"/"back" are only taken
 in `converse()` (right after the skill spoke) and only as the whole sentence,
 so "next song" stays the music's.
 
-A recipe from another cookbook, read with a translator, is translated once
-(`prepare()` is cached), not again at every step.
-
 ## The screen
 
 Cards are SVG pictures (800 × 480) on the system image page, as the exercise
@@ -128,5 +149,3 @@ recipe.
 - An optional MCP extra (#3).
 - The other Wikibooks cookbooks (French, Dutch, Spanish, Portuguese,
   Italian).
-- Whole recipes translated ahead of time, if a trial shows the quality is
-  good enough.

@@ -22,10 +22,13 @@ there.
 The data is a snapshot from when it was built, not kept in step with
 Wikibooks' later edits.
 
-## The translated titles
+## The translated titles and cookbooks
 
 Machine translated with Helsinki-NLP's [OPUS-MT](https://huggingface.co/Helsinki-NLP)
-models (Apache-2.0 or CC BY 4.0) by `data/translate_titles.py`.
+models (Apache-2.0 or CC BY 4.0) by `data/translate_titles.py` and
+`data/translate_recipes.py`. As translations of the recipes they are
+derived from Wikibooks' pages and licensed the same way: CC BY-SA 4.0,
+© Wikibooks contributors.
 
 ## The ingredient names
 

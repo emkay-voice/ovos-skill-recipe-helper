@@ -47,8 +47,7 @@ def test_every_ingredient_has_a_name_in_every_cookbook_language():
             assert names.get(source), (concept, source)
 
 
-def test_the_skill_suggests_and_cooks_the_one_chosen(tmp_path, monkeypatch):
-    monkeypatch.setattr(module, "_get_translator", lambda: None)
+def test_the_skill_suggests_and_cooks_the_one_chosen(tmp_path):
     skill = make_skill(tmp_path)
     asked = {}
 

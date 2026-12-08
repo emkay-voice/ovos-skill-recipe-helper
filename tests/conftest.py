@@ -26,7 +26,8 @@ class FakeGui(dict):
 
 
 def make_skill(tmp_path, lang="en-us"):
-    s = RecipeHelper.__new__(RecipeHelper)
+    helper = type("Helper", (RecipeHelper,), {"lang": lang})   # the device's language
+    s = helper.__new__(helper)
     s.log = MagicMock()
     s.status = MagicMock()
     s.skill_id = "ovos-skill-recipe-helper.test"
@@ -48,12 +49,23 @@ def make_skill(tmp_path, lang="en-us"):
     return s
 
 
+def offline(*args):
+    raise OSError("no network in the tests")
+
+
+@pytest.fixture(autouse=True)
+def no_network(monkeypatch):
+    """No cookbook is fetched in the tests unless a test gives one."""
+    monkeypatch.setattr(module, "_fetch", offline)
+    module._cookbooks.clear()
+    module._failed.clear()
+    yield
+    module._cookbooks.clear()
+    module._failed.clear()
+
+
 @pytest.fixture
-def skill(tmp_path, monkeypatch):
-    monkeypatch.setattr(RecipeHelper, "lang", "en-us", raising=False)
-    # no translator: as in Emkay, and never a model loaded in the tests
-    monkeypatch.setattr(module, "_get_translator", lambda: None)
-    module.prepare.cache_clear()
+def skill(tmp_path):
     return make_skill(tmp_path)
 
 
