@@ -55,6 +55,7 @@ jobs:
           else
             langs=$(git diff --name-only "$BEFORE" HEAD | sed -n 's|^data/titles_\(.*\)\.json$|\1|p')
           fi
+          langs=$(echo $langs)   # one line, one space between
           echo "langs=$(echo $langs | python3 -c 'import json,sys; print(json.dumps(sys.stdin.read().split()))')" >> "$GITHUB_OUTPUT"
           echo "others=$(echo $langs | python3 -c 'import json,sys; print(json.dumps([l for l in sys.stdin.read().split() if l != "en-us"]))')" >> "$GITHUB_OUTPUT"
           case " $langs " in *" en-us "*) echo "hub=true" >> "$GITHUB_OUTPUT";; *) echo "hub=false" >> "$GITHUB_OUTPUT";; esac
