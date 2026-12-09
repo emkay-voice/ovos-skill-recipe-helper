@@ -3,16 +3,18 @@
  "id": "recipes",
  "path": "/recipes",
  "title": "recipes.title",
- "group": "kitchen",
+ "group": "home",
  "groups": [
   {
-   "id": "kitchen",
-   "title": "nav.group.kitchen",
-   "order": 6,
+   "id": "home",
+   "title": {
+    "key": "nav.group.home",
+    "label": "Home"
+   },
+   "order": 9,
    "level": "everyday"
   }
  ],
- "order": 10,
  "icon": "controlpanel.svg",
  "bus": "ovos.recipe.mine.",
  "blocks": [
