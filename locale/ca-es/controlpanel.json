@@ -1,0 +1,23 @@
+{
+ "nav.group.kitchen": "Cuina",
+ "recipes.title": "Les meves receptes",
+ "recipes.intro": "Les teves pròpies receptes – els panets de l'àvia, les postres de Nadal de la família – al costat dels llibres de cuina. Es troben primer i es llegeixen tal com les vas escriure.",
+ "recipes.upload.title": "Puja una recepta",
+ "recipes.list.title": "Les meves receptes",
+ "recipes.list.hint": "Demana-la pel títol: \"recepta dels panets de l'àvia\".",
+ "recipes.list.delete": "Esborra",
+ "recipes.list.sure": "Vols esborrar aquesta recepta del dispositiu?",
+ "recipes.rescan": "Torna a buscar",
+ "recipes.none": "Encara no tens receptes teves.",
+ "recipes.sources.title": "On buscar",
+ "recipes.sources.folders": "Carpetes del dispositiu, una per línia",
+ "recipes.sources.urls": "Adreces web de fitxers de receptes, una per línia",
+ "recipes.format": "Una recepta és un fitxer de text o Markdown: el títol a la primera línia, els ingredients en línies que comencen amb -, i els passos numerats 1. 2. 3. També serveix un fitxer .json amb title, ingredients i steps.",
+ "recipes.meta": "{file} {uploaded@recipes.up}",
+ "recipes.up.true": "· Pujada",
+ "recipes.err.kind": "Aquest tipus de fitxer no es pot llegir – fes servir .md, .txt o .json.",
+ "recipes.err.upload": "La pujada no ha arribat sencera; torna-ho a provar.",
+ "recipes.err.notmine": "Aquí només es pot esborrar una recepta pujada.",
+ "recipes.err.url": "Una adreça web comença per http:// o https://.",
+ "recipes.err.none": "No s'ha trobat cap recepta al fitxer – mira a sota com escriure'n una."
+}

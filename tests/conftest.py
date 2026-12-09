@@ -8,6 +8,7 @@ from unittest.mock import MagicMock
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import pytest  # noqa: E402
+from ovos_bus_client.message import Message  # noqa: E402
 
 import ovos_skill_recipe_helper as module  # noqa: E402
 
@@ -25,13 +26,41 @@ class FakeGui(dict):
         self.shown.append((page, dict(self), kwargs))
 
 
-def make_skill(tmp_path, lang="en-us"):
-    helper = type("Helper", (RecipeHelper,), {"lang": lang})   # the device's language
+class FakeBus:
+    """The bus: remembers what was emitted; a cooking teacher answers the
+    ping when the test gives one (bus.companion = {"mode": ..., ...})."""
+
+    def __init__(self):
+        self.emitted = []
+        self.companion = None
+
+    def emit(self, message):
+        self.emitted.append(message)
+
+    def wait_for_response(self, message, reply_type=None, timeout=None):
+        self.emitted.append(message)
+        if self.companion is not None and message.msg_type == module.COMPANION_PING:
+            return Message(module.COMPANION_PONG, self.companion)
+        return None
+
+    def on(self, *a, **k):
+        pass
+
+    def last(self, msg_type):
+        return next((m for m in reversed(self.emitted) if m.msg_type == msg_type), None)
+
+
+def make_skill(tmp_path, lang="en-us", settings=None):
+    # the device's language; settings and their callback as plain attributes
+    helper = type("Helper", (RecipeHelper,), {"lang": lang, "settings": None, "settings_change_callback": None})
     s = helper.__new__(helper)
     s.log = MagicMock()
     s.status = MagicMock()
     s.skill_id = "ovos-skill-recipe-helper.test"
-    s._bus = MagicMock()
+    s._bus = FakeBus()
+    s.settings = dict(settings or {})
+    s.add_event = MagicMock()
+    s.schedule_repeating_event = MagicMock()
     s.file_system = MagicMock(path=str(tmp_path))
     s.gui = FakeGui()
     s.spoken = []

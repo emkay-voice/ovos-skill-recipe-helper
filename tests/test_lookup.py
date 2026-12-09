@@ -103,10 +103,10 @@ def test_common_query_in_another_language_says_where_the_recipe_is(skill):
 
 
 def test_the_big_cookbooks_load_only_when_a_recipe_is_read():
-    module.recipes.cache_clear()
+    module._cookbook_file.cache_clear()
     module.title_indexes.cache_clear()
     module.resolve("bobotie", "fr-fr")
-    assert module.recipes.cache_info().currsize == 0
+    assert module._cookbook_file.cache_info().currsize == 0
 
 
 @pytest.mark.parametrize("dish,lang,source", [

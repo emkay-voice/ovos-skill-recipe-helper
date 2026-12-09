@@ -44,6 +44,14 @@ WHAT CAN I MAKE? "I have chicken, peas and oranges" finds the recipes
 using most of them, from about 140 common ingredients whose names in every
 Emkay language come from Wikidata (data/build_ingredients.py).
 
+MY OWN COOKBOOK (#13, my_cookbook.py): recipe files in folders, uploaded on
+the control-panel page or fetched from urls - found before all the others,
+read as written, never translated.
+
+THE COOKING TEACHER (#12): over the bus it can search, get a recipe as it
+would be read, and cook it together with you - see the message names
+below and the README.
+
 ON THE SCREEN (screen.py): the ingredients as a card, then each step big,
 as it is read.
 
@@ -59,10 +67,12 @@ import time
 from functools import lru_cache
 from pathlib import Path
 
+from ovos_bus_client.message import Message
 from ovos_utils.parse import match_one
 from ovos_workshop.decorators import common_query, fallback_handler, intent_handler
 from ovos_workshop.skills.fallback import FallbackSkill
 
+from . import my_cookbook
 from .screen import cards, choices_card, step_card
 
 SKILL_ROOT = Path(__file__).resolve().parent
@@ -81,10 +91,32 @@ ONLY_IN = {"en-us": "only_english", "da-dk": "only_danish", "de-de": "only_germa
 
 
 def is_own(source, lang):
-    """Is a cookbook read as it is in a language - its own, or shared (OWN)?"""
-    return source == lang or OWN.get(lang) == source
+    """Is a cookbook read as it is in a language - its own, shared (OWN), or
+    my own cookbook, which is read as written in every language?"""
+    return source in (lang, MY) or OWN.get(lang) == source
 
 FUZZY_MATCH_THRESHOLD = 0.85
+#: the bus, for the cooking teacher (#12): replies are <name>.response
+COMPANION_PING = "ovos.recipe.companion.ping"    # {lang} -> pong {skill_id, mode}
+COMPANION_PONG = "ovos.recipe.companion.pong"
+SEARCH = "ovos.recipe.search"                    # {query, lang} -> {results: [{source, key, title}]}
+GET = "ovos.recipe.get"                          # {source, key, lang} -> the recipe, as it is read
+CURRENT = "ovos.recipe.current"                  # {} -> {source, key, lang, step} or {}
+TOGETHER = "ovos.recipe.together"                # -> the teacher: {source, key, lang, step}
+POSITION = "ovos.recipe.position"                # teacher -> {source, key, lang, step, by}
+#: how long a recipe waits for a cooking teacher to answer the ping (s)
+COMPANION_WAIT = 0.5
+#: my own cookbook's control-panel page (#13): replies are <name>.response
+MINE_LIST = "ovos.recipe.mine.list"              # -> {recipes: [...], folders, urls}
+MINE_UPLOAD = "ovos.recipe.mine.upload"          # a file in parts: {upload, name, part, parts, data}
+MINE_DELETE = "ovos.recipe.mine.delete"          # {key} of an uploaded recipe -> as list
+MINE_RESCAN = "ovos.recipe.mine.rescan"          # -> as list
+MINE_SOURCES = "ovos.recipe.mine.sources"        # {folders, urls} -> as list
+#: look for new and changed recipes of my own this often
+RESCAN_MINUTES = 10
+#: an upload whose parts stop coming is forgotten after this long (s)
+UPLOAD_WAIT = 10 * 60
+
 #: how long a card stays on the screen - long enough to cook by
 SCREEN_SECONDS = 600
 #: how long the skill remembers where you are in a recipe
@@ -142,10 +174,22 @@ def text(lang, name, **fields):
 
 # --- the cookbooks and the title index --------------------------------
 
-@lru_cache(maxsize=None)
+#: my own cookbook (#13) - its recipes, and which use what ingredient
+MY = "my"
+_my = {"recipes": {}, "index": {}}
+
+
 def recipes(source):
-    """A cookbook (en-us, da-dk, de-de): {key: recipe}. Loaded the first
-    time it is needed, not at start - most devices never need them all."""
+    """A cookbook: {key: recipe} - one of Wikibooks', or my own."""
+    if source == MY:
+        return _my["recipes"]
+    return _cookbook_file(source)
+
+
+@lru_cache(maxsize=None)
+def _cookbook_file(source):
+    """A Wikibooks cookbook (en-us, fr-fr ...). Loaded the first time it is
+    needed, not at start - most devices never need them all."""
     path = DATA_DIR / f"recipes_{source}.json"
     if not path.exists():
         return {}
@@ -163,10 +207,17 @@ def _titles(lang):
         return json.load(f)
 
 
-@lru_cache(maxsize=None)
 def _source_titles(source):
-    """{key: title} of a cookbook, from the small data/titles.json, so the
-    big recipe files load only when a recipe is read."""
+    """{key: title} of a cookbook."""
+    if source == MY:
+        return {key: recipe["title"] for key, recipe in _my["recipes"].items()}
+    return _file_titles(source)
+
+
+@lru_cache(maxsize=None)
+def _file_titles(source):
+    """{key: title} of a Wikibooks cookbook, from the small data/titles.json,
+    so the big recipe files load only when a recipe is read."""
     path = DATA_DIR / "titles.json"
     if path.exists():
         with open(path, encoding="utf-8") as f:
@@ -179,9 +230,12 @@ def title_indexes(lang):
     """The titles a language can find, as tiers of {lowercased title:
     (source, key)}: its own cookbook's recipes, then the other cookbooks'
     titles translated, then their titles as they are (a dish's name is
-    often the same everywhere). A recipe in your own language - one that
-    can be read to you - is looked for first, in full, before any other."""
-    own, translated, original = {}, {}, {}
+    often the same everywhere). My own cookbook comes before them all. A
+    recipe in your own language - one that can be read to you - is looked
+    for first, in full, before any other."""
+    mine, own, translated, original = {}, {}, {}, {}
+    for key, title in _source_titles(MY).items():
+        mine.setdefault(title.lower(), (MY, key))
     for source in SOURCE_LANGS:
         if is_own(source, lang):
             for key, title in _source_titles(source).items():
@@ -195,7 +249,7 @@ def title_indexes(lang):
             for key, title in _source_titles(source).items():
                 original.setdefault(title.lower(), (source, key))
     foreign = dict(original, **translated)   # a translated title wins over an original one
-    return tuple(tier for tier in (own, foreign) if tier)
+    return tuple(tier for tier in (mine, own, foreign) if tier)
 
 
 def _articles_re(lang):
@@ -269,6 +323,29 @@ def dish_in(phrase, lang):
         if m and m.group("dish").strip():
             return stripped[m.start("dish"):m.end("dish")].strip()
     return None
+
+
+def search(query, lang, count=5):
+    """Recipes for a dish name, best first, as [(source, key)]: the one
+    resolve() picks, then other titles naming the dish - from my own
+    cookbook first, then your own language's, then the others."""
+    lang = norm_lang(lang)
+    key = _strip_article(query or "", lang)
+    if not key:
+        return []
+    found = []
+    best = resolve(key, lang)
+    if best:
+        found.append(best)
+    if len(key) >= 4:
+        pattern = re.compile(rf"(?<!\w){re.escape(key)}")
+        for index in title_indexes(lang):
+            for title in sorted((t for t in index if pattern.search(t)), key=len):
+                if index[title] not in found:
+                    found.append(index[title])
+                if len(found) >= count:
+                    return found
+    return found[:count]
 
 
 def find(phrase, lang):
@@ -439,9 +516,10 @@ def split_ingredients(text_, lang):
 def suggest(ingredients_text, lang, count=3):
     """Recipes for what you have: ([ingredients understood], [words not
     understood], [(source, key), ...]). The recipes using most of them
-    come first, counting twice an ingredient the title names; then those
-    from your own language's cookbook (they can be read to you), then
-    those needing the fewest other ingredients."""
+    come first, counting twice an ingredient the title names and giving
+    one of my own recipes a point extra (they are the family's favourites);
+    then my own, then those from your own language's cookbook (they can be
+    read to you), then those needing the fewest other ingredients."""
     lang = norm_lang(lang)
     known, unknown = [], []
     for word in split_ingredients(ingredients_text, lang):
@@ -453,23 +531,24 @@ def suggest(ingredients_text, lang, count=3):
     if not known:
         return known, unknown, []
     scores = {}
-    for source, by_concept in _ingredient_index().items():
+    for source, by_concept in list(_ingredient_index().items()) + [(MY, _my["index"])]:
         for concept in known:
             for number in by_concept.get(concept, []):
                 scores[(source, number)] = scores.get((source, number), 0) + 1
     if not scores:
         return known, unknown, []
-    keys = {source: sorted(_source_titles(source)) for source in SOURCE_LANGS}
+    keys = {source: sorted(_source_titles(source)) for source in SOURCE_LANGS + (MY,)}
 
     def in_title(source, number):
         """How many of the ingredients the title itself names - "Chicken
         with Orange" is about them, a casserole with a can of chicken
         soup in it is not."""
         title = _source_titles(source)[keys[source][number]].lower()
-        return sum(any(name in title for name in _ingredients()[c].get(source, [])) for c in known)
+        names_in = lang if source == MY else source
+        return sum(any(name in title for name in _ingredients()[c].get(names_in, [])) for c in known)
 
     best = sorted(scores.items(), key=lambda item: (
-        -(item[1] + in_title(*item[0])), not is_own(item[0][0], lang),
+        -(item[1] + in_title(*item[0]) + (item[0][0] == MY)), item[0][0] != MY, not is_own(item[0][0], lang),
         len(recipes(item[0][0])[keys[item[0][0]][item[0][1]]]["ingredients"])))
     found, titles_seen = [], set()
     for (source, number), _ in best:
@@ -481,6 +560,33 @@ def suggest(ingredients_text, lang, count=3):
         if len(found) == count:
             break
     return known, unknown, found
+
+
+def set_my(found):
+    """My cookbook, as just read: its recipes, and which use what ingredient
+    - any ingredient name in any language, as my recipes may be written in
+    any."""
+    _my["recipes"] = found
+    keys = sorted(found)
+    index = {}
+    for concept, by_lang in _ingredients().items():
+        names = {n.lower() for names in by_lang.values() for n in names if len(n) > 2}
+        if not names:
+            continue
+        pattern = re.compile(r"(?<!\w)(?:" + "|".join(map(re.escape, sorted(names, key=len, reverse=True)))
+                             + r")(?:s|es|er|e|en|r|x)?(?!\w)", re.IGNORECASE)
+        for number, key in enumerate(keys):
+            if pattern.search(" \n ".join(found[key]["ingredients"])):
+                index.setdefault(concept, []).append(number)
+    _my["index"] = index
+    title_indexes.cache_clear()
+
+
+def _as_list(value):
+    """Folders or urls from a setting: a list, or text with one per line."""
+    if isinstance(value, str):
+        value = re.split(r"[\n,]", value)
+    return [str(v).strip() for v in value or [] if str(v).strip()]
 
 
 def svg_data(svg):
@@ -504,7 +610,24 @@ class RecipeHelper(FallbackSkill):
 
     def initialize(self):
         self._recipe = None      # the recipe being cooked: (key, as read, as shown)
-        _cache["dir"] = Path(self.file_system.path)
+        base = Path(self.file_system.path)
+        _cache["dir"] = base
+        # my own cookbook (#13): uploads, and the files fetched from urls
+        self.upload_folder = base / "my-recipes"
+        self.url_folder = base / "my-urls"
+        self.upload_folder.mkdir(parents=True, exist_ok=True)
+        self.url_folder.mkdir(parents=True, exist_ok=True)
+        self._uploads = {}       # upload id -> the parts received so far
+        self._lock = threading.RLock()
+        for name, handler in ((MINE_LIST, self.handle_mine_list), (MINE_UPLOAD, self.handle_mine_upload),
+                              (MINE_DELETE, self.handle_mine_delete), (MINE_RESCAN, self.handle_mine_rescan),
+                              (MINE_SOURCES, self.handle_mine_sources),
+                              (SEARCH, self.handle_bus_search), (GET, self.handle_bus_get),
+                              (CURRENT, self.handle_bus_current), (POSITION, self.handle_bus_position)):
+            self.add_event(name, handler)
+        self.settings_change_callback = self.rescan
+        self.rescan()
+        self.schedule_repeating_event(self.rescan, None, RESCAN_MINUTES * 60, name="rescan_my_cookbook")
         # fetch this device's translated cookbook now, so the first recipe
         # from another cookbook doesn't wait for it - where threads can run
         # (not in a browser: there it is fetched when first needed)
@@ -549,6 +672,183 @@ class RecipeHelper(FallbackSkill):
             self._recipe = (key, read, show)
         return state, self._recipe[1], self._recipe[2]
 
+    # -- my own cookbook (#13) ------------------------------------------
+
+    def folders(self):
+        """The folders my recipes are read from: those in the settings, and
+        the upload folder."""
+        return _as_list(self.settings.get("folders")) + [str(self.upload_folder)]
+
+    def urls(self):
+        return [u for u in _as_list(self.settings.get("urls")) if re.match(r"^https?://\S+$", u)]
+
+    def _fetch_urls(self):
+        """Each url's recipe file, fetched again into my-urls/; one that
+        can't be had now keeps the copy from last time."""
+        import requests
+        files = []
+        for url in self.urls():
+            path = my_cookbook.url_file(self.url_folder, url)
+            try:
+                r = requests.get(url, timeout=20)
+                r.raise_for_status()
+                if len(r.content) <= my_cookbook.MAX_BYTES:
+                    path.write_bytes(r.content)
+            except Exception as e:
+                self.log.info(f"could not fetch {url}: {e}")
+            files.append((url, path))
+        return files
+
+    def rescan(self, message=None):
+        """Read my own cookbook again: the folders, uploads and urls."""
+        with self._lock:
+            set_my(my_cookbook.load(self.folders(), self._fetch_urls()))
+
+    def _uploaded(self, key):
+        """Whether one of my recipes was uploaded here (and so may be deleted)."""
+        return key.startswith(f"{len(self.folders()) - 1}:")
+
+    def _mine_data(self):
+        return {"recipes": [{"key": key, "title": recipe["title"], "file": key.split(":", 1)[1],
+                             "uploaded": self._uploaded(key)}
+                            for key, recipe in sorted(_my["recipes"].items(), key=lambda kv: kv[1]["title"].lower())],
+                "folders": _as_list(self.settings.get("folders")), "urls": self.urls(),
+                "upload_folder": str(self.upload_folder)}
+
+    def handle_mine_list(self, message):
+        self.bus.emit(message.response(self._mine_data()))
+
+    def handle_mine_rescan(self, message):
+        self.rescan()
+        self.bus.emit(message.response(self._mine_data()))
+
+    def handle_mine_sources(self, message):
+        """Set the folders and urls (a list, or text with one per line), save
+        them, and read my cookbook again."""
+        if any(not re.match(r"^https?://\S+$", u) for u in _as_list(message.data.get("urls"))):
+            self.bus.emit(message.response({"error": "recipes.err.url"}))
+            return
+        for key in ("folders", "urls"):
+            if key in message.data:
+                self.settings[key] = "\n".join(_as_list(message.data.get(key)))
+        store = getattr(self.settings, "store", None)
+        if callable(store):
+            store()
+        self.rescan()
+        self.bus.emit(message.response(self._mine_data()))
+
+    def handle_mine_upload(self, message):
+        """A recipe file uploaded in parts from the control panel's page, as
+        ovos-skill-documents does it: kept until the last part, then written
+        to the upload folder and my cookbook read again."""
+        d = message.data
+        try:
+            upload, part, parts = str(d["upload"])[:64], int(d["part"]), int(d["parts"])
+            chunk = base64.b64decode(str(d.get("data") or ""), validate=True)
+        except (KeyError, ValueError, TypeError):
+            self.bus.emit(message.response({"error": "recipes.err.upload"}))
+            return
+        name = my_cookbook.safe_name(d.get("name"))
+        if Path(name).suffix.lower() not in my_cookbook.SUFFIXES:
+            self.bus.emit(message.response({"error": "recipes.err.kind"}))
+            return
+        now = time.time()
+        with self._lock:
+            for old in [k for k, v in self._uploads.items() if now - v["t"] > UPLOAD_WAIT]:
+                del self._uploads[old]
+            got = self._uploads.setdefault(upload, {"t": now, "parts": parts, "data": {}, "size": 0})
+            if got["parts"] != parts or not 0 <= part < parts or got["size"] + len(chunk) > my_cookbook.MAX_BYTES:
+                self._uploads.pop(upload, None)
+                self.bus.emit(message.response({"error": "recipes.err.upload"}))
+                return
+            got["data"][part] = chunk
+            got["size"] += len(chunk)
+            got["t"] = now
+            if len(got["data"]) < parts:
+                self.bus.emit(message.response({"ok": True, "received": len(got["data"])}))
+                return
+            del self._uploads[upload]
+        blob = b"".join(got["data"][n] for n in range(parts))
+        path = my_cookbook.free_path(self.upload_folder, name)
+        tmp = path.with_name(f".{path.name}.part")
+        tmp.write_bytes(blob)
+        tmp.replace(path)
+        self.rescan()
+        data = self._mine_data()
+        added = [r for r in data["recipes"] if r["uploaded"] and r["file"].split("#")[0] == path.name]
+        if not added:
+            data["error"] = "recipes.err.none"
+        self.bus.emit(message.response(data))
+
+    def handle_mine_delete(self, message):
+        """Delete an uploaded recipe file. A folder of your own is yours to tidy."""
+        key = str(message.data.get("key") or "")
+        if key not in _my["recipes"] or not self._uploaded(key):
+            self.bus.emit(message.response({"error": "recipes.err.notmine"}))
+            return
+        (self.upload_folder / key.split(":", 1)[1].split("#")[0]).unlink(missing_ok=True)
+        self.rescan()
+        self.bus.emit(message.response(self._mine_data()))
+
+    # -- the cooking teacher, over the bus (#12) --------------------------
+
+    def _companion_mode(self, lang):
+        """How a cooking teacher wants a recipe cooked: "plain", "ask" or
+        "together" - or None when there is no teacher to answer."""
+        try:
+            reply = self.bus.wait_for_response(Message(COMPANION_PING, {"lang": lang}),
+                                               reply_type=COMPANION_PONG, timeout=COMPANION_WAIT)
+        except Exception:
+            return None
+        data = getattr(reply, "data", None)
+        if not isinstance(data, dict) or data.get("mode") not in ("plain", "ask", "together"):
+            return None
+        return data["mode"], data.get("skill_id")
+
+    def _together(self, state, by=None):
+        """Hand the recipe to the teacher, from the step in state."""
+        data = {k: state[k] for k in ("source", "key", "lang", "step")}
+        context = {"destination": [by]} if by else {}
+        self.bus.emit(Message(TOGETHER, data, context))
+
+    def handle_bus_search(self, message):
+        lang = norm_lang(message.data.get("lang") or self.lang)
+        results = [{"source": source, "key": key, "title": title_in(source, key, lang)}
+                   for source, key in search(message.data.get("query"), lang)]
+        self.bus.emit(message.response({"results": results}))
+
+    def handle_bus_get(self, message):
+        """A recipe as the recipe helper would read it in that language; the
+        notice says when it is only in another language."""
+        d = message.data
+        lang = norm_lang(d.get("lang") or self.lang)
+        source, key = d.get("source"), d.get("key")
+        if not source or key not in recipes(source):
+            self.bus.emit(message.response({"error": "not found"}))
+            return
+        read, show, notice = prepare(source, key, lang)
+        recipe = read or show
+        original = recipes(source)[key]
+        self.bus.emit(message.response({
+            "source": source, "key": key, "lang": lang, "title": recipe["title"],
+            "servings": original.get("servings"), "time": original.get("time"),
+            "ingredients": recipe["ingredients"], "steps": recipe["steps"], "notice": notice}))
+
+    def handle_bus_current(self, message):
+        state = self._load_state()
+        data = {k: state[k] for k in ("source", "key", "lang", "step")} if state else {}
+        self.bus.emit(message.response(data))
+
+    def handle_bus_position(self, message):
+        """Where the teacher has got to: kept as "where was I", and a later
+        "next step" goes to the teacher."""
+        d = message.data
+        source, key = d.get("source"), d.get("key")
+        if not source or key not in recipes(source):
+            return
+        self._save_state({"source": source, "key": key, "lang": norm_lang(d.get("lang") or self.lang),
+                          "step": int(d.get("step") or 0), "by": d.get("by")})
+
     # -- the screen -----------------------------------------------------
 
     def _show(self, svg, title, seconds=SCREEN_SECONDS):
@@ -570,11 +870,17 @@ class RecipeHelper(FallbackSkill):
     # -- cooking along --------------------------------------------------
 
     def _start(self, source, key, lang):
-        """A recipe was asked for: the ingredients, then step 1."""
+        """A recipe was asked for: the ingredients, then step 1 - unless a
+        cooking teacher wants to cook it together (#12)."""
         lang = norm_lang(lang)
         read, show, notice = prepare(source, key, lang)
         self._recipe = ((source, key, lang), read, show)
-        self._save_state({"source": source, "key": key, "lang": lang, "step": 0})
+        state = {"source": source, "key": key, "lang": lang, "step": 0}
+        self._save_state(dict(state))
+        companion = self._companion_mode(lang)
+        if companion and companion[0] == "together":
+            self._together(state, companion[1])
+            return
         shown_lang = lang if read else source
         self._show_ingredients(show, shown_lang)
         if read is None:
@@ -583,8 +889,9 @@ class RecipeHelper(FallbackSkill):
         self.speak(text(lang, "need.dialog", title=read["title"],
                         ingredients=", ".join(read["ingredients"])), wait=True)
         self._show_step(show, 0, shown_lang)
+        ask = f" {text(lang, 'together_hint.dialog')}" if companion and companion[0] == "ask" else ""
         self.speak(f"{text(lang, 'steps.dialog')} {step_line(read, 0, lang)} "
-                   f"{text(lang, 'how_to_go_on.dialog')}")
+                   f"{text(lang, 'how_to_go_on.dialog')}{ask}")
 
     def _go(self, move):
         """Go to a step: move is +1 (next), -1 (previous) or 0 (again)."""
@@ -601,6 +908,9 @@ class RecipeHelper(FallbackSkill):
         index = max(index, 0)
         state["step"] = index
         self._save_state(state)
+        if state.get("by"):     # the teacher is cooking it with you: it goes on
+            self._together(state, state["by"])
+            return
         self._show_step(show, index, lang if read else state["source"])
         if read is None:
             self.speak_dialog("step_on_screen", {"number": index + 1, "total": total})

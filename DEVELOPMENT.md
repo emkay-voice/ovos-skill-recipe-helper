@@ -160,6 +160,28 @@ in the oven and a game in between. Plain "next"/"again"/"back" are only taken
 in `converse()` (right after the skill spoke) and only as the whole sentence,
 so "next song" stays the music's.
 
+## My own cookbook (#13)
+
+`my_cookbook.py` reads recipe files – Markdown/text (bullets are
+ingredients, numbered lines steps; else the lines under an "Ingredients" and
+a "Method" heading, in any Emkay language) and JSON – from the folders in the
+settings, the upload folder (`my-recipes/`) and files fetched from urls
+(`my-urls/`, a failed fetch keeps the last copy). They are read again at
+start, every 10 minutes and when the page asks. They are the source `my`: a
+tier of their own before every other in the title index, read as written in
+every language (`is_own`), and in "what can I make" with an index made when
+they are read – any ingredient name in any language, as they may be written
+in any – and a point extra, as the family's favourites.
+
+## The cooking teacher (#12)
+
+The recipe helper owns the cookbooks, the search and "where was I"; the
+cooking teacher only asks over the bus (message names at the top of
+`__init__.py`, contract in the README). A recipe's start pings for a teacher
+and waits `COMPANION_WAIT` (0.5 s) – the price of a recipe on a device without
+one. A `position` from the teacher is kept with `by`; later step commands are
+then sent to the teacher as `ovos.recipe.together` instead of being read.
+
 ## The screen
 
 Cards are SVG pictures (800 × 480) on the system image page, as the exercise

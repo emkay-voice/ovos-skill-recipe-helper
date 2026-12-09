@@ -44,4 +44,5 @@ packages = ["ovos_skill_recipe_helper"]
 ovos_skill_recipe_helper = ""
 
 [tool.setuptools.package-data]
-ovos_skill_recipe_helper = ["locale/**/*", "data/*.json", "*.png", "*.svg"]
+# controlpanel.json: the "My recipes" page in ovos-control-panel, read by the panel as data
+ovos_skill_recipe_helper = ["locale/**/*", "data/*.json", "*.png", "*.svg", "settingsmeta.json", "controlpanel.json"]

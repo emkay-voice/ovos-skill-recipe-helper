@@ -1,0 +1,23 @@
+{
+ "nav.group.kitchen": "Keuken",
+ "recipes.title": "Mijn recepten",
+ "recipes.intro": "Je eigen recepten – oma's broodjes, de kerstpudding van de familie – naast de kookboeken. Ze worden het eerst gevonden en voorgelezen zoals je ze schreef.",
+ "recipes.upload.title": "Een recept uploaden",
+ "recipes.list.title": "Mijn recepten",
+ "recipes.list.hint": "Vraag erom met de titel: \"recept voor oma's broodjes\".",
+ "recipes.list.delete": "Verwijderen",
+ "recipes.list.sure": "Dit recept van het apparaat verwijderen?",
+ "recipes.rescan": "Opnieuw zoeken",
+ "recipes.none": "Nog geen eigen recepten.",
+ "recipes.sources.title": "Waar te zoeken",
+ "recipes.sources.folders": "Mappen op het apparaat, één per regel",
+ "recipes.sources.urls": "Webadressen van receptbestanden, één per regel",
+ "recipes.format": "Een recept is een tekst- of Markdown-bestand: de titel op de eerste regel, de ingrediënten op regels die met - beginnen, en de stappen genummerd 1. 2. 3. Een .json-bestand met title, ingredients en steps werkt ook.",
+ "recipes.meta": "{file} {uploaded@recipes.up}",
+ "recipes.up.true": "· Geüpload",
+ "recipes.err.kind": "Dat soort bestand kan niet gelezen worden – gebruik .md, .txt of .json.",
+ "recipes.err.upload": "De upload kwam niet heel aan; probeer het opnieuw.",
+ "recipes.err.notmine": "Alleen een geüpload recept kan hier verwijderd worden.",
+ "recipes.err.url": "Een webadres begint met http:// of https://.",
+ "recipes.err.none": "Er is geen recept in het bestand gevonden – zie hieronder hoe je er een schrijft."
+}

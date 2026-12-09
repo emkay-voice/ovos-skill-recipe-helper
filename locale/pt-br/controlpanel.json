@@ -1,0 +1,23 @@
+{
+ "nav.group.kitchen": "Cozinha",
+ "recipes.title": "Minhas receitas",
+ "recipes.intro": "Suas próprias receitas – os pãezinhos da vó, o doce de Natal da família – ao lado dos livros de receitas. Elas são encontradas primeiro e lidas do jeito que você escreveu.",
+ "recipes.upload.title": "Enviar uma receita",
+ "recipes.list.title": "Minhas receitas",
+ "recipes.list.hint": "Peça pelo título: \"receita dos pãezinhos da vó\".",
+ "recipes.list.delete": "Excluir",
+ "recipes.list.sure": "Excluir esta receita do aparelho?",
+ "recipes.rescan": "Procurar de novo",
+ "recipes.none": "Ainda não há receitas suas.",
+ "recipes.sources.title": "Onde procurar",
+ "recipes.sources.folders": "Pastas no aparelho, uma por linha",
+ "recipes.sources.urls": "Endereços web de arquivos de receitas, um por linha",
+ "recipes.format": "Uma receita é um arquivo de texto ou Markdown: o título na primeira linha, os ingredientes em linhas que começam com -, e os passos numerados 1. 2. 3. Um arquivo .json com title, ingredients e steps também funciona.",
+ "recipes.meta": "{file} {uploaded@recipes.up}",
+ "recipes.up.true": "· Enviada",
+ "recipes.err.kind": "Esse tipo de arquivo não pode ser lido – use .md, .txt ou .json.",
+ "recipes.err.upload": "O envio não chegou completo; tente de novo.",
+ "recipes.err.notmine": "Aqui só dá para excluir uma receita enviada.",
+ "recipes.err.url": "Um endereço web começa com http:// ou https://.",
+ "recipes.err.none": "Nenhuma receita foi encontrada no arquivo – veja abaixo como escrever uma."
+}

@@ -1,0 +1,23 @@
+{
+ "nav.group.kitchen": "Kök",
+ "recipes.title": "Mina recept",
+ "recipes.intro": "Dina egna recept – mormors bullar, familjens julgröt – bredvid kokböckerna. De hittas först och läses upp precis som du skrev dem.",
+ "recipes.upload.title": "Ladda upp ett recept",
+ "recipes.list.title": "Mina recept",
+ "recipes.list.hint": "Fråga efter det med dess titel: \"recept på mormors bullar\".",
+ "recipes.list.delete": "Ta bort",
+ "recipes.list.sure": "Ta bort det här receptet från enheten?",
+ "recipes.rescan": "Leta igen",
+ "recipes.none": "Inga egna recept än.",
+ "recipes.sources.title": "Var det ska letas",
+ "recipes.sources.folders": "Mappar på enheten, en per rad",
+ "recipes.sources.urls": "Webbadresser till receptfiler, en per rad",
+ "recipes.format": "Ett recept är en text- eller Markdown-fil: titeln på första raden, ingredienserna på rader som börjar med -, och stegen numrerade 1. 2. 3. En .json-fil med title, ingredients och steps fungerar också.",
+ "recipes.meta": "{file} {uploaded@recipes.up}",
+ "recipes.up.true": "· Uppladdat",
+ "recipes.err.kind": "Den sortens fil kan inte läsas – använd .md, .txt eller .json.",
+ "recipes.err.upload": "Uppladdningen kom inte fram hel; försök igen.",
+ "recipes.err.notmine": "Bara ett uppladdat recept kan tas bort här.",
+ "recipes.err.url": "En webbadress börjar med http:// eller https://.",
+ "recipes.err.none": "Inget recept hittades i filen – se nedan hur man skriver ett."
+}

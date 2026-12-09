@@ -1,0 +1,23 @@
+{
+ "nav.group.kitchen": "Cucina",
+ "recipes.title": "Le mie ricette",
+ "recipes.intro": "Le tue ricette – le brioche della nonna, il dolce di Natale di famiglia – accanto ai ricettari. Si trovano per prime e si leggono come le hai scritte.",
+ "recipes.upload.title": "Carica una ricetta",
+ "recipes.list.title": "Le mie ricette",
+ "recipes.list.hint": "Chiedila col suo titolo: \"ricetta delle brioche della nonna\".",
+ "recipes.list.delete": "Elimina",
+ "recipes.list.sure": "Eliminare questa ricetta dal dispositivo?",
+ "recipes.rescan": "Cerca di nuovo",
+ "recipes.none": "Ancora nessuna ricetta tua.",
+ "recipes.sources.title": "Dove cercare",
+ "recipes.sources.folders": "Cartelle sul dispositivo, una per riga",
+ "recipes.sources.urls": "Indirizzi web di file di ricette, uno per riga",
+ "recipes.format": "Una ricetta è un file di testo o Markdown: il titolo sulla prima riga, gli ingredienti su righe che iniziano con -, e i passi numerati 1. 2. 3. Va bene anche un file .json con title, ingredients e steps.",
+ "recipes.meta": "{file} {uploaded@recipes.up}",
+ "recipes.up.true": "· Caricata",
+ "recipes.err.kind": "Questo tipo di file non si può leggere – usa .md, .txt o .json.",
+ "recipes.err.upload": "Il caricamento non è arrivato intero; riprova.",
+ "recipes.err.notmine": "Qui si può eliminare solo una ricetta caricata.",
+ "recipes.err.url": "Un indirizzo web inizia con http:// o https://.",
+ "recipes.err.none": "Nel file non c'è una ricetta – vedi sotto come scriverne una."
+}

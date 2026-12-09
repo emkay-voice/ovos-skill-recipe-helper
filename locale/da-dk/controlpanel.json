@@ -1,0 +1,23 @@
+{
+ "nav.group.kitchen": "Køkken",
+ "recipes.title": "Mine opskrifter",
+ "recipes.intro": "Dine egne opskrifter – mormors boller, familiens risalamande – ved siden af kogebøgerne. De findes først og læses op, præcis som du har skrevet dem.",
+ "recipes.upload.title": "Upload en opskrift",
+ "recipes.list.title": "Mine opskrifter",
+ "recipes.list.hint": "Spørg efter den med dens titel: \"opskrift på mormors boller\".",
+ "recipes.list.delete": "Slet",
+ "recipes.list.sure": "Slet denne opskrift fra enheden?",
+ "recipes.rescan": "Kig igen",
+ "recipes.none": "Ingen egne opskrifter endnu.",
+ "recipes.sources.title": "Hvor der skal kigges",
+ "recipes.sources.folders": "Mapper på enheden, én pr. linje",
+ "recipes.sources.urls": "Webadresser på opskriftsfiler, én pr. linje",
+ "recipes.format": "En opskrift er en tekst- eller Markdown-fil: titlen på første linje, ingredienserne som linjer, der starter med -, og trinene nummereret 1. 2. 3. En .json-fil med title, ingredients og steps virker også.",
+ "recipes.meta": "{file} {uploaded@recipes.up}",
+ "recipes.up.true": "· Uploadet",
+ "recipes.err.kind": "Den slags fil kan ikke læses – brug .md, .txt eller .json.",
+ "recipes.err.upload": "Uploaden kom ikke hel frem; prøv igen.",
+ "recipes.err.notmine": "Kun en uploadet opskrift kan slettes her.",
+ "recipes.err.url": "En webadresse starter med http:// eller https://.",
+ "recipes.err.none": "Der blev ikke fundet en opskrift i filen – se nedenfor, hvordan man skriver en."
+}

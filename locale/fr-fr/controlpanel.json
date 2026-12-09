@@ -1,0 +1,23 @@
+{
+ "nav.group.kitchen": "Cuisine",
+ "recipes.title": "Mes recettes",
+ "recipes.intro": "Tes propres recettes – les brioches de mamie, le dessert de Noël de la famille – à côté des livres de cuisine. Elles sont trouvées en premier et lues telles que tu les as écrites.",
+ "recipes.upload.title": "Téléverser une recette",
+ "recipes.list.title": "Mes recettes",
+ "recipes.list.hint": "Demande-la par son titre : « recette des brioches de mamie ».",
+ "recipes.list.delete": "Supprimer",
+ "recipes.list.sure": "Supprimer cette recette de l'appareil ?",
+ "recipes.rescan": "Chercher à nouveau",
+ "recipes.none": "Pas encore de recettes à toi.",
+ "recipes.sources.title": "Où chercher",
+ "recipes.sources.folders": "Dossiers de l'appareil, un par ligne",
+ "recipes.sources.urls": "Adresses web de fichiers de recettes, une par ligne",
+ "recipes.format": "Une recette est un fichier texte ou Markdown : le titre sur la première ligne, les ingrédients sur des lignes commençant par -, et les étapes numérotées 1. 2. 3. Un fichier .json avec title, ingredients et steps marche aussi.",
+ "recipes.meta": "{file} {uploaded@recipes.up}",
+ "recipes.up.true": "· Téléversé",
+ "recipes.err.kind": "Ce type de fichier ne peut pas être lu – utilise .md, .txt ou .json.",
+ "recipes.err.upload": "Le téléversement n'est pas arrivé en entier ; réessaie.",
+ "recipes.err.notmine": "Seule une recette téléversée peut être supprimée ici.",
+ "recipes.err.url": "Une adresse web commence par http:// ou https://.",
+ "recipes.err.none": "Aucune recette trouvée dans le fichier – vois ci-dessous comment en écrire une."
+}

@@ -39,6 +39,45 @@ It knows about 140 common ingredients by name in every language below. The
 names come from [Wikidata](https://www.wikidata.org), so "ærter" is peas in
 Danish because people wrote so, not because a machine guessed.
 
+## My own recipes
+
+Mum's buns and the family's Christmas pudding can sit next to the cookbooks.
+They are found first, and read just as you wrote them – never translated.
+
+- **Upload** them on the skill's page in the control panel ("My recipes"),
+- point it at **folders** on the device, or
+- at **web addresses** of recipe files (fetched again every 10 minutes; the
+  last copy is kept when they can't be reached).
+
+A recipe is a small text or Markdown file:
+
+```markdown
+# Mum's buns
+
+- 50 g yeast
+- 5 dl milk
+- 1 kg flour
+
+1. Warm the milk.
+2. Stir in the yeast.
+3. Knead in the flour.
+```
+
+The title is the first line, ingredients start with `-`, steps are numbered.
+Plain text with an "Ingredients" and a "Method" heading works too (in any of
+the languages below), and so does a `.json` file with `title`,
+`ingredients` and `steps` – or a list of them.
+
+## Cooking with the cooking teacher
+
+With [ovos-skill-cooking-teacher](https://github.com/emkay-voice/ovos-skill-cooking-teacher)
+installed, a recipe can also be cooked *together*: the teacher goes through
+the same steps and adds what a teacher would – washing hands first, a note
+about raw egg, "shall I show you how to whisk?". The teacher's own setting
+decides whether it asks, always does it, or leaves it to the recipe helper.
+Without the teacher nothing changes. The two talk over the bus – see
+[How it works](#how-it-works).
+
 ## Languages
 
 There are eight cookbooks, about 8,800 recipes: English (about 3,100),
@@ -70,8 +109,11 @@ through by a native Danish speaker. Corrections are very welcome.
 
 ## Settings
 
-None. Where you are in a recipe (`cooking.json`) and your language's
-cookbook are kept in the skill's own folder.
+The control panel's "My recipes" page: upload recipes, list and delete them,
+and set the folders and web addresses to read (also `folders` and `urls` in
+the skill's settings). Where you are in a recipe (`cooking.json`), your
+language's cookbook and your uploaded recipes are kept in the skill's own
+folder.
 
 ## How it works
 
@@ -85,6 +127,24 @@ cookbook are kept in the skill's own folder.
   `data/ingredient_index.json` (ingredient names and which recipes use them),
   and `cookbooks/<lang>.json.gz` (the translated cookbooks, fetched, not
   packaged). The big cookbooks are only loaded when a recipe is read.
+- **The bus**, for the cooking teacher (#12) – replies are `<name>.response`:
+
+  ```
+  ovos.recipe.companion.ping  {lang}                         -> ovos.recipe.companion.pong {skill_id, mode}
+  ovos.recipe.search          {query, lang}                  -> {results: [{source, key, title}]}
+  ovos.recipe.get             {source, key, lang}            -> {source, key, lang, title, servings, time, ingredients, steps, notice}
+  ovos.recipe.current         {}                             -> {source, key, lang, step} or {}
+  ovos.recipe.together        {source, key, lang, step}      (recipe helper -> the teacher, to take over)
+  ovos.recipe.position        {source, key, lang, step, by}  (the teacher -> recipe helper: "where was I")
+  ```
+
+  When a recipe starts, the recipe helper pings (waiting half a second):
+  `plain` or no answer – as always; `ask` – the opening ends with "or say
+  'let's cook it together'"; `together` – it says nothing and sends
+  `ovos.recipe.together`. After a `position` from the teacher, "next step"
+  goes to the teacher as `ovos.recipe.together`.
+- **My own cookbook**'s page: `ovos.recipe.mine.list`, `.upload` (a file in
+  base64 parts, as ovos-skill-documents), `.delete`, `.rescan`, `.sources`.
 - Unit conversion inside a recipe ("how many grams is 2 dl of flour") is
   [ovos-skill-convert](https://github.com/emkay-voice/ovos-skill-convert)'s.
 

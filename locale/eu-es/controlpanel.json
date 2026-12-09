@@ -1,0 +1,23 @@
+{
+ "nav.group.kitchen": "Sukaldea",
+ "recipes.title": "Nire errezetak",
+ "recipes.intro": "Zure errezetak – amonaren opilak, familiaren Gabonetako postrea – sukaldaritza liburuen ondoan. Lehenik aurkitzen dira eta idatzi zenituen bezala irakurtzen dira.",
+ "recipes.upload.title": "Igo errezeta bat",
+ "recipes.list.title": "Nire errezetak",
+ "recipes.list.hint": "Eskatu izenburuarekin: \"amonaren opilen errezeta\".",
+ "recipes.list.delete": "Ezabatu",
+ "recipes.list.sure": "Errezeta hau gailutik ezabatu?",
+ "recipes.rescan": "Bilatu berriro",
+ "recipes.none": "Oraindik ez dago zure errezetarik.",
+ "recipes.sources.title": "Non bilatu",
+ "recipes.sources.folders": "Gailuko karpetak, bat lerro bakoitzeko",
+ "recipes.sources.urls": "Errezeta-fitxategien web helbideak, bat lerro bakoitzeko",
+ "recipes.format": "Errezeta bat testu- edo Markdown-fitxategi bat da: izenburua lehen lerroan, osagaiak - ikurrarekin hasten diren lerroetan, eta urratsak zenbakituta 1. 2. 3. title, ingredients eta steps dituen .json fitxategi batek ere balio du.",
+ "recipes.meta": "{file} {uploaded@recipes.up}",
+ "recipes.up.true": "· Igota",
+ "recipes.err.kind": "Fitxategi mota hori ezin da irakurri – erabili .md, .txt edo .json.",
+ "recipes.err.upload": "Igoera ez da osorik iritsi; saiatu berriro.",
+ "recipes.err.notmine": "Hemen igotako errezeta bat bakarrik ezaba daiteke.",
+ "recipes.err.url": "Web helbide bat http:// edo https:// hasten da.",
+ "recipes.err.none": "Ez da errezetarik aurkitu fitxategian – ikusi behean nola idatzi."
+}

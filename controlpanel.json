@@ -1,0 +1,87 @@
+{
+ "controlpanel": 1,
+ "id": "recipes",
+ "path": "/recipes",
+ "title": "recipes.title",
+ "group": "kitchen",
+ "groups": [
+  {
+   "id": "kitchen",
+   "title": "nav.group.kitchen",
+   "order": 6,
+   "level": "everyday"
+  }
+ ],
+ "order": 10,
+ "icon": "icon.svg",
+ "bus": "ovos.recipe.mine.",
+ "blocks": [
+  {
+   "type": "text",
+   "text": "recipes.intro"
+  },
+  {
+   "type": "upload",
+   "heading": "recipes.upload.title",
+   "send": "ovos.recipe.mine.upload",
+   "accept": [".md", ".markdown", ".txt", ".json"],
+   "max_mb": 2
+  },
+  {
+   "type": "text",
+   "text": "recipes.format"
+  },
+  {
+   "type": "text",
+   "text": "recipes.list.hint"
+  },
+  {
+   "type": "list",
+   "heading": "recipes.list.title",
+   "query": "ovos.recipe.mine.list",
+   "items": "recipes",
+   "key": "key",
+   "title": "{title}",
+   "meta": "recipes.meta",
+   "empty": "recipes.none",
+   "actions": [
+    {
+     "label": "recipes.list.delete",
+     "send": "ovos.recipe.mine.delete",
+     "when": "uploaded",
+     "confirm": "recipes.list.sure"
+    }
+   ]
+  },
+  {
+   "type": "actions",
+   "actions": [
+    {
+     "label": "recipes.rescan",
+     "send": "ovos.recipe.mine.rescan",
+     "privileged": false
+    }
+   ]
+  },
+  {
+   "type": "form",
+   "heading": "recipes.sources.title",
+   "query": "ovos.recipe.mine.list",
+   "save": {
+    "send": "ovos.recipe.mine.sources"
+   },
+   "fields": [
+    {
+     "name": "folders",
+     "label": "recipes.sources.folders",
+     "type": "lines"
+    },
+    {
+     "name": "urls",
+     "label": "recipes.sources.urls",
+     "type": "lines"
+    }
+   ]
+  }
+ ]
+}

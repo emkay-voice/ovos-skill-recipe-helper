@@ -1,0 +1,27 @@
+{
+  "skillMetadata": {
+    "sections": [
+      {
+        "name": "My recipes",
+        "fields": [
+          {
+            "type": "label",
+            "label": "Your own recipes: folders on this device and urls of recipe files (.md, .txt or .json), one per line. The skill's own upload folder is always read too."
+          },
+          {
+            "name": "folders",
+            "type": "text",
+            "label": "Folders",
+            "value": ""
+          },
+          {
+            "name": "urls",
+            "type": "text",
+            "label": "Urls",
+            "value": ""
+          }
+        ]
+      }
+    ]
+  }
+}

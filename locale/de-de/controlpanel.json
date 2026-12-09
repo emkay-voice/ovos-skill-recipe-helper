@@ -1,0 +1,23 @@
+{
+ "nav.group.kitchen": "Küche",
+ "recipes.title": "Meine Rezepte",
+ "recipes.intro": "Deine eigenen Rezepte – Omas Brötchen, der Weihnachtspudding der Familie – neben den Kochbüchern. Sie werden zuerst gefunden und so vorgelesen, wie du sie geschrieben hast.",
+ "recipes.upload.title": "Ein Rezept hochladen",
+ "recipes.list.title": "Meine Rezepte",
+ "recipes.list.hint": "Frag nach einem mit seinem Titel: \"Rezept für Omas Brötchen\".",
+ "recipes.list.delete": "Löschen",
+ "recipes.list.sure": "Dieses Rezept vom Gerät löschen?",
+ "recipes.rescan": "Neu suchen",
+ "recipes.none": "Noch keine eigenen Rezepte.",
+ "recipes.sources.title": "Wo gesucht wird",
+ "recipes.sources.folders": "Ordner auf dem Gerät, einer pro Zeile",
+ "recipes.sources.urls": "Webadressen von Rezeptdateien, eine pro Zeile",
+ "recipes.format": "Ein Rezept ist eine Text- oder Markdown-Datei: der Titel in der ersten Zeile, die Zutaten als Zeilen mit -, und die Schritte nummeriert 1. 2. 3. Eine .json-Datei mit title, ingredients und steps geht auch.",
+ "recipes.meta": "{file} {uploaded@recipes.up}",
+ "recipes.up.true": "· Hochgeladen",
+ "recipes.err.kind": "Diese Art Datei kann nicht gelesen werden – nimm .md, .txt oder .json.",
+ "recipes.err.upload": "Der Upload kam nicht ganz an; versuch es noch einmal.",
+ "recipes.err.notmine": "Nur ein hochgeladenes Rezept kann hier gelöscht werden.",
+ "recipes.err.url": "Eine Webadresse beginnt mit http:// oder https://.",
+ "recipes.err.none": "In der Datei wurde kein Rezept gefunden – unten steht, wie man eines schreibt."
+}

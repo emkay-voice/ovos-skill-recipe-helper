@@ -1,0 +1,23 @@
+{
+ "nav.group.kitchen": "Kitchen",
+ "recipes.title": "My recipes",
+ "recipes.intro": "Your own recipes – mum's buns, the family's Christmas pudding – next to the cookbooks. They are found first and read just as you wrote them.",
+ "recipes.upload.title": "Upload a recipe",
+ "recipes.list.title": "My recipes",
+ "recipes.list.hint": "Ask for one by its title: \"recipe for mum's buns\".",
+ "recipes.list.delete": "Delete",
+ "recipes.list.sure": "Delete this recipe from the device?",
+ "recipes.rescan": "Look again",
+ "recipes.none": "No recipes of your own yet.",
+ "recipes.sources.title": "Where to look",
+ "recipes.sources.folders": "Folders on the device, one per line",
+ "recipes.sources.urls": "Web addresses of recipe files, one per line",
+ "recipes.format": "A recipe is a text or Markdown file: the title on the first line, the ingredients as lines starting with -, and the steps numbered 1. 2. 3. A .json file with title, ingredients and steps works too.",
+ "recipes.meta": "{file} {uploaded@recipes.up}",
+ "recipes.up.true": "· Uploaded",
+ "recipes.err.kind": "That kind of file cannot be read – use .md, .txt or .json.",
+ "recipes.err.upload": "The upload did not arrive whole; try again.",
+ "recipes.err.notmine": "Only an uploaded recipe can be deleted here.",
+ "recipes.err.url": "A web address starts with http:// or https://.",
+ "recipes.err.none": "No recipe was found in the file – see how to write one below."
+}

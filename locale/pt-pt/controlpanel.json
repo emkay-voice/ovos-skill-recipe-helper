@@ -1,0 +1,23 @@
+{
+ "nav.group.kitchen": "Cozinha",
+ "recipes.title": "As minhas receitas",
+ "recipes.intro": "As tuas próprias receitas – os pãezinhos da avó, o doce de Natal da família – ao lado dos livros de receitas. São encontradas primeiro e lidas tal como as escreveste.",
+ "recipes.upload.title": "Carregar uma receita",
+ "recipes.list.title": "As minhas receitas",
+ "recipes.list.hint": "Pede-a pelo título: \"receita dos pãezinhos da avó\".",
+ "recipes.list.delete": "Apagar",
+ "recipes.list.sure": "Apagar esta receita do aparelho?",
+ "recipes.rescan": "Procurar de novo",
+ "recipes.none": "Ainda não há receitas tuas.",
+ "recipes.sources.title": "Onde procurar",
+ "recipes.sources.folders": "Pastas no aparelho, uma por linha",
+ "recipes.sources.urls": "Endereços web de ficheiros de receitas, um por linha",
+ "recipes.format": "Uma receita é um ficheiro de texto ou Markdown: o título na primeira linha, os ingredientes em linhas que começam com -, e os passos numerados 1. 2. 3. Também serve um ficheiro .json com title, ingredients e steps.",
+ "recipes.meta": "{file} {uploaded@recipes.up}",
+ "recipes.up.true": "· Carregada",
+ "recipes.err.kind": "Esse tipo de ficheiro não pode ser lido – usa .md, .txt ou .json.",
+ "recipes.err.upload": "O carregamento não chegou completo; tenta de novo.",
+ "recipes.err.notmine": "Aqui só se pode apagar uma receita carregada.",
+ "recipes.err.url": "Um endereço web começa por http:// ou https://.",
+ "recipes.err.none": "Não foi encontrada nenhuma receita no ficheiro – vê abaixo como escrever uma."
+}
