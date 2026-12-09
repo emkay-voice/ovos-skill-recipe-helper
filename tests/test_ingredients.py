@@ -31,9 +31,10 @@ def test_the_best_recipe_uses_them_all():
     assert module.title_in(*found[0], "en-us") == "Chicken with Orange, Spinach and Cherry Tomatoes"
 
 
-def test_your_own_cookbook_first_when_equal():
+def test_a_title_naming_what_you_have_comes_first():
     _, _, found = module.suggest("tomater og basilikum", "da-dk")
-    assert all("asilikum" in module.title_in(*f, "da-dk") for f in found)
+    first = module.title_in(*found[0], "da-dk").lower()
+    assert "basilikum" in first and "tomat" in first
 
 
 def test_what_is_not_an_ingredient():

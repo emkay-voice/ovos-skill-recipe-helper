@@ -3,13 +3,19 @@
 ## The recipes
 
 From each language's own Wikibooks cookbook, fetched with the MediaWiki API
-by `data/build_data.py` in August 2026:
+by `data/build_data.py` – English, German and Danish in August 2026, the
+other five in December 2026:
 
 | Cookbook | Root page | Recipes |
 |---|---|---|
 | English (`en-us`) | [Cookbook:Table of Contents](https://en.wikibooks.org/wiki/Cookbook:Table_of_Contents) | about 3,100 |
 | German (`de-de`) | [Kochbuch](https://de.wikibooks.org/wiki/Kochbuch) | about 340 |
 | Danish (`da-dk`) | [Wikimedia Kogebogen](https://da.wikibooks.org/wiki/Wikimedia_Kogebogen) | about 150 |
+| French (`fr-fr`) | [Livre de cuisine](https://fr.wikibooks.org/wiki/Livre_de_cuisine) | about 1,200 |
+| Portuguese (`pt-br`) | [Livro de receitas](https://pt.wikibooks.org/wiki/Livro_de_receitas) | about 1,800 |
+| Spanish (`es-es`) | [Artes culinarias](https://es.wikibooks.org/wiki/Artes_culinarias) | about 950 |
+| Dutch (`nl-nl`) | [Kookboek](https://nl.wikibooks.org/wiki/Kookboek) | about 550 |
+| Italian (`it-it`) | [Libro di cucina](https://it.wikibooks.org/wiki/Libro_di_cucina) | about 650 |
 
 Wikibooks page text is licensed **CC BY-SA 4.0**. The recipes in
 `data/recipes_<lang>.json` are taken from those pages (markup removed), and

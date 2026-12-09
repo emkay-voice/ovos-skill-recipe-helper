@@ -14,8 +14,9 @@ Writes cookbooks/<lang>.json.gz:
 
 - every recipe not already in that language's own cookbook. The title is the
   one data/translate_titles.py made, so finding and reading agree.
-- English is the hub, as for the titles: the Danish and German recipes are
-  first translated to English, then from English to the language.
+- English is the hub, as for the titles: the other cookbooks' recipes are
+  first translated to English (the en-us cookbook, made first), then from English to the language - or, for
+  Galician and Basque, from English to Spanish and on from there (VIA).
 - The same OPUS-MT models as the titles, run with CTranslate2 (int8) - many
   times faster on a CPU than transformers. The GitHub workflow
   "cookbooks" runs one language per job.
@@ -42,9 +43,8 @@ from pathlib import Path
 
 DATA = Path(__file__).resolve().parent
 OUT = DATA.parent / "cookbooks"
-SOURCES = ("en-us", "da-dk", "de-de")
 sys.path.insert(0, str(DATA))
-from translate_titles import GLUED_RE, MODELS, REPEAT_RE, TO_ENGLISH  # noqa: E402
+from translate_titles import GLUED_RE, MODELS, REPEAT_RE, SOURCES, TO_ENGLISH, VIA, own  # noqa: E402
 
 BATCH = 48
 #: a quantity: a number, fraction or range, with a unit written as a symbol
@@ -184,30 +184,55 @@ def load(source):
         return json.load(f)
 
 
+def english_hub(recipes, lang, limit):
+    """Every other cookbook in English. Taken from cookbooks/en-us.json.gz
+    when it is there - the workflow makes it first, in its own job, so the
+    other languages' jobs don't each translate ~6,000 recipes to English
+    again - otherwise translated here."""
+    hub = OUT / "en-us.json.gz"
+    if lang != "en-us" and hub.exists() and not limit:
+        with gzip.open(hub, "rt", encoding="utf-8") as f:
+            english = json.load(f)
+        print(f"English from {hub.name}", flush=True)
+    else:
+        english = {}
+        for source, model_name in TO_ENGLISH.items():
+            if source not in own(lang):
+                print(f"{source} -> en-us", flush=True)
+                english[source], dropped = translate_recipes(model_name, recipes[source])
+                print(f"   {len(english[source])} recipes, {dropped} left out", flush=True)
+    english["en-us"] = recipes["en-us"]
+    return english
+
+
 def main(lang, limit=None):
     recipes = {source: load(source) for source in SOURCES}
     if limit:
         recipes = {s: dict(list(r.items())[:limit]) for s, r in recipes.items()}
     titles = json.loads((DATA / f"titles_{lang}.json").read_text(encoding="utf-8"))
-    english = {"en-us": recipes["en-us"]}
-    for source, model_name in TO_ENGLISH.items():
-        if source != lang:
-            print(f"{source} -> en-us", flush=True)
-            english[source], dropped = translate_recipes(model_name, recipes[source])
-            print(f"   {len(english[source])} recipes, {dropped} left out", flush=True)
+    english = english_hub(recipes, lang, limit)
     cookbook = {}
     for source in SOURCES:
-        if source == lang:
+        if source in own(lang):
             continue
         if lang == "en-us":
             translated = english[source]
         else:
+            hub = english[source]
+            if lang in VIA:        # Galician and Basque go via Spanish (#11)
+                if source == VIA[lang]:
+                    hub = recipes[source]
+                else:
+                    print(f"{source} -> {VIA[lang]}", flush=True)
+                    hub, dropped = translate_recipes(MODELS[VIA[lang]][0], hub, MODELS[VIA[lang]][1])
+                    print(f"   {len(hub)} recipes, {dropped} left out", flush=True)
             model_name, prefix = MODELS[lang]
             print(f"{source} -> {lang}", flush=True)
-            translated, dropped = translate_recipes(model_name, english[source], prefix)
+            translated, dropped = translate_recipes(model_name, hub, prefix)
             print(f"   {len(translated)} recipes, {dropped} left out", flush=True)
         cookbook[source] = {
-            key: {"title": titles.get(source, {}).get(key) or recipes[source][key]["title"], **recipe}
+            key: {"title": titles.get(source, {}).get(key) or recipes[source][key]["title"],
+                  "ingredients": recipe["ingredients"], "steps": recipe["steps"]}
             for key, recipe in translated.items()}
     OUT.mkdir(exist_ok=True)
     path = OUT / f"{lang}.json.gz"

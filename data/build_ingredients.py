@@ -38,7 +38,7 @@ WIKIDATA_LANGS = {
     "pt-pt": "pt", "pt-br": "pt-br", "nl-nl": "nl", "ca-es": "ca", "gl-es": "gl", "eu-es": "eu",
     "sv-se": "sv", "nb-no": "nb",
 }
-SOURCES = ("en-us", "da-dk", "de-de")
+SOURCES = ("en-us", "da-dk", "de-de", "fr-fr", "pt-br", "es-es", "nl-nl", "it-it")
 
 #: ingredient -> what to search Wikidata for (the first hit that is food is
 #: taken), the item itself (Q...) where a search finds the plant and not
@@ -136,6 +136,38 @@ EXTRA = {
     "salt": {},
 }
 EXTRA.pop("salt")
+for concept, names in {
+        "blueberry": {"fr-fr": ["myrtille"], "es-es": ["arándano"], "nl-nl": ["bosbes", "blauwe bes"],
+                      "it-it": ["mirtillo"], "pt-pt": ["mirtilo"]},
+        "cod": {"fr-fr": ["cabillaud", "morue"], "es-es": ["bacalao"], "it-it": ["merluzzo", "baccalà"],
+                "nl-nl": ["kabeljauw"], "pt-pt": ["bacalhau"]},
+        "herring": {"fr-fr": ["hareng"], "es-es": ["arenque"], "nl-nl": ["haring"], "it-it": ["aringa"],
+                    "pt-pt": ["arenque"]},
+        "mackerel": {"fr-fr": ["maquereau"], "es-es": ["caballa"], "nl-nl": ["makreel"], "it-it": ["sgombro"],
+                     "pt-pt": ["cavala"]},
+        "mussel": {"fr-fr": ["moule"], "es-es": ["mejillón", "mejillones"], "nl-nl": ["mossel"],
+                   "it-it": ["cozza", "cozze"], "pt-pt": ["mexilhão", "mexilhões"]},
+        "jam": {"fr-fr": ["confiture"], "es-es": ["mermelada"], "nl-nl": ["jam"], "it-it": ["marmellata"],
+                "pt-pt": ["geleia", "doce"]},
+        "salmon": {"fr-fr": ["saumon"], "es-es": ["salmón"], "nl-nl": ["zalm"], "it-it": ["salmone"],
+                   "pt-pt": ["salmão"]},
+        "shrimp": {"fr-fr": ["crevette"], "es-es": ["gamba", "camarón"], "nl-nl": ["garnaal", "garnalen"],
+                   "it-it": ["gambero", "gamberi"], "pt-pt": ["camarão", "camarões"]},
+        "tuna": {"fr-fr": ["thon"], "es-es": ["atún"], "nl-nl": ["tonijn"], "it-it": ["tonno"], "pt-pt": ["atum"]},
+        "duck": {"fr-fr": ["canard"], "es-es": ["pato"], "nl-nl": ["eend"], "it-it": ["anatra"], "pt-pt": ["pato"]},
+        "turkey": {"fr-fr": ["dinde"], "es-es": ["pavo"], "nl-nl": ["kalkoen"], "it-it": ["tacchino"],
+                   "pt-pt": ["peru"]},
+        "celery": {"pt-pt": ["aipo"]},
+        "minced meat": {"pt-pt": ["carne moída"], "es-es": ["carne picada"], "nl-nl": ["gehakt"],
+                        "it-it": ["carne macinata"], "fr-fr": ["viande hachée"]},
+        "peach": {"pt-pt": ["pêssego"]},
+        "shallot": {"pt-pt": ["chalota"], "es-es": ["chalota", "chalote"], "nl-nl": ["sjalot"]},
+        "yeast": {"it-it": ["lievito"]},
+        "egg": {"fr-fr": ["œuf", "oeuf"], "es-es": ["huevo"], "nl-nl": ["ei", "eieren"], "it-it": ["uovo", "uova"],
+                "pt-pt": ["ovo"]},
+}.items():
+    for lang, more in names.items():
+        EXTRA.setdefault(concept, {}).setdefault(lang, []).extend(more)
 
 #: names that find the wrong thing in a recipe ("pepper" is black pepper as
 #: often as a bell pepper, "bun" is bread but also a cooking term ...)
@@ -231,6 +263,9 @@ def build_names():
         for lang, names in extra.items():
             kept.setdefault(concept, {})[lang] = list(dict.fromkeys(names + kept.get(concept, {}).get(lang, [])))
     for concept in kept:
+        # Wikidata rarely has pt-BR labels of its own: Portuguese ones do
+        kept[concept]["pt-br"] = list(dict.fromkeys(kept[concept].get("pt-br", [])
+                                                    + kept[concept].get("pt-pt", [])))
         for lang in kept[concept]:
             kept[concept][lang] = [n for n in dict.fromkeys(kept[concept][lang])
                                    if re.search(r"[^\W\d_]", n) and not re.search(r"\d", n)
@@ -240,21 +275,27 @@ def build_names():
 
 
 #: plural and compound endings, as the skill uses them (ENDINGS in __init__.py)
-ENDINGS = {"en-us": ("s", "es"), "da-dk": ("r", "er", "e"), "de-de": ("n", "en", "e", "er", "s")}
+ENDINGS = {"en-us": ("s", "es"), "da-dk": ("r", "er", "e"), "de-de": ("n", "en", "e", "er", "s"),
+           "fr-fr": ("s", "x"), "pt-br": ("s", "es"), "es-es": ("s", "es"), "nl-nl": ("s", "en"),
+           "it-it": ()}
+#: cookbooks whose language builds compounds: the name may end a longer word
+COMPOUNDS = ("da-dk", "de-de", "nl-nl")
 
 
 def name_pattern(names, lang):
     """One regex for an ingredient's names in a cookbook's language: a
-    name as a word, also in the plural - and in Danish and German also at
-    the end of a compound, so "mel" finds "hvedemel"."""
+    name as a word, also in the plural - in Danish, German and Dutch also
+    at the end of a compound, so "mel" finds "hvedemel". Italian plurals
+    change the last vowel ("pomodoro", "pomodori")."""
     endings = "|".join(ENDINGS[lang])
     parts = []
     for name in names:
         n = re.escape(name)
-        if lang == "en-us":
-            parts.append(rf"(?<!\w){n}(?:{endings})?(?!\w)")
-        else:
-            parts.append(rf"{n}(?:{endings})?(?!\w)")
+        if lang == "it-it" and name[-1:] in "aeio" and len(name) > 3:
+            n = re.escape(name[:-1]) + "[aeio]"
+        head = "" if lang in COMPOUNDS else r"(?<!\w)"
+        tail = f"(?:{endings})?" if endings else ""
+        parts.append(rf"{head}{n}{tail}(?!\w)")
     return re.compile("|".join(parts), re.IGNORECASE) if parts else None
 
 

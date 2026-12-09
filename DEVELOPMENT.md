@@ -10,7 +10,7 @@ translated cookbook, once.
 
 | Step | Script | Makes |
 |---|---|---|
-| 1. The cookbooks | `build_data.py <lang>` | `recipes_<lang>.json` for `en-us`, `da-dk`, `de-de` |
+| 1. The cookbooks | `build_data.py <lang>` | `recipes_<lang>.json` for the eight cookbooks |
 | 2. Clean them again | `build_data.py --clean` | the same files, markup removed (no refetch) |
 | 3. Translate the titles | `translate_titles.py [langs]` | `titles.json`, `titles_<lang>.json` |
 | 4. Ingredients | `build_ingredients.py [--index]` | `ingredients.json`, `ingredient_index.json` |
@@ -43,10 +43,27 @@ About a fifth of the Danish pages use `{{WikiKogebogen/Mangor}}`: historical
 recipes in prose, with no list of ingredients or steps. They are left out on
 purpose (#4) – a step-at-a-time reader has nothing to step through there.
 
-French, Dutch, Spanish, Portuguese and Italian have cookbooks too (from about
-800 to 2,100 pages), but less regular: missing infoboxes, steps as template
-parameters (Spanish), lists not numbered. They are not built yet; a recipe in
-those languages is found through the translated titles instead.
+The French, Portuguese, Spanish, Dutch and Italian cookbooks (#10, December
+2026) are found as subpages of their book (`Livre de cuisine/`, `Livro de
+receitas/`, `Artes culinarias/Recetas/`, `Kookboek/`, `Libro di cucina/Ricette/`),
+fetched 50 pages per request, and parsed by headings found by their start
+("== Ingrédients (pour 4) =="):
+
+- **fr-fr**: words and amounts are templates – `{{i|beurre}}`,
+  `{{unité|250|g}}` – expanded to the words they show. 1,224 of 1,528 pages.
+- **pt-br**: several ways to make a dish on one page (`Name - 1`, `- 2`);
+  the first is taken – its bullets are the ingredients, its numbered lines
+  the steps. Brazilian Portuguese, read as it is in pt-PT too (`OWN`).
+  1,770 of 2,128.
+- **es-es**: the recipe is a block template, `{{Artes culinarias/Datos de
+  receta|ingredientes=…|procedimiento=…}}`, split on its own pipes. 940 of
+  1,082.
+- **nl-nl**: half of Kookboek is about ingredients and techniques, not
+  recipes – skipped for having no lists. 558 of 1,113.
+- **it-it**: 663 of 768.
+
+Steps written as a paragraph (some Italian and Spanish pages) become one step
+per sentence.
 
 `steps` is kept as a list of strings all the way, which is what made the
 step-at-a-time reading (#2) cheap.
@@ -83,7 +100,13 @@ language on any device, with no translator on it – an NLLB model on the
 device took ~40 s to load and was out of reach for Emkay in a browser.
 
 - Same hub and models as the titles, run with CTranslate2 (int8), many times
-  faster on a CPU than transformers. Lines are cut into sentences first, as a
+  faster on a CPU than transformers. The English cookbook – every other
+  cookbook in English – is made first, in its own job, and the other
+  languages are translated from it.
+- Catalan uses the big `tc-big-en-cat_oci_spa` model; Galician and Basque go
+  via Spanish (`VIA`), as their small models from English lost most amounts
+  (#11): in a 25-recipe trial Catalan went from 11 to 24, Galician from 8 to
+  22, Basque from 13 to 21. Lines are cut into sentences first, as a
   model cuts a long line short.
 - **Amounts are never translated.** Every number, fraction, range and the
   unit written with it as a symbol ("2", "½", "1–2", "350 °F", "200 g") is
@@ -101,7 +124,7 @@ device took ~40 s to load and was out of reach for Emkay in a browser.
 ### 4. Ingredients
 
 "What can I make with chicken, peas and oranges?" needs the same ingredient in
-every language – and in the three cookbooks' own languages, to find it in the
+every language – and in the cookbooks' own languages, to find it in the
 recipes. Machine translating single words goes badly (no context), so the
 names are Wikidata's labels and aliases for about 140 common ingredients,
 written by people. Where Wikidata names the plant or the animal rather than

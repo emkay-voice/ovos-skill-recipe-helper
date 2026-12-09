@@ -14,9 +14,9 @@
 
 """Recipe Helper: offline recipes from the Wikibooks cookbooks.
 
-The recipes come with the skill (data/recipes_<lang>.json), from three
-cookbooks: English (about 3,100 recipes), German (about 340) and Danish
-(about 150) - and a translated cookbook for every Emkay language, fetched
+The recipes come with the skill (data/recipes_<lang>.json), from eight
+Wikibooks cookbooks - English, Portuguese, French, Spanish, Italian, Dutch,
+German and Danish, about 8,800 recipes - and a translated cookbook for every Emkay language, fetched
 once for the language the device speaks (see READING IT IN YOUR LANGUAGE).
 
 FINDING A RECIPE IN ANY LANGUAGE. Every recipe's title is translated
@@ -33,7 +33,7 @@ read as it is. The others are read from your language's translated
 cookbook (cookbooks/<lang>.json.gz, made ahead of time by
 data/translate_recipes.py), fetched from GitHub the first time it is needed
 and kept - no translator on the device. Where it can't be had, the skill
-says it only has that recipe in English (or Danish, German) and shows it.
+says it only has that recipe in English (or French, Danish ...) and shows it.
 
 A STEP AT A TIME. The skill reads what you need and step 1, then waits for
 "next step" (or "repeat", "previous", "the ingredients", "where was I?").
@@ -70,9 +70,19 @@ DATA_DIR = SKILL_ROOT / "data"
 LOCALE_DIR = SKILL_ROOT / "locale"
 
 #: the cookbooks that come with the skill
-SOURCE_LANGS = ("en-us", "da-dk", "de-de")
+SOURCE_LANGS = ("en-us", "da-dk", "de-de", "fr-fr", "pt-br", "es-es", "nl-nl", "it-it")
+#: a language that reads another's cookbook as its own: the Portuguese
+#: cookbook is Brazilian, and is read as it is in Portugal too
+OWN = {"pt-pt": "pt-br"}
 #: how a recipe's cookbook is named in the "only in English" sentence
-ONLY_IN = {"en-us": "only_english", "da-dk": "only_danish", "de-de": "only_german"}
+ONLY_IN = {"en-us": "only_english", "da-dk": "only_danish", "de-de": "only_german",
+           "fr-fr": "only_french", "pt-br": "only_portuguese", "es-es": "only_spanish",
+           "nl-nl": "only_dutch", "it-it": "only_italian"}
+
+
+def is_own(source, lang):
+    """Is a cookbook read as it is in a language - its own, or shared (OWN)?"""
+    return source == lang or OWN.get(lang) == source
 
 FUZZY_MATCH_THRESHOLD = 0.85
 #: how long a card stays on the screen - long enough to cook by
@@ -135,7 +145,7 @@ def text(lang, name, **fields):
 @lru_cache(maxsize=None)
 def recipes(source):
     """A cookbook (en-us, da-dk, de-de): {key: recipe}. Loaded the first
-    time it is needed, not at start - most devices never need all three."""
+    time it is needed, not at start - most devices never need them all."""
     path = DATA_DIR / f"recipes_{source}.json"
     if not path.exists():
         return {}
@@ -172,24 +182,20 @@ def title_indexes(lang):
     often the same everywhere). A recipe in your own language - one that
     can be read to you - is looked for first, in full, before any other."""
     own, translated, original = {}, {}, {}
-    if lang in SOURCE_LANGS:
-        for key, title in _source_titles(lang).items():
-            own.setdefault(title.lower(), (lang, key))
+    for source in SOURCE_LANGS:
+        if is_own(source, lang):
+            for key, title in _source_titles(source).items():
+                own.setdefault(title.lower(), (source, key))
     for source, titles in sorted(_titles(lang).items()):
-        if source != lang:
+        if not is_own(source, lang):
             for key, title in titles.items():
                 translated.setdefault(title.lower(), (source, key))
     for source in SOURCE_LANGS:
-        if source != lang:
+        if not is_own(source, lang):
             for key, title in _source_titles(source).items():
                 original.setdefault(title.lower(), (source, key))
     foreign = dict(original, **translated)   # a translated title wins over an original one
     return tuple(tier for tier in (own, foreign) if tier)
-
-
-def all_titles(lang):
-    """Every lowercased title a language can find."""
-    return {title for tier in title_indexes(lang) for title in tier}
 
 
 def _articles_re(lang):
@@ -272,11 +278,12 @@ def find(phrase, lang):
 
 
 def is_exact(phrase, lang):
-    """True when the dish asked for is a title as it stands, not a guess -
-    enough to answer Common Query with full confidence."""
+    """True when the recipe found is the one with exactly the title asked
+    for, not a guess - enough to answer Common Query with full confidence."""
     lang = norm_lang(lang)
     dish = dish_in(phrase, lang)
-    return bool(dish) and _strip_article(dish, lang) in all_titles(lang)
+    found = resolve(dish, lang) if dish else None
+    return bool(found) and title_in(*found, lang).lower() == _strip_article(dish, lang)
 
 
 # --- the cookbook in your language -----------------------------------
@@ -345,7 +352,7 @@ def _cookbook(lang):
 
 def title_in(source, key, lang):
     """The recipe's title in a language: its own, or translated ahead."""
-    if source == lang:
+    if is_own(source, lang):
         return recipes(source)[key]["title"]
     return _titles(lang).get(source, {}).get(key) or recipes(source)[key]["title"]
 
@@ -356,10 +363,10 @@ def prepare(source, key, lang):
     A recipe from another cookbook is read from your language's translated
     cookbook; where that can't be had (no network the first time, or the
     recipe didn't translate cleanly) the notice says it is only in English
-    (or German, Danish) and the original is shown."""
+    (or French, Danish ...) and the original is shown."""
     lang = norm_lang(lang)
     recipe = recipes(source)[key]
-    if source == lang:
+    if is_own(source, lang):
         return recipe, recipe, None
     translated = (cookbook(lang) or {}).get(source, {}).get(key)
     if translated:
@@ -462,7 +469,7 @@ def suggest(ingredients_text, lang, count=3):
         return sum(any(name in title for name in _ingredients()[c].get(source, [])) for c in known)
 
     best = sorted(scores.items(), key=lambda item: (
-        -(item[1] + in_title(*item[0])), item[0][0] != lang,
+        -(item[1] + in_title(*item[0])), not is_own(item[0][0], lang),
         len(recipes(item[0][0])[keys[item[0][0]][item[0][1]]]["ingredients"])))
     found, titles_seen = [], set()
     for (source, number), _ in best:

@@ -72,7 +72,8 @@ def test_a_translated_title_finds_the_recipe():
 
 
 def test_short_words_find_nothing():
-    assert module.resolve("tea", "en-us") is None
+    """"Eel" is no recipe's title, and as a word it would pick anything."""
+    assert module.resolve("eel", "en-us") is None
 
 
 def test_languages_are_matched_to_the_nearest():
@@ -91,8 +92,8 @@ def test_a_question_may_put_the_dish_first():
 def test_an_exact_recipe_wins_common_query(skill):
     answer, confidence = skill.handle_common_query("recipe for bobotie", "en-us")
     assert confidence == 1.0 and "Bobotie" in answer and "Step 1:" in answer
-    answer, confidence = skill.handle_common_query("what do i need for carbonara", "en-us")
-    assert confidence == 0.8
+    answer, confidence = skill.handle_common_query("what do i need for pancakes", "en-us")
+    assert confidence == 0.8       # Corn Pancakes: a guess
     assert skill.handle_common_query("what is the capital of france", "en-us") is None
 
 
@@ -106,3 +107,18 @@ def test_the_big_cookbooks_load_only_when_a_recipe_is_read():
     module.title_indexes.cache_clear()
     module.resolve("bobotie", "fr-fr")
     assert module.recipes.cache_info().currsize == 0
+
+
+@pytest.mark.parametrize("dish,lang,source", [
+    ("crêpes", "fr-fr", "fr-fr"),
+    ("tortilla", "es-es", "es-es"),
+    ("bitterballen", "nl-nl", "nl-nl"),
+    ("tiramisù", "it-it", "it-it"),
+    ("brigadeiro", "pt-br", "pt-br"),
+    ("brigadeiro", "pt-pt", "pt-br"),     # the Brazilian cookbook is Portugal's own too
+])
+def test_the_new_cookbooks_are_their_languages_own(dish, lang, source):
+    found = module.resolve(dish, lang)
+    assert found[0] == source
+    read, _, notice = module.prepare(*found, lang)
+    assert read is not None and notice is None

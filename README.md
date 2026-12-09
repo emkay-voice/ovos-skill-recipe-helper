@@ -41,9 +41,10 @@ Danish because people wrote so, not because a machine guessed.
 
 ## Languages
 
-There are three cookbooks: English (about 3,100 recipes), German (about 340)
-and Danish (about 150). Every recipe can be found in every language Emkay
-speaks:
+There are eight cookbooks, about 8,800 recipes: English (about 3,100),
+Portuguese (Brazilian, about 1,800), French (about 1,200), Spanish (about
+950), Italian (about 650), Dutch (about 550), German (about 340) and Danish
+(about 150). Every recipe can be found in every language Emkay speaks:
 
 `ca-ES da-DK de-DE en-US es-ES eu-ES fr-FR gl-ES it-IT nb-NO nl-NL pt-BR pt-PT sv-SE`
 
@@ -52,7 +53,8 @@ speaks:
   translated ([OPUS-MT](https://huggingface.co/Helsinki-NLP)) – better than
   nothing, but some are odd, and a few are wrong. Your own language's
   cookbook is always searched first.
-- A recipe in **your language's cookbook** is read to you as it is.
+- A recipe in **your language's cookbook** is read to you as it is. The
+  Portuguese cookbook is Brazilian, and is read as it is in pt-PT too.
 - Every other recipe is read from **your language's translated cookbook**:
   all the recipes, machine translated ahead of time (OPUS-MT), with every
   amount kept exactly as written – a recipe whose numbers didn't come
@@ -60,7 +62,7 @@ speaks:
 - The translated cookbooks are not in the package. The skill fetches the one
   for your language from this repo the first time it needs it (about 1 MB),
   and keeps it. Until it has it – or with no network – it tells you it only
-  has the recipe in English (or German, Danish) and shows it on the screen.
+  has the recipe in English (or French, Danish …) and shows it on the screen.
   Everything else works offline.
 
 The Swedish and Norwegian texts are machine translated and only loosely read

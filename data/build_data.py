@@ -61,7 +61,6 @@ import requests
 OUTPUT_DIR = Path(__file__).resolve().parent
 REQUEST_DELAY_SECONDS = 0.5
 MAX_RETRIES = 5
-CHECKPOINT_EVERY = 50
 
 
 def make_headers():
@@ -96,14 +95,24 @@ def api_get(domain, params, retries=0):
     return r.json()
 
 
-def fetch_page_wikitext(domain, page_title):
+def fetch_pages_wikitext(domain, page_titles):
+    """{title: wikitext} for up to 50 pages in one request - one request
+    per page was slow enough to be throttled. Missing pages are left out;
+    a title that redirects is followed and kept under the asked-for title."""
     data = api_get(domain, {
-        "action": "parse", "page": page_title,
-        "prop": "wikitext", "format": "json",
+        "action": "query", "prop": "revisions", "rvprop": "content", "rvslots": "main",
+        "titles": "|".join(page_titles), "redirects": 1, "format": "json", "formatversion": 2,
     })
-    if "error" in data:
-        return None
-    return data["parse"]["wikitext"]["*"]
+    query = data.get("query", {})
+    back = {r["to"]: r["from"] for r in query.get("redirects", [])}
+    back.update({n["to"]: n["from"] for n in query.get("normalized", [])})
+    out = {}
+    for page in query.get("pages", []):
+        revisions = page.get("revisions")
+        if revisions:
+            title = back.get(page["title"], page["title"])
+            out[back.get(title, title)] = revisions[0]["slots"]["main"]["content"]
+    return out
 
 
 def discover_by_category(domain, category_title, progress_file, recurse_subcats=True, max_depth=3):
@@ -206,7 +215,7 @@ COLON_RE = re.compile(r"^:\s*(.+)$", re.MULTILINE)
 WIKILINK_STRIP_RE = re.compile(r"\[\[(?:[^|\]]*\|)?([^\]]+)\]\]")
 
 
-FILE_LINK_RE = re.compile(r"\[\[(?:File|Image|Datei|Bild|Fil|Billede):(?:[^\[\]]|\[\[[^\]]*\]\])*\]\]",
+FILE_LINK_RE = re.compile(r"\[\[(?:File|Image|Datei|Bild|Fil|Billede|Fichier|Archivo|Imagen|Arquivo|Ficheiro|Imagem|Bestand|Afbeelding|Immagine):(?:[^\[\]]|\[\[[^\]]*\]\])*\]\]",
                           re.IGNORECASE)
 REF_RE = re.compile(r"<ref[^>]*/>|<ref[^>]*>.*?</ref>", re.DOTALL | re.IGNORECASE)
 # what is left of a picture once its [[File:...]] lost the brackets:
@@ -234,6 +243,7 @@ def _clean_wikitext_line(text):
     text = TAG_RE.sub("", text)
     text = text.replace("'''", "").replace("''", "")
     text = html.unescape(text).replace("\xa0", " ")
+    text = re.sub(r"\|[^\s|]*", "", text)        # a stray "|word" a page left behind
     return " ".join(text.split())
 
 
@@ -447,10 +457,207 @@ def parse_de_recipe(title, wikitext):
     }
 
 
+# --- the French, Portuguese, Spanish, Dutch and Italian cookbooks (#10) --
+
+#: inline templates that stand for a word: {{i|beurre}}, {{ing|chocolate|cacao}},
+#: {{Kb|p=tuinboon|tuinbonen}} -> the last unnamed parameter is what is shown
+WORD_TEMPLATES = {"i", "i'", "ingrédient", "ingredient", "ing", "rec", "kb", "sub", "w", "wp", "lang",
+                  "techniquecuisine", "ustensile", "coc", "subp"}
+INLINE_TEMPLATE_RE = re.compile(r"\{\{([^{}|]+)((?:\|[^{}]*)?)\}\}")
+
+
+def _template_args(args):
+    """'|a|b=c|d' -> (["a", "d"], {"b": "c"})"""
+    unnamed, named = [], {}
+    for part in args.split("|")[1:]:
+        key, eq, value = part.partition("=")
+        if eq and re.fullmatch(r"[\w' ]+", key.strip()):
+            named[key.strip()] = value.strip()
+        else:
+            unnamed.append(part.strip())
+    return unnamed, named
+
+
+def _expand_inline_templates(text):
+    """The templates the cookbooks write words and amounts with, as the
+    words they show: {{i|beurre}} -> beurre, {{unité|250|g}} -> 250 g,
+    {{unité|20|à=25|minutes}} -> 20 à 25 minutes. Inner ones first."""
+    def expand(m):
+        name = m.group(1).strip().lower()
+        unnamed, named = _template_args(m.group(2))
+        if name in ("unité", "unit"):
+            if not unnamed:
+                return ""
+            to = f" à {named['à']}" if named.get("à") else ""
+            return " ".join([unnamed[0] + to] + unnamed[1:])
+        if name in WORD_TEMPLATES:
+            return unnamed[-1].replace("_", " ") if unnamed else ""
+        return m.group(0)
+    for _ in range(4):
+        text, n = INLINE_TEMPLATE_RE.subn(expand, text)
+        if not n:
+            break
+    return text
+
+
+def _template_params(wikitext, name):
+    """The parameters of a block template ({{Artes culinarias/Datos de receta
+    |ingredientes=* ... |procedimiento=# ...}}), split on its own top-level
+    pipes - not those inside nested templates or links - or None."""
+    m = re.search(r"\{\{\s*" + re.escape(name) + r"\s*\|", wikitext, re.IGNORECASE)
+    if not m:
+        return None
+    braces, links, i, start, parts = 1, 0, m.end(), m.end(), []
+    while i < len(wikitext) and braces:
+        two = wikitext[i:i + 2]
+        if two == "{{":
+            braces, i = braces + 1, i + 2
+        elif two == "}}":
+            braces, i = braces - 1, i + 2
+        elif two == "[[":
+            links, i = links + 1, i + 2
+        elif two == "]]":
+            links, i = max(links - 1, 0), i + 2
+        else:
+            if wikitext[i] == "|" and braces == 1 and not links:
+                parts.append(wikitext[start:i])
+                start = i + 1
+            i += 1
+    parts.append(wikitext[start:i - 2])
+    params = {}
+    for part in parts:
+        key, eq, value = part.partition("=")
+        if eq:
+            params[key.strip().lower()] = value.strip()
+    return params
+
+
+def _section_by_prefix(wikitext, names):
+    """The body under a heading that starts with one of the names, at any
+    level ("== Ingrédients (pour 4 personnes) ==", "=== Ingredientes e
+    Preparo: ==="), up to the next heading of that level or higher."""
+    for name in names:
+        m = re.search(rf"^(=+)\s*'*\s*{re.escape(name)}[^\n]*?\1\s*$", wikitext, re.MULTILINE | re.IGNORECASE)
+        if m:
+            level = len(m.group(1))
+            end = re.search(rf"^={{1,{level}}}[^=\n]", wikitext[m.end():], re.MULTILINE)
+            return wikitext[m.end():m.end() + end.start()] if end else wikitext[m.end():]
+    return None
+
+
+def _clean_line(line):
+    return _clean_wikitext_line(_expand_inline_templates(HTML_COMMENT_RE.sub("", line)))
+
+
+def _steps(body):
+    """The steps: the list, or - where they are written as a paragraph
+    (some Italian and Spanish pages) - its sentences, one step each."""
+    listed = _clean_list(body)
+    if listed:
+        return listed
+    text = HTML_COMMENT_RE.sub("", body)
+    text = re.sub(r"\{\{[^{}]*\}\}", lambda m: _expand_inline_templates(m.group(0))
+                  if INLINE_TEMPLATE_RE.fullmatch(m.group(0)) and _expand_inline_templates(m.group(0)) != m.group(0)
+                  else "", text)
+    text = " ".join(line for line in text.splitlines() if line.strip() and not line.lstrip().startswith(("=", "[[Cat")))
+    sentences = re.split(r"(?<=[.!?])\s+(?=[A-ZÀ-Ý])", _clean_wikitext_line(text))
+    return [s for s in sentences if len(s) > 3]
+
+
+def _clean_list(body, pattern=None):
+    lines = pattern.findall(body) if pattern else _extract_list_items(body)
+    return [line for line in map(_clean_line, lines) if line]
+
+
+def _title_of(page):
+    """'Livre de cuisine/Mousse au chocolat (3)' -> 'Mousse au chocolat'."""
+    return re.sub(r"\s*\(\d+\)$", "", page.rsplit("/", 1)[-1]).strip()
+
+
+def _infobox(wikitext, name):
+    m = re.search(r"\{\{\s*" + re.escape(name) + r"\b(.*?)\}\}", wikitext, re.DOTALL | re.IGNORECASE)
+    return _extract_fields(m.group(1)) if m else {}
+
+
+def _recipe(page, ingredients, steps, fields=None):
+    if not ingredients or not steps:
+        return None
+    fields = fields or {}
+    return {"title": _title_of(page), "category": fields.get("category"), "servings": fields.get("servings"),
+            "time": fields.get("time"), "difficulty": fields.get("difficulty"),
+            "ingredients": ingredients, "steps": steps}
+
+
+def _sections_recipe(page, wikitext, ingredient_names, step_names, fields=None):
+    """The common shape: a heading over the ingredients and one over the
+    steps, each with a list (numbered, bulleted or colon-indented)."""
+    ing = _section_by_prefix(wikitext, ingredient_names)
+    steps = _section_by_prefix(wikitext, step_names)
+    if ing is None or steps is None:
+        return None
+    return _recipe(page, _clean_list(ing), _steps(steps), fields)
+
+
+def parse_fr_recipe(title, wikitext):
+    """fr-fr (Livre de cuisine): == Ingrédients (...) == bulleted, ==
+    Préparation == numbered, sub-steps as '##'. Words and amounts are
+    templates ({{i|beurre}}, {{unité|250|g}}), expanded."""
+    return _sections_recipe(title, wikitext, ["Ingrédients"], ["Préparation", "Recette"])
+
+
+def parse_pt_recipe(title, wikitext):
+    """pt-br (Livro de receitas): often several ways under 'Name - 1',
+    'Name - 2' headings; only the first is taken. In it the ingredients
+    are bulleted and the steps numbered, both under one 'Ingredientes e
+    Preparo' heading - so every bullet is an ingredient and every
+    numbered line a step, until the next way."""
+    first = re.split(r"^==[^=\n].*?-\s*2\s*==\s*$", wikitext, maxsplit=1, flags=re.MULTILINE)[0]
+    body = _section_by_prefix(first, ["Ingredientes"])
+    if body is None:
+        return None
+    body += "\n" + (_section_by_prefix(first, ["Modo de preparo", "Preparo"]) or "")
+    return _recipe(title, _clean_list(body, BULLET_RE), _clean_list(body, NUMBERED_RE))
+
+
+def parse_es_recipe(title, wikitext):
+    """es-es (Artes culinarias/Recetas): the recipe is in a block template,
+    {{Artes culinarias/Datos de receta|...|ingredientes=* ...
+    |procedimiento=# ...}}; a few pages use headings instead."""
+    params = _template_params(wikitext, "Artes culinarias/Datos de receta")
+    if params and params.get("ingredientes") and params.get("procedimiento"):
+        fields = {"category": params.get("cat") or None, "servings": params.get("comensales") or None,
+                  "time": params.get("tiempo") or None, "difficulty": params.get("dificultad") or None}
+        found = _recipe(title, _clean_list(params["ingredientes"]), _steps(params["procedimiento"]), fields)
+        if found:
+            return found
+    return _sections_recipe(title, wikitext, ["Ingredientes"], ["Preparación", "Procedimiento", "Elaboración"])
+
+
+def parse_nl_recipe(title, wikitext):
+    """nl-nl (Kookboek): {{Infobox recept|...}}, ==Ingrediënten== and
+    ==Bereidingswijze== (or ==Bereiding ...==). Many Kookboek pages are
+    about an ingredient or a technique, not a recipe: no lists, skipped."""
+    box = _infobox(wikitext, "Infobox recept")
+    fields = {"category": box.get("categorie"), "servings": box.get("porties"), "time": box.get("tijd")}
+    return _sections_recipe(title, wikitext, ["Ingrediënten", "Ingredienten"],
+                            ["Bereidingswijze", "Bereiding"], fields)
+
+
+def parse_it_recipe(title, wikitext):
+    """it-it (Libro di cucina/Ricette): == Ingredienti == (bulleted or
+    numbered) and == Preparazione == numbered."""
+    return _sections_recipe(title, wikitext, ["Ingredienti"], ["Preparazione", "Procedimento"])
+
+
 PARSERS = {
     "en-us": parse_en_recipe,
     "da-dk": parse_da_recipe,
     "de-de": parse_de_recipe,
+    "fr-fr": parse_fr_recipe,
+    "pt-br": parse_pt_recipe,
+    "es-es": parse_es_recipe,
+    "nl-nl": parse_nl_recipe,
+    "it-it": parse_it_recipe,
 }
 
 
@@ -470,6 +677,12 @@ LANG_CONFIGS = {
         "discovery": "category",
         "category": "Kategorie:Kochbuch/ Alle Rezepte",
     },
+    "fr-fr": {"domain": "fr.wikibooks.org", "discovery": "prefix", "prefix": "Livre de cuisine/"},
+    # Brazilian Portuguese ("xícara", "pó Royal"); read as it is in pt-PT too
+    "pt-br": {"domain": "pt.wikibooks.org", "discovery": "prefix", "prefix": "Livro de receitas/"},
+    "es-es": {"domain": "es.wikibooks.org", "discovery": "prefix", "prefix": "Artes culinarias/Recetas/"},
+    "nl-nl": {"domain": "nl.wikibooks.org", "discovery": "prefix", "prefix": "Kookboek/"},
+    "it-it": {"domain": "it.wikibooks.org", "discovery": "prefix", "prefix": "Libro di cucina/Ricette/"},
 }
 
 
@@ -507,25 +720,22 @@ def build_recipes(lang, progress_file, recipes_file, candidates_file):
     log(progress_file, f"[{lang}] {len(remaining)} pages left to fetch (of {len(candidates)} candidates)")
 
     skipped = 0
-    for i, title in enumerate(remaining):
-        if i % 50 == 0:
-            log(progress_file, f"  [{lang}] ...fetching #{i} ({title!r})")
-        wikitext = fetch_page_wikitext(domain, title)
-        if wikitext is not None:
-            parsed = parser(title, wikitext)
-        else:
-            parsed = None
-        if parsed:
-            recipes[title] = parsed
-        else:
-            skipped += 1
+    batch = 50
+    for i in range(0, len(remaining), batch):
+        titles = remaining[i:i + batch]
+        log(progress_file, f"  [{lang}] ...fetching #{i} ({titles[0]!r})")
+        pages = fetch_pages_wikitext(domain, titles)
+        for title in titles:
+            parsed = parser(title, pages[title]) if title in pages else None
+            if parsed:
+                recipes[title] = parsed
+            else:
+                skipped += 1
         time.sleep(REQUEST_DELAY_SECONDS)
-
-        if (i + 1) % CHECKPOINT_EVERY == 0:
-            with open(recipes_file, "w", encoding="utf-8") as f:
-                json.dump(recipes, f, ensure_ascii=False, indent=2)
-            log(progress_file, f"  [{lang}] progress: {i + 1}/{len(remaining)} this run, "
-                                f"{len(recipes)} recipes saved, {skipped} skipped (no matching infobox)")
+        with open(recipes_file, "w", encoding="utf-8") as f:
+            json.dump(recipes, f, ensure_ascii=False, indent=2)
+        log(progress_file, f"  [{lang}] progress: {min(i + batch, len(remaining))}/{len(remaining)} this run, "
+                            f"{len(recipes)} recipes saved, {skipped} skipped")
 
     with open(recipes_file, "w", encoding="utf-8") as f:
         json.dump(recipes, f, ensure_ascii=False, indent=2)

@@ -36,6 +36,8 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       langs: ${{ steps.plan.outputs.langs }}
+      others: ${{ steps.plan.outputs.others }}
+      hub: ${{ steps.plan.outputs.hub }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -54,19 +56,49 @@ jobs:
             langs=$(git diff --name-only "$BEFORE" HEAD | sed -n 's|^data/titles_\(.*\)\.json$|\1|p')
           fi
           echo "langs=$(echo $langs | python3 -c 'import json,sys; print(json.dumps(sys.stdin.read().split()))')" >> "$GITHUB_OUTPUT"
+          echo "others=$(echo $langs | python3 -c 'import json,sys; print(json.dumps([l for l in sys.stdin.read().split() if l != "en-us"]))')" >> "$GITHUB_OUTPUT"
+          case " $langs " in *" en-us "*) echo "hub=true" >> "$GITHUB_OUTPUT";; *) echo "hub=false" >> "$GITHUB_OUTPUT";; esac
           echo "Translating: $langs"
 
-  translate:
+  # English first: it is every other cookbook in English, which the other
+  # languages are translated from - made once here, not in every job
+  hub:
     needs: plan
-    if: needs.plan.outputs.langs != '[]'
+    if: needs.plan.outputs.hub == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q ctranslate2 transformers sentencepiece sacremoses
+      - name: Translate
+        run: python3 data/translate_recipes.py en-us
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cookbook-en-us
+          path: cookbooks/en-us.json.gz
+
+  translate:
+    needs: [plan, hub]
+    if: always() && needs.plan.outputs.others != '[]' && needs.hub.result != 'failure' && needs.hub.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
     strategy:
       fail-fast: false
       matrix:
-        lang: ${{ fromJSON(needs.plan.outputs.langs) }}
+        lang: ${{ fromJSON(needs.plan.outputs.others) }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        if: needs.hub.result == 'success'
+        with:
+          name: cookbook-en-us
+          path: cookbooks
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -82,8 +114,8 @@ jobs:
           path: cookbooks/${{ matrix.lang }}.json.gz
 
   commit:
-    needs: translate
-    if: always() && needs.translate.result != 'skipped'
+    needs: [hub, translate]
+    if: always() && (needs.hub.result == 'success' || needs.translate.result == 'success' || needs.translate.result == 'failure')
     runs-on: ubuntu-latest
     permissions:
       contents: write

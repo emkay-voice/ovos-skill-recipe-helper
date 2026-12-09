@@ -53,7 +53,11 @@
    "prunus dulcis"
   ],
   "pt-br": [
-   "amendoeira"
+   "amendoeira",
+   "amendoais",
+   "amêndoa",
+   "amendoa",
+   "prunus dulcis"
   ],
   "pt-pt": [
    "amendoeira",
@@ -116,7 +120,8 @@
    "stoofappel"
   ],
   "pt-br": [
-   "maçã"
+   "maçã",
+   "maçãs"
   ],
   "pt-pt": [
    "maçã",
@@ -251,7 +256,11 @@
    "abrikozen"
   ],
   "pt-br": [
-   "damasqueiro"
+   "damasqueiro",
+   "albricoque",
+   "alperce",
+   "prunus armeniaca",
+   "damasco"
   ],
   "pt-pt": [
    "damasqueiro",
@@ -319,7 +328,8 @@
   ],
   "pt-br": [
    "aspargo",
-   "asparagus officinalis"
+   "asparagus officinalis",
+   "espargo"
   ],
   "pt-pt": [
    "espargo",
@@ -371,7 +381,9 @@
   "nl-nl": [
    "avocado"
   ],
-  "pt-br": [],
+  "pt-br": [
+   "abacate"
+  ],
   "pt-pt": [
    "abacate"
   ],
@@ -424,7 +436,9 @@
   "nl-nl": [
    "spek"
   ],
-  "pt-br": [],
+  "pt-br": [
+   "toucinho"
+  ],
   "pt-pt": [
    "toucinho"
   ],
@@ -658,7 +672,10 @@
    "baziel"
   ],
   "pt-br": [
-   "manjericão de folha-larga"
+   "manjericão de folha-larga",
+   "efirin",
+   "ocimum basilicum",
+   "basílico"
   ],
   "pt-pt": [
    "manjericão de folha-larga",
@@ -783,7 +800,9 @@
    "rundsvlees"
   ],
   "pt-br": [
-   "carne bovina"
+   "carne bovina",
+   "carne de boi",
+   "carne de vaca"
   ],
   "pt-pt": [
    "carne bovina",
@@ -1019,7 +1038,10 @@
    "piper nigrum"
   ],
   "pt-br": [
-   "pimenta-preta"
+   "pimenta-preta",
+   "pimenta do reino",
+   "pimenta-do-reino",
+   "pimenteira"
   ],
   "pt-pt": [
    "pimenta-preta",
@@ -1094,7 +1116,9 @@
   "nl-nl": [
    "braam"
   ],
-  "pt-br": [],
+  "pt-br": [
+   "amora"
+  ],
   "pt-pt": [
    "amora"
   ],
@@ -1116,17 +1140,30 @@
    "blueberries",
    "blueberry fruit"
   ],
-  "es-es": [],
+  "es-es": [
+   "arándano"
+  ],
   "eu-es": [],
-  "fr-fr": [],
+  "fr-fr": [
+   "myrtille"
+  ],
   "gl-es": [],
-  "it-it": [],
+  "it-it": [
+   "mirtillo"
+  ],
   "nb-no": [
    "blåbær"
   ],
-  "nl-nl": [],
-  "pt-br": [],
-  "pt-pt": [],
+  "nl-nl": [
+   "bosbes",
+   "blauwe bes"
+  ],
+  "pt-br": [
+   "mirtilo"
+  ],
+  "pt-pt": [
+   "mirtilo"
+  ],
   "sv-se": [
    "blåbär"
   ]
@@ -1168,7 +1205,9 @@
   "nl-nl": [
    "brood"
   ],
-  "pt-br": [],
+  "pt-br": [
+   "pão"
+  ],
   "pt-pt": [
    "pão"
   ],
@@ -1233,7 +1272,9 @@
   ],
   "pt-br": [
    "brócolis",
-   "brocolis"
+   "brocolis",
+   "brócolos",
+   "brocolos"
   ],
   "pt-pt": [
    "brócolos",
@@ -1344,7 +1385,8 @@
    "kool"
   ],
   "pt-br": [
-   "repolho"
+   "repolho",
+   "couve"
   ],
   "pt-pt": [
    "couve"
@@ -1505,8 +1547,12 @@
    "bladselderij",
    "selder"
   ],
-  "pt-br": [],
-  "pt-pt": [],
+  "pt-br": [
+   "aipo"
+  ],
+  "pt-pt": [
+   "aipo"
+  ],
   "sv-se": [
    "stjälkselleri",
    "selleri",
@@ -1770,7 +1816,13 @@
    "keker"
   ],
   "pt-br": [
-   "cicer arietinum"
+   "cicer arietinum",
+   "grão-de-bico",
+   "ervilha-de-galinha",
+   "ervilha-de-bengala",
+   "grão de bico",
+   "gravanço",
+   "ervanço"
   ],
   "pt-pt": [
    "grão-de-bico",
@@ -1848,7 +1900,9 @@
    "chilipeper"
   ],
   "pt-br": [
-   "pimenta"
+   "pimenta",
+   "chili",
+   "pimenta chili"
   ],
   "pt-pt": [
    "chili",
@@ -1975,7 +2029,8 @@
    "kaneelboom"
   ],
   "pt-br": [
-   "canela"
+   "canela",
+   "cinnamomum zeylanicum"
   ],
   "pt-pt": [
    "canela",
@@ -2032,7 +2087,10 @@
   "nl-nl": [
    "cacaopoeder"
   ],
-  "pt-br": [],
+  "pt-br": [
+   "cacau em pó",
+   "chocolate em pó"
+  ],
   "pt-pt": [
    "cacau em pó",
    "chocolate em pó"
@@ -2123,24 +2181,34 @@
    "cod flesh",
    "cod meat"
   ],
-  "es-es": [],
+  "es-es": [
+   "bacalao"
+  ],
   "eu-es": [],
   "fr-fr": [
-   "chair de morue",
-   "chair de cabillaud",
+   "cabillaud",
    "morue",
-   "cabillaud"
+   "chair de morue",
+   "chair de cabillaud"
   ],
   "gl-es": [],
-  "it-it": [],
+  "it-it": [
+   "merluzzo",
+   "baccalà"
+  ],
   "nb-no": [
    "torsk"
   ],
   "nl-nl": [
+   "kabeljauw",
    "kabeljauw als voedsel"
   ],
-  "pt-br": [],
-  "pt-pt": [],
+  "pt-br": [
+   "bacalhau"
+  ],
+  "pt-pt": [
+   "bacalhau"
+  ],
   "sv-se": [
    "torsk"
   ]
@@ -2229,7 +2297,9 @@
    "coriandrum sativum"
   ],
   "pt-br": [
-   "coentro"
+   "coentro",
+   "coentros",
+   "coriandrum sativum"
   ],
   "pt-pt": [
    "coentro",
@@ -2314,7 +2384,8 @@
    "avati",
    "auati",
    "planta de milho",
-   "planta do milho"
+   "planta do milho",
+   "milho"
   ],
   "pt-pt": [
    "milho",
@@ -2365,7 +2436,9 @@
   "nl-nl": [
    "hüttenkäse"
   ],
-  "pt-br": [],
+  "pt-br": [
+   "cottage"
+  ],
   "pt-pt": [
    "cottage"
   ],
@@ -2426,7 +2499,14 @@
    "kouskous"
   ],
   "pt-br": [
-   "cuscuz"
+   "cuscuz",
+   "cuzcuz",
+   "pão de milho",
+   "cuscus",
+   "cuscuz de côco",
+   "cuscuz de coco",
+   "receitas de cuscuz",
+   "couscous"
   ],
   "pt-pt": [
    "cuscuz",
@@ -2596,7 +2676,10 @@
   "nl-nl": [
    "roomkaas"
   ],
-  "pt-br": [],
+  "pt-br": [
+   "queijo cremoso",
+   "cream cheese"
+  ],
   "pt-pt": [
    "queijo cremoso",
    "cream cheese"
@@ -2679,7 +2762,9 @@
    "cucumis sativus"
   ],
   "pt-br": [
-   "cucumis sativus"
+   "cucumis sativus",
+   "pepino",
+   "pepinos"
   ],
   "pt-pt": [
    "pepino",
@@ -2771,7 +2856,9 @@
    "djintan"
   ],
   "pt-br": [
-   "cuminum cyminum"
+   "cuminum cyminum",
+   "cominho",
+   "cominhos"
   ],
   "pt-pt": [
    "cominho",
@@ -2828,7 +2915,9 @@
    "kerrie",
    "kerriepoeder"
   ],
-  "pt-br": [],
+  "pt-br": [
+   "caril"
+  ],
   "pt-pt": [
    "caril"
   ],
@@ -2914,7 +3003,8 @@
   ],
   "pt-br": [
    "endro",
-   "anethum graveolens"
+   "anethum graveolens",
+   "aneto"
   ],
   "pt-pt": [
    "endro",
@@ -2950,8 +3040,8 @@
   ],
   "eu-es": [],
   "fr-fr": [
-   "viande de canard",
    "canard",
+   "viande de canard",
    "viande de cane",
    "cane"
   ],
@@ -2959,6 +3049,7 @@
    "carne de pato"
   ],
   "it-it": [
+   "anatra",
    "carne di anatra",
    "carne d'anatra"
   ],
@@ -2966,10 +3057,15 @@
    "and"
   ],
   "nl-nl": [
+   "eend",
    "eendenvlees"
   ],
-  "pt-br": [],
+  "pt-br": [
+   "pato",
+   "carne de pato"
+  ],
   "pt-pt": [
+   "pato",
    "carne de pato"
   ],
   "sv-se": [
@@ -3001,6 +3097,7 @@
   ],
   "fr-fr": [
    "œuf",
+   "oeuf",
    "œufs"
   ],
   "gl-es": [
@@ -3015,12 +3112,18 @@
    "mategg"
   ],
   "nl-nl": [
-   "ei"
+   "ei",
+   "eieren"
   ],
-  "pt-br": [],
-  "pt-pt": [
-   "ovo como alimento",
+  "pt-br": [
    "ovo",
+   "ovo como alimento",
+   "ovos",
+   "ovos como alimento"
+  ],
+  "pt-pt": [
+   "ovo",
+   "ovo como alimento",
    "ovos",
    "ovos como alimento"
   ],
@@ -3084,7 +3187,8 @@
    "white eggplant"
   ],
   "pt-br": [
-   "berinjela"
+   "berinjela",
+   "beringela"
   ],
   "pt-pt": [
    "beringela"
@@ -3134,7 +3238,10 @@
   "nl-nl": [
    "feta"
   ],
-  "pt-br": [],
+  "pt-br": [
+   "feta",
+   "fetta"
+  ],
   "pt-pt": [
    "feta",
    "fetta"
@@ -3207,7 +3314,11 @@
   ],
   "pt-br": [
    "figo",
-   "ficus carica"
+   "ficus carica",
+   "figueira-comum",
+   "figueira da europa",
+   "figueira-da-europa",
+   "brebas"
   ],
   "pt-pt": [
    "figo",
@@ -3382,7 +3493,9 @@
   "nl-nl": [
    "knoflook"
   ],
-  "pt-br": [],
+  "pt-br": [
+   "alho"
+  ],
   "pt-pt": [
    "alho"
   ],
@@ -3437,7 +3550,9 @@
    "gelatine",
    "geleermiddel"
   ],
-  "pt-br": [],
+  "pt-br": [
+   "gelatina"
+  ],
   "pt-pt": [
    "gelatina"
   ],
@@ -3505,7 +3620,9 @@
    "ඉඟුරු"
   ],
   "pt-br": [
-   "zingiber officinale"
+   "zingiber officinale",
+   "gengibre",
+   "mangarataia"
   ],
   "pt-pt": [
    "gengibre",
@@ -3625,7 +3742,9 @@
    "slaboon"
   ],
   "pt-br": [
-   "green beans"
+   "green beans",
+   "feijão-verde",
+   "vagem"
   ],
   "pt-pt": [
    "feijão-verde",
@@ -3687,7 +3806,11 @@
    "hesp",
    "hamlap"
   ],
-  "pt-br": [],
+  "pt-br": [
+   "presunto",
+   "jimão",
+   "fiambre"
+  ],
   "pt-pt": [
    "presunto",
    "jimão",
@@ -3763,20 +3886,30 @@
    "herring flesh",
    "herring meat"
   ],
-  "es-es": [],
+  "es-es": [
+   "arenque"
+  ],
   "eu-es": [],
   "fr-fr": [
-   "chair d'hareng",
-   "hareng"
+   "hareng",
+   "chair d'hareng"
   ],
   "gl-es": [],
-  "it-it": [],
+  "it-it": [
+   "aringa"
+  ],
   "nb-no": [
    "sild"
   ],
-  "nl-nl": [],
-  "pt-br": [],
-  "pt-pt": [],
+  "nl-nl": [
+   "haring"
+  ],
+  "pt-br": [
+   "arenque"
+  ],
+  "pt-pt": [
+   "arenque"
+  ],
   "sv-se": [
    "sill"
   ]
@@ -3845,24 +3978,36 @@
    "fruit preserves"
   ],
   "es-es": [
+   "mermelada",
    "conservas de frutas"
   ],
   "eu-es": [
    "fruta kontserba"
   ],
-  "fr-fr": [],
+  "fr-fr": [
+   "confiture"
+  ],
   "gl-es": [
    "conserva de froita"
   ],
   "it-it": [
+   "marmellata",
    "conserva di frutta"
   ],
   "nb-no": [
    "syltetøy"
   ],
-  "nl-nl": [],
-  "pt-br": [],
-  "pt-pt": [],
+  "nl-nl": [
+   "jam"
+  ],
+  "pt-br": [
+   "geleia",
+   "doce"
+  ],
+  "pt-pt": [
+   "geleia",
+   "doce"
+  ],
   "sv-se": [
    "sylt"
   ]
@@ -3926,7 +4071,9 @@
    "krulkool",
    "krolkool"
   ],
-  "pt-br": [],
+  "pt-br": [
+   "couve-de-folhas"
+  ],
   "pt-pt": [
    "couve-de-folhas"
   ],
@@ -3990,7 +4137,11 @@
    "tomatenketchup",
    "ketchup"
   ],
-  "pt-br": [],
+  "pt-br": [
+   "ketchup",
+   "catchupe",
+   "catchup"
+  ],
   "pt-pt": [
    "ketchup",
    "catchupe",
@@ -4046,7 +4197,9 @@
   "nl-nl": [
    "lamsvlees"
   ],
-  "pt-br": [],
+  "pt-br": [
+   "carne de cordeiro"
+  ],
   "pt-pt": [
    "carne de cordeiro"
   ],
@@ -4126,7 +4279,20 @@
    "alho-porró",
    "alho-poró",
    "porró",
-   "porrô"
+   "porrô",
+   "alho-porro",
+   "alho porro",
+   "alho-francês",
+   "alho francês",
+   "allium porrum",
+   "allium ampeloprasum porrum",
+   "alho-macho",
+   "alho macho",
+   "porro",
+   "porro-bravo",
+   "porro bravo",
+   "porro-hortense",
+   "porro hortense"
   ],
   "pt-pt": [
    "alho-porro",
@@ -4215,7 +4381,11 @@
    "citrus limon"
   ],
   "pt-br": [
-   "citrus ×limon"
+   "citrus ×limon",
+   "limão",
+   "limoeiro",
+   "citrus × limon",
+   "citrus limon"
   ],
   "pt-pt": [
    "limão",
@@ -4295,7 +4465,8 @@
    "linzen"
   ],
   "pt-br": [
-   "lens culinaris"
+   "lens culinaris",
+   "lentilhas"
   ],
   "pt-pt": [
    "lentilhas"
@@ -4447,22 +4618,32 @@
    "mackerel flesh",
    "mackerel meat"
   ],
-  "es-es": [],
+  "es-es": [
+   "caballa"
+  ],
   "eu-es": [
    "berdel"
   ],
   "fr-fr": [
-   "chair de maquereau",
-   "maquereau"
+   "maquereau",
+   "chair de maquereau"
   ],
   "gl-es": [],
-  "it-it": [],
+  "it-it": [
+   "sgombro"
+  ],
   "nb-no": [
    "makrell"
   ],
-  "nl-nl": [],
-  "pt-br": [],
-  "pt-pt": [],
+  "nl-nl": [
+   "makreel"
+  ],
+  "pt-br": [
+   "cavala"
+  ],
+  "pt-pt": [
+   "cavala"
+  ],
   "sv-se": [
    "makrill"
   ]
@@ -4623,7 +4804,9 @@
   "nl-nl": [
    "koemelk"
   ],
-  "pt-br": [],
+  "pt-br": [
+   "leite de vaca"
+  ],
   "pt-pt": [
    "leite de vaca"
   ],
@@ -4681,8 +4864,12 @@
   "nl-nl": [
    "gehakt"
   ],
-  "pt-br": [],
-  "pt-pt": [],
+  "pt-br": [
+   "carne moída"
+  ],
+  "pt-pt": [
+   "carne moída"
+  ],
   "sv-se": [
    "köttfärs"
   ]
@@ -4744,7 +4931,14 @@
    "edelmunt",
    "gembermunt"
   ],
-  "pt-br": [],
+  "pt-br": [
+   "levante miuda",
+   "hortelãs",
+   "levante-miúda",
+   "mentha citrata",
+   "hortelã",
+   "eré tuntún"
+  ],
   "pt-pt": [
    "levante miuda",
    "hortelãs",
@@ -4803,7 +4997,12 @@
   "nl-nl": [
    "mozzarella"
   ],
-  "pt-br": [],
+  "pt-br": [
+   "mozarela",
+   "mozzarella",
+   "muçarela",
+   "mussarela"
+  ],
   "pt-pt": [
    "mozarela",
    "mozzarella",
@@ -4869,7 +5068,9 @@
    "eetbare paddestoel"
   ],
   "pt-br": [
-   "cogumelo comestível"
+   "cogumelo comestível",
+   "cogumelos comestíveis",
+   "recolectores de cogumelos"
   ],
   "pt-pt": [
    "cogumelo comestível",
@@ -4899,20 +5100,34 @@
    "mussel flesh",
    "mussel meat"
   ],
-  "es-es": [],
+  "es-es": [
+   "mejillón",
+   "mejillones"
+  ],
   "eu-es": [],
   "fr-fr": [
-   "chair de moule",
-   "moule"
+   "moule",
+   "chair de moule"
   ],
   "gl-es": [],
-  "it-it": [],
+  "it-it": [
+   "cozza",
+   "cozze"
+  ],
   "nb-no": [
    "blåskjell"
   ],
-  "nl-nl": [],
-  "pt-br": [],
-  "pt-pt": [],
+  "nl-nl": [
+   "mossel"
+  ],
+  "pt-br": [
+   "mexilhão",
+   "mexilhões"
+  ],
+  "pt-pt": [
+   "mexilhão",
+   "mexilhões"
+  ],
   "sv-se": [
    "musslor"
   ]
@@ -4959,7 +5174,9 @@
    "mosterd",
    "dijonmosterd"
   ],
-  "pt-br": [],
+  "pt-br": [
+   "mostarda"
+  ],
   "pt-pt": [
    "mostarda"
   ],
@@ -5082,7 +5299,12 @@
    "muskaatnoten"
   ],
   "pt-br": [
-   "noz-moscada"
+   "noz-moscada",
+   "moscadeira",
+   "nogueira moscada",
+   "noz moscada",
+   "nogueira-moscada",
+   "myristica fragans"
   ],
   "pt-pt": [
    "noz-moscada",
@@ -5262,7 +5484,10 @@
    "olijfolie"
   ],
   "pt-br": [
-   "azeite"
+   "azeite",
+   "oleicultura",
+   "azeite de oliva",
+   "óleo de oliva"
   ],
   "pt-pt": [
    "azeite",
@@ -5349,7 +5574,9 @@
    "ajuin"
   ],
   "pt-br": [
-   "cebola"
+   "cebola",
+   "allium cepa",
+   "cebolo"
   ],
   "pt-pt": [
    "cebola",
@@ -5510,7 +5737,12 @@
    "oregano"
   ],
   "pt-br": [
-   "orégano"
+   "orégano",
+   "origanum vulgare",
+   "orégãos",
+   "oregano",
+   "hissopo",
+   "orégão"
   ],
   "pt-pt": [
    "orégano",
@@ -5580,7 +5812,8 @@
    "paprikapoeder"
   ],
   "pt-br": [
-   "páprica"
+   "páprica",
+   "colorau"
   ],
   "pt-pt": [
    "páprica",
@@ -5657,7 +5890,10 @@
    "parmigiano reggiano"
   ],
   "pt-br": [
-   "parmesão"
+   "parmesão",
+   "parmigiano reggiano",
+   "parmigiano-reggiano",
+   "queijo parmesão"
   ],
   "pt-pt": [
    "parmesão",
@@ -5742,7 +5978,11 @@
   ],
   "pt-br": [
    "salsinha",
-   "cheiro-verde"
+   "cheiro-verde",
+   "salsa",
+   "petroselinum crispum",
+   "cheiro verde",
+   "ligustico do reino"
   ],
   "pt-pt": [
    "salsa",
@@ -5886,7 +6126,9 @@
    "märgärt"
   ],
   "pt-br": [
-   "ervilha"
+   "ervilha",
+   "ervilheira",
+   "ervilhas"
   ],
   "pt-pt": [
    "ervilha",
@@ -5947,8 +6189,12 @@
   "nl-nl": [
    "perzik"
   ],
-  "pt-br": [],
-  "pt-pt": [],
+  "pt-br": [
+   "pêssego"
+  ],
+  "pt-pt": [
+   "pêssego"
+  ],
   "sv-se": [
    "persika"
   ]
@@ -6033,7 +6279,22 @@
    "apennoot"
   ],
   "pt-br": [
-   "arachis hypogaea"
+   "arachis hypogaea",
+   "amendoim",
+   "caranga",
+   "mepinda",
+   "amendoins",
+   "ginguba",
+   "manobi",
+   "cacauete",
+   "alcagoita",
+   "amendoin",
+   "groundnuts",
+   "aráquide",
+   "jiguba",
+   "carango",
+   "mancarra",
+   "alcagoitas"
   ],
   "pt-pt": [
    "amendoim",
@@ -6103,7 +6364,8 @@
    "pyrus"
   ],
   "pt-br": [
-   "pyrus"
+   "pyrus",
+   "pera"
   ],
   "pt-pt": [
    "pera"
@@ -6167,7 +6429,13 @@
    "abacaxizeiro",
    "abacaxi",
    "ananas comosus",
-   "ananás"
+   "ananás",
+   "abacaxi-branco",
+   "aberas",
+   "ananá",
+   "ananaseiro",
+   "nanás",
+   "nanaseiro"
   ],
   "pt-pt": [
    "ananás",
@@ -6224,7 +6492,9 @@
   "nl-nl": [
    "pruim"
   ],
-  "pt-br": [],
+  "pt-br": [
+   "ameixa"
+  ],
   "pt-pt": [
    "ameixa"
   ],
@@ -6287,7 +6557,8 @@
    "varkensvlees"
   ],
   "pt-br": [
-   "carne de porco"
+   "carne de porco",
+   "carne suína"
   ],
   "pt-pt": [
    "carne de porco",
@@ -6358,7 +6629,9 @@
   "nl-nl": [
    "aardappel"
   ],
-  "pt-br": [],
+  "pt-br": [
+   "batata"
+  ],
   "pt-pt": [
    "batata"
   ],
@@ -6408,7 +6681,8 @@
    "pompoenpit"
   ],
   "pt-br": [
-   "abóbora"
+   "abóbora",
+   "jerimum"
   ],
   "pt-pt": [
    "abóbora",
@@ -6470,7 +6744,8 @@
    "chenopodium quinoa"
   ],
   "pt-br": [
-   "chenopodium quinoa"
+   "chenopodium quinoa",
+   "quinoa"
   ],
   "pt-pt": [
    "quinoa"
@@ -6526,7 +6801,8 @@
    "radijs"
   ],
   "pt-br": [
-   "rabanete"
+   "rabanete",
+   "raphanus sativus"
   ],
   "pt-pt": [
    "rabanete",
@@ -6646,7 +6922,9 @@
    "framboos"
   ],
   "pt-br": [
-   "rubus idaeus"
+   "rubus idaeus",
+   "framboesa",
+   "framboeseira"
   ],
   "pt-pt": [
    "framboesa",
@@ -6687,7 +6965,9 @@
   "nl-nl": [
    "rabarber"
   ],
-  "pt-br": [],
+  "pt-br": [
+   "ruibarbo"
+  ],
   "pt-pt": [
    "ruibarbo"
   ],
@@ -6772,7 +7052,9 @@
   "nl-nl": [
    "rozemarijn"
   ],
-  "pt-br": [],
+  "pt-br": [
+   "alecrim"
+  ],
   "pt-pt": [
    "alecrim"
   ],
@@ -6824,7 +7106,8 @@
    "rogge"
   ],
   "pt-br": [
-   "secale cereale"
+   "secale cereale",
+   "centeio"
   ],
   "pt-pt": [
    "centeio"
@@ -6849,13 +7132,15 @@
    "salmon meat",
    "salmon flesh"
   ],
-  "es-es": [],
+  "es-es": [
+   "salmón"
+  ],
   "eu-es": [
    "izokin"
   ],
   "fr-fr": [
-   "chair de saumon",
    "saumon",
+   "chair de saumon",
    "viande de saumon"
   ],
   "gl-es": [
@@ -6867,9 +7152,15 @@
   "nb-no": [
    "laks"
   ],
-  "nl-nl": [],
-  "pt-br": [],
-  "pt-pt": [],
+  "nl-nl": [
+   "zalm"
+  ],
+  "pt-br": [
+   "salmão"
+  ],
+  "pt-pt": [
+   "salmão"
+  ],
   "sv-se": [
    "lax"
   ]
@@ -6922,7 +7213,9 @@
    "worst",
    "worstje"
   ],
-  "pt-br": [],
+  "pt-br": [
+   "salsicha"
+  ],
   "pt-pt": [
    "salsicha"
   ],
@@ -6974,7 +7267,11 @@
    "griezen",
    "griesmeel"
   ],
-  "pt-br": [],
+  "pt-br": [
+   "sêmola",
+   "sémola",
+   "semolina"
+  ],
   "pt-pt": [
    "sêmola",
    "sémola",
@@ -7026,7 +7323,9 @@
   "nl-nl": [
    "sesam"
   ],
-  "pt-br": [],
+  "pt-br": [
+   "gergelim"
+  ],
   "pt-pt": [
    "gergelim"
   ],
@@ -7049,7 +7348,10 @@
    "shallot",
    "french red shallot"
   ],
-  "es-es": [],
+  "es-es": [
+   "chalota",
+   "chalote"
+  ],
   "eu-es": [],
   "fr-fr": [
    "échalote"
@@ -7061,9 +7363,15 @@
   "nb-no": [
    "sjalottløk"
   ],
-  "nl-nl": [],
-  "pt-br": [],
-  "pt-pt": [],
+  "nl-nl": [
+   "sjalot"
+  ],
+  "pt-br": [
+   "chalota"
+  ],
+  "pt-pt": [
+   "chalota"
+  ],
   "sv-se": [
    "schalottenlök"
   ]
@@ -7094,6 +7402,8 @@
    "prawn meat"
   ],
   "es-es": [
+   "gamba",
+   "camarón",
    "gamba o langostino"
   ],
   "eu-es": [
@@ -7101,21 +7411,31 @@
    "otarrainxka"
   ],
   "fr-fr": [
-   "chair de crevette",
    "crevette",
+   "chair de crevette",
    "viande de crevette"
   ],
   "gl-es": [],
   "it-it": [
    "gambero",
+   "gamberi",
    "gamberetto"
   ],
   "nb-no": [
    "reker"
   ],
-  "nl-nl": [],
-  "pt-br": [],
-  "pt-pt": [],
+  "nl-nl": [
+   "garnaal",
+   "garnalen"
+  ],
+  "pt-br": [
+   "camarão",
+   "camarões"
+  ],
+  "pt-pt": [
+   "camarão",
+   "camarões"
+  ],
   "sv-se": [
    "räkor",
    "räka"
@@ -7161,7 +7481,12 @@
   "nl-nl": [
    "zure room"
   ],
-  "pt-br": [],
+  "pt-br": [
+   "creme azedo",
+   "sour cream",
+   "natas azedas",
+   "natas ácidas"
+  ],
   "pt-pt": [
    "creme azedo",
    "sour cream",
@@ -7290,7 +7615,9 @@
    "spaghetti"
   ],
   "pt-br": [
-   "espaguete"
+   "espaguete",
+   "esparguete",
+   "macarronete"
   ],
   "pt-pt": [
    "esparguete",
@@ -7374,7 +7701,8 @@
    "spinacia oleracea"
   ],
   "pt-br": [
-   "spinacia oleracea"
+   "spinacia oleracea",
+   "espinafre"
   ],
   "pt-pt": [
    "espinafre",
@@ -7481,7 +7809,9 @@
   "nl-nl": [
    "aardbei"
   ],
-  "pt-br": [],
+  "pt-br": [
+   "morango"
+  ],
   "pt-pt": [
    "morango"
   ],
@@ -7656,7 +7986,13 @@
    "bataat",
    "ipomoea batatas"
   ],
-  "pt-br": [],
+  "pt-br": [
+   "batata-doce",
+   "batatas-doces",
+   "ipomoea batatas",
+   "batata doce",
+   "kunkundukunku"
+  ],
   "pt-pt": [
    "batata-doce",
    "batatas-doces",
@@ -7727,7 +8063,9 @@
    "thymus vulgaris"
   ],
   "pt-br": [
-   "tomilho"
+   "tomilho",
+   "tomilho-vulgar",
+   "thymus vulgaris"
   ],
   "pt-pt": [
    "tomilho-vulgar",
@@ -7816,7 +8154,11 @@
    "doufu",
    "sojakaas"
   ],
-  "pt-br": [],
+  "pt-br": [
+   "tofu",
+   "kit para tofu",
+   "tōfu"
+  ],
   "pt-pt": [
    "tofu",
    "kit para tofu",
@@ -7912,7 +8254,8 @@
    "vleestomaat"
   ],
   "pt-br": [
-   "tomate"
+   "tomate",
+   "tomateiro"
   ],
   "pt-pt": [
    "tomateiro",
@@ -7960,7 +8303,10 @@
   "nl-nl": [
    "mexicaanse tortilla"
   ],
-  "pt-br": [],
+  "pt-br": [
+   "tortilha",
+   "tortilla"
+  ],
   "pt-pt": [
    "tortilha",
    "tortilla"
@@ -7983,20 +8329,30 @@
    "tuna flesh",
    "tuna meat"
   ],
-  "es-es": [],
+  "es-es": [
+   "atún"
+  ],
   "eu-es": [],
   "fr-fr": [
-   "chair de thon",
-   "thon"
+   "thon",
+   "chair de thon"
   ],
   "gl-es": [],
-  "it-it": [],
+  "it-it": [
+   "tonno"
+  ],
   "nb-no": [
    "tunfisk"
   ],
-  "nl-nl": [],
-  "pt-br": [],
-  "pt-pt": [],
+  "nl-nl": [
+   "tonijn"
+  ],
+  "pt-br": [
+   "atum"
+  ],
+  "pt-pt": [
+   "atum"
+  ],
   "sv-se": [
    "tonfisk"
   ]
@@ -8022,13 +8378,13 @@
    "turkey flesh"
   ],
   "es-es": [
-   "carne de pavo",
-   "pavo"
+   "pavo",
+   "carne de pavo"
   ],
   "eu-es": [],
   "fr-fr": [
-   "viande de dinde",
    "dinde",
+   "viande de dinde",
    "viande de dindon",
    "dindon"
   ],
@@ -8036,6 +8392,7 @@
    "carne de pavo"
   ],
   "it-it": [
+   "tacchino",
    "carne di tacchino"
   ],
   "nb-no": [
@@ -8043,6 +8400,7 @@
    "kalkunkjøtt"
   ],
   "nl-nl": [
+   "kalkoen",
    "kalkoenvlees"
   ],
   "pt-br": [
@@ -8050,6 +8408,7 @@
    "peru"
   ],
   "pt-pt": [
+   "peru",
    "carne de peru"
   ],
   "sv-se": [
@@ -8097,7 +8456,8 @@
    "vanilla"
   ],
   "pt-br": [
-   "vanilla"
+   "vanilla",
+   "vainilla"
   ],
   "pt-pt": [
    "vanilla",
@@ -8166,7 +8526,9 @@
    "keukenazijn",
    "natuurazijn"
   ],
-  "pt-br": [],
+  "pt-br": [
+   "vinagre"
+  ],
   "pt-pt": [
    "vinagre"
   ],
@@ -8245,7 +8607,9 @@
    "okkernotenboom"
   ],
   "pt-br": [
-   "nogueira-comum"
+   "nogueira-comum",
+   "nogueira",
+   "nozes"
   ],
   "pt-pt": [
    "nogueira-comum",
@@ -8336,12 +8700,16 @@
   "gl-es": [
    "lévedo de panadeiro"
   ],
-  "it-it": [],
+  "it-it": [
+   "lievito"
+  ],
   "nb-no": [],
   "nl-nl": [
    "bakkersgist"
   ],
-  "pt-br": [],
+  "pt-br": [
+   "fermento de padeiro"
+  ],
   "pt-pt": [
    "fermento de padeiro"
   ],
@@ -8448,7 +8816,8 @@
    "courgette"
   ],
   "pt-br": [
-   "abobrinha"
+   "abobrinha",
+   "curgete"
   ],
   "pt-pt": [
    "curgete"
