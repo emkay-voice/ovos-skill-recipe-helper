@@ -13,7 +13,7 @@
   }
  ],
  "order": 10,
- "icon": "icon.svg",
+ "icon": "controlpanel.svg",
  "bus": "ovos.recipe.mine.",
  "blocks": [
   {
