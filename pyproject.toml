@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ovos-skill-recipe-helper"
-version = "0.2.0a4"
+version = "0.2.0a5"
 description = "Offline recipes from the Wikibooks cookbooks, read aloud a step at a time and shown on screen. Made for Emkay, works on any OpenVoiceOS."
 readme = "README.md"
 license = {text = "Apache-2.0"}
