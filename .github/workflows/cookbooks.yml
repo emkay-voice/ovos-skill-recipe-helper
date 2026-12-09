@@ -134,4 +134,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Cookbooks translated again: $(git diff --cached --name-only | sed 's|cookbooks/||; s|.json.gz||' | xargs)"
+          git pull --rebase
           git push
