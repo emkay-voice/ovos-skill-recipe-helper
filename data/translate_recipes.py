@@ -190,17 +190,16 @@ def english_hub(recipes, lang, limit):
     other languages' jobs don't each translate ~6,000 recipes to English
     again - otherwise translated here."""
     hub = OUT / "en-us.json.gz"
+    english = {}
     if lang != "en-us" and hub.exists() and not limit:
         with gzip.open(hub, "rt", encoding="utf-8") as f:
             english = json.load(f)
         print(f"English from {hub.name}", flush=True)
-    else:
-        english = {}
-        for source, model_name in TO_ENGLISH.items():
-            if source not in own(lang):
-                print(f"{source} -> en-us", flush=True)
-                english[source], dropped = translate_recipes(model_name, recipes[source])
-                print(f"   {len(english[source])} recipes, {dropped} left out", flush=True)
+    for source, model_name in TO_ENGLISH.items():
+        if source not in own(lang) and source not in english:   # a cookbook the file hasn't got
+            print(f"{source} -> en-us", flush=True)
+            english[source], dropped = translate_recipes(model_name, recipes[source])
+            print(f"   {len(english[source])} recipes, {dropped} left out", flush=True)
     english["en-us"] = recipes["en-us"]
     return english
 
