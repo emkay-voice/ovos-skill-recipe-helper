@@ -1,0 +1,31 @@
+# The bus messages this repo sends and hears – read by the Emkay technical manual
+# (emkay.ai/technical-manual), format: github.com/emkay-voice/design/blob/main/guide/bus.md
+
+emits:
+  ovos.recipe.companion.ping:
+    when: 'how a cooking teacher wants a recipe cooked: "plain", "ask" or "together" – or None when there is no
+      teacher to answer'
+    data: '{lang}'
+  ovos.recipe.together:
+    when: hand the recipe to the teacher, from the step in state
+listens:
+  ovos.recipe.companion.pong:
+    does: a cooking teacher answered – and how it wants the recipe cooked (plain, ask, together)
+  ovos.recipe.current:
+    does: 'answers with the recipe being cooked and the step: {source, key, lang, step}, or {}'
+  ovos.recipe.get:
+    does: 'answers with a recipe as it is read: {source, key, lang}'
+  ovos.recipe.mine.delete:
+    does: 'control panel: deletes an uploaded recipe file'
+  ovos.recipe.mine.list:
+    does: 'control panel: my own recipes'
+  ovos.recipe.mine.rescan:
+    does: 'control panel: reads my cookbook again'
+  ovos.recipe.mine.sources:
+    does: 'control panel: saves the folders and addresses of my own recipes, and reads them again'
+  ovos.recipe.mine.upload:
+    does: 'control panel: takes an uploaded recipe file, in parts'
+  ovos.recipe.position:
+    does: the cooking teacher moved to another step of the recipe
+  ovos.recipe.search:
+    does: 'the cooking teacher searches the cookbook: {query, lang} → {results: [{source, key, title}]}'
