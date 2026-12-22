@@ -152,3 +152,15 @@ def test_common_query_starts_cooking_along(skill):
     skill._cq_selected("recipe for bobotie", "...", "en-us")
     skill.handle_next_step(msg())
     assert skill.spoken[-1].startswith("Step 2:")
+
+
+def test_ovos_core_is_told(skill):
+    """ovos-core gives a sentence only to a skill that says it wants it (can_converse, a ConversationalSkill):
+    a plain skill's answer is always no, and "next" never came."""
+    from ovos_workshop.skills.converse import ConversationalSkill
+    assert isinstance(skill, ConversationalSkill)
+    assert skill.can_converse(msg("next")) is False          # nothing cooking
+    start(skill)
+    said = len(skill.spoken)
+    assert skill.can_converse(msg("next")) is True and skill.can_converse(msg("next song")) is False
+    assert len(skill.spoken) == said                         # asked, it does nothing yet
