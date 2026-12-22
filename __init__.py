@@ -70,6 +70,7 @@ from pathlib import Path
 from ovos_bus_client.message import Message
 from ovos_utils.parse import match_one
 from ovos_workshop.decorators import common_query, fallback_handler, intent_handler
+from ovos_workshop.skills.converse import ConversationalSkill
 from ovos_workshop.skills.fallback import FallbackSkill
 
 from . import my_cookbook
@@ -593,7 +594,7 @@ def svg_data(svg):
     return "data:image/svg+xml;base64," + base64.b64encode(svg.encode("utf-8")).decode("ascii")
 
 
-class RecipeHelper(FallbackSkill):
+class RecipeHelper(FallbackSkill, ConversationalSkill):
     """Three ways to a recipe: its own intent ("recipe for X"), Common
     Query (other ways of asking, weighed against other knowledge skills)
     and a low-priority fallback - all three only answer when a recipe
@@ -1058,17 +1059,26 @@ class RecipeHelper(FallbackSkill):
             return
         self._start(*found[options.index(chosen)], lang)
 
-    def converse(self, message):
-        """Right after the skill spoke: a plain "next", "again", "back" or
-        "the ingredients" - the whole sentence, nothing more - goes on
-        with the recipe."""
-        utterances = message.data.get("utterances") or []
+    def _going_on(self, message):
+        """What a plain "next", "back", "again" or "the ingredients" does, while a recipe is being cooked; or None."""
+        utterances = (message.data.get("utterances") or []) if message else []
         if not utterances or len(utterances[0].split()) > 4 or self._load_state() is None:
-            return False
+            return None
         utterance, lang = utterances[0], message.data.get("lang", self.lang)
         for voc, act in (("next", lambda: self._go(+1)), ("previous", lambda: self._go(-1)),
                          ("repeat", lambda: self._go(0)), ("ingredients", self._ingredients)):
             if self.voc_match(utterance, voc, lang=lang, exact=True):
-                act()
-                return True
-        return False
+                return act
+        return None
+
+    def can_converse(self, message=None):
+        return self._going_on(message) is not None
+
+    def converse(self, message):
+        """Right after the skill spoke: a plain "next", "again", "back" or
+        "the ingredients" - the whole sentence, nothing more - goes on
+        with the recipe."""
+        act = self._going_on(message)
+        if act:
+            act()
+        return act is not None
