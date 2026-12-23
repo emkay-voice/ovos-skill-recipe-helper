@@ -3,6 +3,7 @@ translated ahead of time, in every Emkay language."""
 import pytest
 
 from conftest import module, msg
+from test_locale import EMKAY
 
 
 def title(found, lang):
@@ -63,7 +64,7 @@ def test_a_dish_only_another_cookbook_has_is_found():
 
 def test_a_translated_title_finds_the_recipe():
     """Every language has every other cookbook's titles translated."""
-    for lang in module.known_langs():
+    for lang in EMKAY:
         translated = module._titles(lang)
         assert translated, lang
         source, titles = next((s, t) for s, t in translated.items() if t)

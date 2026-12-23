@@ -8,6 +8,8 @@ import pytest
 from conftest import module
 
 ROOT = Path(module.__file__).parent
+#: Emkay's languages (emkay-voice/design's languages.json) have every text. Other
+#: languages come one file at a time from OVOS Localize, so they may be partial.
 EMKAY = ["ca-es", "da-dk", "de-de", "en-us", "es-es", "eu-es", "fr-fr", "gl-es", "it-it", "nb-no",
          "nl-nl", "pt-br", "pt-pt", "sv-se"]
 FILES = sorted(p.name for p in (ROOT / "locale" / "en-us").iterdir())
@@ -15,7 +17,7 @@ FIELD = re.compile(r"\{(\w+)\}")
 
 
 def test_every_emkay_language_is_there():
-    assert list(module.known_langs()) == EMKAY
+    assert set(EMKAY) <= set(module.known_langs())
 
 
 @pytest.mark.parametrize("lang", EMKAY)
