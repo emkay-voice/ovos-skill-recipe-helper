@@ -110,10 +110,31 @@ through by a native Danish speaker. Corrections are very welcome.
 ## Settings
 
 The control panel's "My recipes" page: upload recipes, list and delete them,
-and set the folders and web addresses to read (also `folders` and `urls` in
-the skill's settings). Where you are in a recipe (`cooking.json`), your
+and set the folders and web addresses to read. Where you are in a recipe (`cooking.json`), your
 language's cookbook and your uploaded recipes are kept in the skill's own
 folder.
+
+## Without the control panel
+
+The settings are in `~/.config/mycroft/skills/ovos-skill-recipe-helper.emkay-voice/settings.json`:
+
+| Setting | Default | What it does |
+|---|---|---|
+| `folders` | `[]` | Folders on the device with your own recipes (`.md`, `.txt` or `.json`) |
+| `urls` | `[]` | Web addresses of recipe files |
+
+For example, your own recipes in a folder:
+
+```json
+{
+  "folders": [
+    "~/Documents/Recipes"
+  ]
+}
+```
+
+OpenVoiceOS makes the file the first time the skill runs: add your line inside its `{ }` and keep
+the rest. Changes work at once.
 
 ## How it works
 
