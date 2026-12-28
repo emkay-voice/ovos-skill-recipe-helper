@@ -6,6 +6,9 @@
 # The translated cookbooks are committed to cookbooks/ on main. Tag a release
 # after this has finished: the skill fetches cookbooks/<lang>.json.gz from its
 # own version's tag.
+#
+# torch, transformers and ctranslate2 are pinned: torch 2.16 no longer reads
+# the older OPUS-MT models (they are saved in a format from before 2020).
 name: Cookbooks
 
 on:
@@ -75,8 +78,8 @@ jobs:
           python-version: "3.12"
       - name: Install
         run: |
-          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
-          pip install -q ctranslate2 transformers sentencepiece sacremoses
+          pip install -q torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q ctranslate2==4.9.2 transformers==5.27.0 sentencepiece sacremoses
       - name: Translate
         run: python3 data/translate_recipes.py en-us
       - uses: actions/upload-artifact@v4
@@ -105,8 +108,8 @@ jobs:
           python-version: "3.12"
       - name: Install
         run: |
-          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
-          pip install -q ctranslate2 transformers sentencepiece sacremoses
+          pip install -q torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q ctranslate2==4.9.2 transformers==5.27.0 sentencepiece sacremoses
       - name: Translate
         run: python3 data/translate_recipes.py ${{ matrix.lang }}
       - uses: actions/upload-artifact@v4
