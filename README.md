@@ -68,6 +68,14 @@ Plain text with an "Ingredients" and a "Method" heading works too (in any of
 the languages below), and so does a `.json` file with `title`,
 `ingredients` and `steps` – or a list of them.
 
+## Recipes from other skills
+
+A skill with recipes of its own can hand them to this one, and they are cooked along like all the others.
+[Kitchen Basics](https://github.com/emkay-voice/ovos-skill-kitchen-basics) does: the plain, everyday
+dishes – pancakes, rye bread, brown sauce – that the cookbooks don't always have. They are found after
+your own recipes and before the cookbooks, when you say the dish's name. How a skill does it is under
+[How it works](#how-it-works).
+
 ## Cooking with the cooking teacher
 
 With [ovos-skill-cooking-teacher](https://github.com/emkay-voice/ovos-skill-cooking-teacher)
@@ -164,6 +172,18 @@ the rest. Changes work at once.
   'let's cook it together'"; `together` – it says nothing and sends
   `ovos.recipe.together`. After a `position` from the teacher, "next step"
   goes to the teacher as `ovos.recipe.together`.
+- **Recipes from other skills** come over the bus too:
+
+  ```
+  ovos.recipe.provider.ping     {lang}                      the recipe helper asks, at its start
+  ovos.recipe.provider.recipes  {skill_id, lang, recipes}   the skill answers – and sends it when it starts itself
+  ovos.recipe.provider.gone     {skill_id}                  the skill stops: its recipes go
+  ovos.recipe.start             {source, key, lang}         -> {ok}: cook this recipe, as if it was asked for
+  ```
+
+  `recipes` is `{key: {title, names, serves, time, ingredients, steps}}`; `names` are other names for the
+  dish. The skill's `skill_id` is the `source` in all the messages above, so the cooking teacher can cook
+  them as well. Answer only in languages you have.
 - **My own cookbook**'s page: `ovos.recipe.mine.list`, `.upload` (a file in
   base64 parts, as ovos-skill-documents), `.delete`, `.rescan`, `.sources`.
 - Unit conversion inside a recipe ("how many grams is 2 dl of flour") is
