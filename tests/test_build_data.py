@@ -1,5 +1,7 @@
 """The parsers for the French, Portuguese, Spanish, Dutch and Italian cookbooks
 (#10), on wikitext shaped like their pages."""
+import json
+import re
 import sys
 from pathlib import Path
 
@@ -99,3 +101,62 @@ def test_italian_steps_from_a_paragraph():
 
 def test_a_page_without_lists_is_not_a_recipe():
     assert b.parse_nl_recipe("Kookboek/Etiquette", "==Gebruik van bestek==\nIn sommige culturen ...") is None
+
+
+DA = """{{Infoboks opskrift
+| portioner = 4
+}}
+== Ingredienser ==
+* 200 g. {{ING|ris|grødris}}
+* 9 dl {{ING|vand}}
+* 5cl. {{Ingrediens|Akvavit}}
+* {{k|Flødekartofler}}
+* 3 dl {{ING|ris}} eller {{ING|nudler}}
+== Fremgangsmåde ==
+# Server med {{k|Ris}} og brød.
+"""
+
+DE = """== Zutaten ==
+* 2 Eier, siehe {{W|Salmonellen#Infektion|Salmonellen}}
+== Zubereitung ==
+* Alles {{Smiley}} verrühren.
+"""
+
+
+def test_danish_ingredients_are_templates():
+    r = b.parse_da_recipe("WikiKogebogen/Prøve", DA)
+    assert r["ingredients"] == ["200 g. grødris", "9 dl vand", "5cl. Akvavit", "Flødekartofler", "3 dl ris eller nudler"]
+    assert r["steps"] == ["Server med Ris og brød."] and r["servings"] == "4"
+
+
+def test_german_links_by_template():
+    r = b.parse_de_recipe("Kochbuch/ Probe", DE)
+    assert r["ingredients"] == ["2 Eier, siehe Salmonellen"] and r["steps"] == ["Alles verrühren."]
+
+
+def test_no_danish_ingredient_is_only_an_amount():
+    recipes = json.loads((Path(b.__file__).parent / "recipes_da-dk.json").read_text(encoding="utf-8"))
+    alone = re.compile(r"[\d½¼¾⅓⅔.,/ -]*\s*(g|kg|dl|cl|ml|l|tsk|spsk|stk)?\.?", re.IGNORECASE)
+    assert [(r["title"], i) for r in recipes.values() for i in r["ingredients"] if alone.fullmatch(i)] == []
+
+
+EN = """==Ingredients==
+* {{fraction|1|2}} cup ({{convert|115|g|oz|disp=s|abbr=on}}) [[Cookbook:Butter|butter]]
+* {{fraction|1|1|2}} [[Cookbook:Pound|lbs]] (700 {{g}}) beef
+* {{convert|100|g|oz}} white {{cb|sugar}}<ref>{{Cite web |title=Sugar}}</ref>
+* {{cups|3}} water{{How much}}
+==Procedure==
+# Roll out to {{convert|2|-|3|cm|in|abbr=on}}, and fit in a {{convert/3|13|x|9|x|2|in|cm|adj=on}} pan.
+# Bake at {{convert|350|F|C}} or {{convert|-4|°C}}, or {{#invoke:temperature|f|375}} ({{#invoke:temperature|c|190}}).
+"""
+
+
+def test_english_amounts_and_temperatures_are_templates():
+    r = b.parse_en_recipe("Cookbook:Test", EN)
+    assert r["ingredients"] == ["½ cup (115 g) butter", "1½ lbs (700 g) beef", "100 g white sugar", "3 cups water"]
+    assert r["steps"] == ["Roll out to 2 - 3 cm, and fit in a 13 x 9 x 2 in pan.",
+                          "Bake at 350 °F or -4 °C, or 375 °F (190 °C)."]
+
+
+def test_an_unknown_fraction_is_still_an_amount():
+    assert b._expand_inline_templates("{{fraction|2|5}} l and {{fraction|3|2|5}} l") == "2/5 l and 3 2/5 l"
