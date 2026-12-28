@@ -48,6 +48,11 @@ MY OWN COOKBOOK (#13, my_cookbook.py): recipe files in folders, uploaded on
 the control-panel page or fetched from urls - found before all the others,
 read as written, never translated.
 
+RECIPES FROM OTHER SKILLS. A skill with recipes of its own (such as
+ovos-skill-kitchen-basics) sends them over the bus; they are found right
+after my own cookbook, by their exact names, and cooked like any other - see
+PROVIDER_PING below and the README.
+
 THE COOKING TEACHER (#12): over the bus it can search, get a recipe as it
 would be read, and cook it together with you - see the message names
 below and the README.
@@ -92,9 +97,10 @@ ONLY_IN = {"en-us": "only_english", "da-dk": "only_danish", "de-de": "only_germa
 
 
 def is_own(source, lang):
-    """Is a cookbook read as it is in a language - its own, shared (OWN), or
-    my own cookbook, which is read as written in every language?"""
-    return source in (lang, MY) or OWN.get(lang) == source
+    """Is a cookbook read as it is in a language - its own, shared (OWN), my
+    own cookbook, which is read as written in every language, or another
+    skill's, which sends them in the language asked for?"""
+    return source in (lang, MY) or source in _supplied or OWN.get(lang) == source
 
 FUZZY_MATCH_THRESHOLD = 0.85
 #: the bus, for the cooking teacher (#12): replies are <name>.response
@@ -105,6 +111,12 @@ GET = "ovos.recipe.get"                          # {source, key, lang} -> the re
 CURRENT = "ovos.recipe.current"                  # {} -> {source, key, lang, step} or {}
 TOGETHER = "ovos.recipe.together"                # -> the teacher: {source, key, lang, step}
 POSITION = "ovos.recipe.position"                # teacher -> {source, key, lang, step, by}
+START = "ovos.recipe.start"                      # {source, key, lang} -> {ok}: cook this one
+#: recipes from other skills: asked for at start and in a language not asked
+#: for before; a skill also sends them by itself when it starts
+PROVIDER_PING = "ovos.recipe.provider.ping"         # {lang}
+PROVIDER_RECIPES = "ovos.recipe.provider.recipes"   # {skill_id, lang, recipes: {key: recipe}}
+PROVIDER_GONE = "ovos.recipe.provider.gone"         # {skill_id}
 #: how long a recipe waits for a cooking teacher to answer the ping (s)
 COMPANION_WAIT = 0.5
 #: my own cookbook's control-panel page (#13): replies are <name>.response
@@ -178,12 +190,16 @@ def text(lang, name, **fields):
 #: my own cookbook (#13) - its recipes, and which use what ingredient
 MY = "my"
 _my = {"recipes": {}, "index": {}}
+#: recipes from other skills: {skill_id: {lang: {key: recipe}}}
+_supplied = {}
 
 
 def recipes(source):
-    """A cookbook: {key: recipe} - one of Wikibooks', or my own."""
+    """A cookbook: {key: recipe} - one of Wikibooks', my own, or another skill's."""
     if source == MY:
         return _my["recipes"]
+    if source in _supplied:
+        return {key: recipe for by_key in _supplied[source].values() for key, recipe in by_key.items()}
     return _cookbook_file(source)
 
 
@@ -253,6 +269,33 @@ def title_indexes(lang):
     return tuple(tier for tier in (mine, own, foreign) if tier)
 
 
+def supplied_in(key, lang):
+    """(source, key) of another skill's recipe with exactly this name (or one
+    speech-to-text got a little wrong), or None. Not by a part of the name as
+    in the cookbooks: "cake" should find the cookbooks' cakes, not the only
+    one a small collection happens to have."""
+    names = {name.lower(): (source, k) for source, by_lang in sorted(_supplied.items())
+             for k, recipe in by_lang.get(lang, {}).items() for name in recipe["names"]}
+    if key in names or not names:
+        return names.get(key)
+    match, score = match_one(key, list(names))
+    return names[match] if score >= FUZZY_MATCH_THRESHOLD else None
+
+
+def set_supplied(skill_id, lang, found):
+    """Another skill's recipes in a language; those without a title,
+    ingredients or steps are left out. Returns how many there are."""
+    good = {}
+    for key, recipe in (found or {}).items():
+        title, lines, steps = recipe.get("title"), recipe.get("ingredients"), recipe.get("steps")
+        if title and lines and steps:
+            good[str(key)] = {"title": title, "names": [title, *(recipe.get("names") or [])],
+                              "servings": recipe.get("serves"), "time": recipe.get("time"),
+                              "ingredients": list(lines), "steps": list(steps)}
+    _supplied.setdefault(skill_id, {})[lang] = good
+    return len(good)
+
+
 def _articles_re(lang):
     words = "|".join(re.escape(w.lower()) for w in texts(lang, "article.voc"))
     return re.compile(rf"^(?:{words})\s+") if words else None
@@ -296,7 +339,16 @@ def resolve(dish, lang):
     key = _strip_article(dish or "", lang)
     if not key:
         return None
-    for index in title_indexes(lang):
+    tiers = title_indexes(lang)
+    if _my["recipes"]:      # my own cookbook comes before everybody's
+        found = _resolve_in(tiers[0], key, lang)
+        if found:
+            return found
+        tiers = tiers[1:]
+    found = supplied_in(key, lang)
+    if found:
+        return found
+    for index in tiers:
         found = _resolve_in(index, key, lang)
         if found:
             return found
@@ -361,6 +413,8 @@ def is_exact(phrase, lang):
     lang = norm_lang(lang)
     dish = dish_in(phrase, lang)
     found = resolve(dish, lang) if dish else None
+    if found and found[0] in _supplied:      # known by several names
+        return _strip_article(dish, lang) in (n.lower() for n in recipes(found[0])[found[1]]["names"])
     return bool(found) and title_in(*found, lang).lower() == _strip_article(dish, lang)
 
 
@@ -624,8 +678,12 @@ class RecipeHelper(FallbackSkill, ConversationalSkill):
                               (MINE_DELETE, self.handle_mine_delete), (MINE_RESCAN, self.handle_mine_rescan),
                               (MINE_SOURCES, self.handle_mine_sources),
                               (SEARCH, self.handle_bus_search), (GET, self.handle_bus_get),
-                              (CURRENT, self.handle_bus_current), (POSITION, self.handle_bus_position)):
+                              (CURRENT, self.handle_bus_current), (POSITION, self.handle_bus_position),
+                              (START, self.handle_bus_start), (PROVIDER_RECIPES, self.handle_supplied),
+                              (PROVIDER_GONE, self.handle_supplier_gone)):
             self.add_event(name, handler)
+        self._asked_for = set()  # the languages other skills were asked for recipes in
+        self._ask_suppliers(self.lang)
         self.settings_change_callback = self.rescan
         self.rescan()
         self.schedule_repeating_event(self.rescan, None, RESCAN_MINUTES * 60, name="rescan_my_cookbook")
@@ -665,7 +723,8 @@ class RecipeHelper(FallbackSkill, ConversationalSkill):
         """(state, recipe to read or None, recipe to show) for the recipe
         being cooked, or None. After a restart the recipe is found again."""
         state = self._load_state()
-        if state is None:
+        # a recipe that is gone since (deleted, or its skill removed) isn't being cooked
+        if state is None or state["key"] not in recipes(state["source"]):
             return None
         key = (state["source"], state["key"], state["lang"])
         if self._recipe is None or self._recipe[0] != key:
@@ -790,6 +849,37 @@ class RecipeHelper(FallbackSkill, ConversationalSkill):
         (self.upload_folder / key.split(":", 1)[1].split("#")[0]).unlink(missing_ok=True)
         self.rescan()
         self.bus.emit(message.response(self._mine_data()))
+
+    # -- recipes from other skills ----------------------------------------
+
+    def _ask_suppliers(self, lang):
+        """Ask other skills for their recipes in a language, once. The answers
+        come as they come (handle_supplied); nothing waits for them."""
+        lang = norm_lang(lang)
+        if lang not in self._asked_for:
+            self._asked_for.add(lang)
+            self.bus.emit(Message(PROVIDER_PING, {"lang": lang}))
+
+    def handle_supplied(self, message):
+        d = message.data
+        skill_id = str(d.get("skill_id") or "")
+        if not skill_id or skill_id in SOURCE_LANGS + (MY,) or not isinstance(d.get("recipes"), dict):
+            return
+        count = set_supplied(skill_id, norm_lang(d.get("lang")), d["recipes"])
+        self.log.info(f"{count} recipes in {d.get('lang')} from {skill_id}")
+
+    def handle_supplier_gone(self, message):
+        _supplied.pop(message.data.get("skill_id"), None)
+
+    def handle_bus_start(self, message):
+        """Cook a recipe, as if it was asked for by name."""
+        d = message.data
+        source, key = d.get("source"), d.get("key")
+        if not source or key not in recipes(source):
+            self.bus.emit(message.response({"ok": False, "error": "not found"}))
+            return
+        self.bus.emit(message.response({"ok": True}))
+        self._start(source, key, d.get("lang") or self.lang)
 
     # -- the cooking teacher, over the bus (#12) --------------------------
 
@@ -990,6 +1080,7 @@ class RecipeHelper(FallbackSkill, ConversationalSkill):
         dish = (message.data.get("dish") or "").strip()
         if not dish:
             return
+        self._ask_suppliers(lang)     # a language not spoken before: here for the next one
         found = resolve(dish, lang)
         if found is None:
             self.speak_dialog("no_recipe", {"dish": dish})

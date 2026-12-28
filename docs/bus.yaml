@@ -6,6 +6,9 @@ emits:
     when: 'how a cooking teacher wants a recipe cooked: "plain", "ask" or "together" – or None when there is no
       teacher to answer'
     data: '{lang}'
+  ovos.recipe.provider.ping:
+    when: the skill starts – asks other skills for their recipes
+    data: '{lang}'
   ovos.recipe.together:
     when: hand the recipe to the teacher, from the step in state
 listens:
@@ -27,5 +30,18 @@ listens:
     does: 'control panel: takes an uploaded recipe file, in parts'
   ovos.recipe.position:
     does: the cooking teacher moved to another step of the recipe
+  ovos.recipe.provider.gone:
+    does: a skill that supplied recipes stopped – they are no longer found
+    data: '{skill_id}'
+  ovos.recipe.provider.recipes:
+    does: takes in another skill's recipes in a language, instead of those it had from it before
+    data:
+      skill_id: the skill, and the recipes' source from now on
+      lang: the language they are in
+      recipes: '{key: {title, names, serves, time, ingredients, steps}}'
+  ovos.recipe.start:
+    does: cooks a recipe, as if it was asked for by name
+    data: '{source, key, lang}'
+    reply: '{ok, error?}'
   ovos.recipe.search:
     does: 'the cooking teacher searches the cookbook: {query, lang} → {results: [{source, key, title}]}'
