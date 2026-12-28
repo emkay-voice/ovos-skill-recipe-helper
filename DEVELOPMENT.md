@@ -35,6 +35,13 @@ English one, and is laid out a little differently:
   `== Fremgangsmåde ==`. No category tree – found as subpages of
   `WikiKogebogen/`.
 
+Danish writes many ingredients as templates (`{{ING|ris|grødris}}`,
+`{{k|Forårsløg}}`), and English some amounts and temperatures
+(`{{convert|350|F|C}}`, `{{fraction|1|2}}`). They are expanded to the words and
+numbers they show – a converted amount is left out, only the one that was
+written is kept. A template not known here is dropped, so a new one shows as a
+hole in a line: "500 g" of nothing.
+
 A page is kept when it has both an ingredient list and steps; the infobox is
 only metadata (some real recipes have none). Coverage from the run in August
 2026: en-us 3,129 of 3,850 pages, de-de 341 of 640, da-dk 156 of 458.

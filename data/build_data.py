@@ -355,8 +355,8 @@ def parse_en_recipe(title, wikitext):
     if ing_body is None or steps_body is None:
         return None
 
-    ingredients = [_clean_wikitext_line(l) for l in _extract_list_items(ing_body)]
-    steps = [_clean_wikitext_line(l) for l in _extract_list_items(steps_body)]
+    ingredients = _clean_list(ing_body)
+    steps = _clean_list(steps_body)
     if not ingredients or not steps:
         return None
 
@@ -405,8 +405,8 @@ def parse_da_recipe(title, wikitext):
     if ing_body is None or steps_body is None:
         return None
 
-    ingredients = [_clean_wikitext_line(l) for l in _extract_list_items(ing_body)]
-    steps = [_clean_wikitext_line(l) for l in _extract_list_items(steps_body)]
+    ingredients = _clean_list(ing_body)
+    steps = _clean_list(steps_body)
     if not ingredients or not steps:
         return None
 
@@ -441,8 +441,8 @@ def parse_de_recipe(title, wikitext):
     if ing_body is None or steps_body is None:
         return None
 
-    ingredients = [_clean_wikitext_line(l) for l in _extract_list_items(ing_body)]
-    steps = [_clean_wikitext_line(l) for l in _extract_list_items(steps_body)]
+    ingredients = _clean_list(ing_body)
+    steps = _clean_list(steps_body)
     if not ingredients or not steps:
         return None
 
@@ -460,9 +460,10 @@ def parse_de_recipe(title, wikitext):
 # --- the French, Portuguese, Spanish, Dutch and Italian cookbooks (#10) --
 
 #: inline templates that stand for a word: {{i|beurre}}, {{ing|chocolate|cacao}},
-#: {{Kb|p=tuinboon|tuinbonen}} -> the last unnamed parameter is what is shown
-WORD_TEMPLATES = {"i", "i'", "ingrédient", "ingredient", "ing", "rec", "kb", "sub", "w", "wp", "lang",
-                  "techniquecuisine", "ustensile", "coc", "subp"}
+#: {{Kb|p=tuinboon|tuinbonen}}, Danish {{ING|ris|grødris}}, {{Ingrediens|Akvavit}} and
+#: {{k|Forårsløg}}, English {{cb|sugar}} -> the last unnamed parameter is what is shown
+WORD_TEMPLATES = {"i", "i'", "ingrédient", "ingredient", "ingrediens", "ing", "k", "rec", "kb", "sub", "w", "wp", "lang",
+                  "techniquecuisine", "ustensile", "coc", "subp", "cb"}
 INLINE_TEMPLATE_RE = re.compile(r"\{\{([^{}|]+)((?:\|[^{}]*)?)\}\}")
 
 
@@ -478,6 +479,38 @@ def _template_args(args):
     return unnamed, named
 
 
+#: the English cookbook's {{fraction|1|2}} as one sign, where there is one
+FRACTIONS = {"1/2": "½", "1/3": "⅓", "2/3": "⅔", "1/4": "¼", "3/4": "¾", "1/8": "⅛", "3/8": "⅜", "5/8": "⅝", "7/8": "⅞"}
+
+
+def _amount_template(name, unnamed):
+    """The English cookbook's templates for amounts and temperatures, or None
+    for another template. {{convert|350|F|C}} is shown as it was written,
+    350 °F; the converted one is left out, as nothing here should do sums
+    with somebody's recipe. {{convert|2|-|3|cm|in}} is 2 - 3 cm."""
+    if name in ("convert", "convert/3", "#invoke:temperature"):
+        if name.startswith("#"):        # {{#invoke:temperature|f|375}}: the unit first
+            unnamed = unnamed[1:] + unnamed[:1]
+        shown = []
+        for part in unnamed:
+            shown.append(part)
+            if not re.fullmatch(r"-?[\d.,/+]+|-|–|x|×|by|to|and|or", part):
+                break                   # the unit: what comes after is what to convert to
+        unit = shown[-1].strip("°").upper() if shown else ""
+        if unit in ("F", "C"):
+            shown[-1] = f"°{unit}"
+        return " ".join(shown)
+    if name in ("fraction", "frac") and unnamed:
+        whole, part = (unnamed[0], unnamed[1:]) if len(unnamed) == 3 else ("", unnamed)
+        part = "/".join(part)
+        return f"{whole}{FRACTIONS[part]}" if part in FRACTIONS else f"{whole} {part}".strip()
+    if name == "cups" and unnamed:
+        return f"{unnamed[0]} cups"
+    if name in ("g", "kg"):
+        return name
+    return None
+
+
 def _expand_inline_templates(text):
     """The templates the cookbooks write words and amounts with, as the
     words they show: {{i|beurre}} -> beurre, {{unité|250|g}} -> 250 g,
@@ -490,6 +523,9 @@ def _expand_inline_templates(text):
                 return ""
             to = f" à {named['à']}" if named.get("à") else ""
             return " ".join([unnamed[0] + to] + unnamed[1:])
+        amount = _amount_template(name, unnamed)
+        if amount is not None:
+            return amount
         if name in WORD_TEMPLATES:
             return unnamed[-1].replace("_", " ") if unnamed else ""
         return m.group(0)

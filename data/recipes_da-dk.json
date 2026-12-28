@@ -27,12 +27,13 @@
     "time": null,
     "difficulty": "1",
     "ingredients": [
-      "5cl.",
-      "3cl.",
-      "3",
-      "2 tsk",
+      "5cl. Akvavit",
+      "3cl. æblejuice",
+      "3 Amarena Kirsebær",
+      "2 tsk Kirsebærlage",
       "2 stænk aromatic bitters",
-      "2 tsk"
+      "2 tsk honning",
+      "Citronzest"
     ],
     "steps": [
       "Mos kirsebær og honning sammen.",
@@ -189,7 +190,7 @@
       "Hæld resten af saucen i en kasserolle og bring saucen i kog",
       "Når kyllingen er ved at være færdig, grilles den i 6-8 min øverst i ovnen. Kik godt efter. Når den ser tilpas grillet ud tages den ud.",
       "Lad kyllingen hvile i 5 min",
-      "Serveres med med saucen over"
+      "Serveres med med saucen over Kokosris"
     ]
   },
   "WikiKogebogen/Bacon Sushii Ruller": {
@@ -308,7 +309,7 @@
     "time": "ca. 40 min",
     "difficulty": "3",
     "ingredients": [
-      "500 gram hakket",
+      "500 gram hakket oksekød",
       "1 rødløg",
       "1 dåse hakkede tomater",
       "2 spsk. olie",
@@ -334,7 +335,7 @@
       "Parmesanen høvles over det hele",
       "Salt og peber drysses ud over",
       "Øl hældes ved",
-      "Lad retten simre i en halv time (gerne længere), smag til og server med , brød, salat eller nachos med ost. Tag evt låget af (brug grillhandske) de sidste 5 min.",
+      "Lad retten simre i en halv time (gerne længere), smag til og server med Ris, brød, salat eller nachos med ost. Tag evt låget af (brug grillhandske) de sidste 5 min.",
       "Stil soen på bordet og rør rundt med en grydeske så det mixes ordentligt",
       "Drys evt. med friskhakket persille"
     ]
@@ -349,13 +350,13 @@
       "225 gr. Smeltet smør",
       "460 gr. Sukker",
       "4 stk. Æg",
-      "5 stk. Meget modne",
+      "5 stk. Meget modne bananer",
       "50 gr. Hakkede hasselnødder",
       "50 gr. Havregryn",
       "1 ¼ dl. Kærnemælk",
       "½ tsk. Salt",
       "2 tsk. Natron",
-      "2 tsk.",
+      "2 tsk. vanillesukker",
       "375 gr. Mel",
       "100 gr. Hakket mørk chokolade"
     ],
@@ -602,7 +603,7 @@
     "difficulty": "3",
     "ingredients": [
       "4 plader butterdej (el 1 hel rulle)",
-      "75 gram",
+      "75 gram Gorgonzola",
       "75 g Mascarpone",
       "1 pisket æg",
       "1 spsk valmuebirkes",
@@ -789,7 +790,7 @@
     "time": "ca. ½ time",
     "difficulty": "3",
     "ingredients": [
-      "500 g hakket",
+      "500 g hakket oksekød",
       "3 hakkede løg (ca. 600 g løg)",
       "3 dåser hakkede tomater",
       "2 spsk. olie",
@@ -808,7 +809,7 @@
       "Varm olien i en stor gryde og svits løget i et par minutter.",
       "Tilsæt hvidløg og peberfrugter og svits yderligere et par minutter.",
       "Tilsæt kødet. Brun grundigt og tilsæt resten af ingredienserne.",
-      "Lad retten simre i mindst en halv time (gerne længere), smag til og server med , brød eller nachos med ost."
+      "Lad retten simre i mindst en halv time (gerne længere), smag til og server med Ris, brød eller nachos med ost."
     ]
   },
   "WikiKogebogen/Chokoladekage": {
@@ -1015,13 +1016,13 @@
       "1.25 dl fløde",
       "Salt",
       "Peber",
-      "1 portion"
+      "1 portion Enchilada Sauce"
     ],
     "steps": [
       "Smør en mellemstor gryde med olie og hæld lidt ekstra olie i.",
       "Svits det hakkede oksekødet ved høj varme i ca 5 min.",
       "Sauter ved middel varme løg, rød peber, hvidløg, spidskommen, oregano salt og peber indtil løgene er bløde (ca 5 min.)",
-      "Tilsæt hønsebouillion, tomat pasta og * og bring i kog. Skru ned til at det simrer.",
+      "Tilsæt hønsebouillion, tomat pasta og *Enchilada Sauce og bring i kog. Skru ned til at det simrer.",
       "Tilsæt kødet og pastaen/nudlerne og lad det simre under låg. Rør rundt en gang imellem.",
       "Pastaen/nudlerne skal absorbere det meste af væsken men stadig være fugtig. Koger det for meget ind tilsættes mere bouillion.",
       "Smag til når pastaen/nudlerne er færdige og tilsæt fløde og drys osten over.",
@@ -1070,7 +1071,7 @@
       "½ l Pulled pork",
       "½ l revet ost",
       "200 g røde kidney bønner",
-      "500 ml (2 portioner)",
+      "500 ml Tomatsalsa (2 portioner)",
       "2 spsk oliven olie"
     ],
     "steps": [
@@ -1197,7 +1198,7 @@
     "time": "45 min",
     "difficulty": "2",
     "ingredients": [
-      "500 g",
+      "500 g rejer",
       "1 citron",
       "1½ spsk brun farin",
       "8 fed hvidløg",
@@ -1273,7 +1274,7 @@
     "time": "20 min.",
     "difficulty": "4",
     "ingredients": [
-      "300 g",
+      "300 g hindbær",
       "225 g græsk Youghurt (helst 10%)",
       "5 spsk Honning"
     ],
@@ -1335,8 +1336,8 @@
       "1 spsk fiskesauce",
       "3 løg",
       "Pynt",
-      "3",
-      "3 dl eller",
+      "3 Forårsløg",
+      "3 dl ris eller nudler",
       "1 bundt frisk koriander"
     ],
     "steps": [
@@ -1571,7 +1572,7 @@
     "time": null,
     "difficulty": null,
     "ingredients": [
-      "som i kartoffelmos opskriften ()",
+      "som i kartoffelmos opskriften (Kartoffelmos)",
       "200 g parmesan"
     ],
     "steps": [
@@ -1588,7 +1589,7 @@
     "time": null,
     "difficulty": "3",
     "ingredients": [
-      "8",
+      "8 bagekartofler",
       "12 fed hvidløg",
       "2-3 g hakkede smuttede mandler",
       "2-3 dl olivenolie",
@@ -1779,14 +1780,14 @@
       "2 æbler",
       "2 fed hvidløg",
       "2 snack peber",
-      "500 g",
-      "1-2 dåser",
+      "500 g kylling",
+      "1-2 dåser kokosmælk",
       "2 spsk karry",
       "2-3 dl kogevand fra kyllingen",
       "soya",
       "Maizena",
       "Salt og peber",
-      "4 dl",
+      "4 dl Ris",
       "1 hønsenboullionterning"
     ],
     "steps": [
@@ -1806,7 +1807,7 @@
     "time": "30 min.",
     "difficulty": "2",
     "ingredients": [
-      "4"
+      "4 Kyllinge brystfileter"
     ],
     "steps": [
       "Kyllingefileterne lægges i et fad med marinaden. Vendes regelmæssigt i 15 min.",
@@ -2182,7 +2183,7 @@
       "Læg kyllingebryst i rigeligt marinade af BBC grill sovs ca. ½ time før, de skal i ovnen.",
       "Bagekartoflerne og kyllingen puttes i ovnen ved 200 grader. Skal være der i en time. Husk at lægge bagepapir i bunden af bradepanden, så du ikke skal rengøre den i flere timer bagefter. Marinaden kan godt brænde fast.",
       "Evt pensler du kyllingestykkerne lidt med den overskydne saft i bunden af fadet og skruer du lidt op for ovnen de sidste ca 10 minutter for at opnå den sprøde \"brændte\" overflade.",
-      "Lav en af 1,5 spsk margarine og 1,5 spsk mel i en lille gryde.",
+      "Lav en Smørbolle (Beurre manier) af 1,5 spsk margarine og 1,5 spsk mel i en lille gryde.",
       "Når smørbollen er samlet, tilsættes 2,5 dl fløde lidt af gangen under omrøring og ikke for kraftig varme.",
       "Tilsæt majs til gryden.",
       "Serveres med salat, ristede champignon og bagekartofler med sød chilisauce som tilbehør"
@@ -2249,18 +2250,18 @@
     "difficulty": "2",
     "ingredients": [
       "Hvede- og honningsnitter (den magreste)",
-      "300 g",
+      "300 g honning",
       "100 g brun farin",
       "2 æg",
-      "1 dl",
+      "1 dl tykmælk",
       "2 tsk. stødt kanel",
       "1 tsk. stødt ingefær",
-      "reven skal af 1 (økologisk)",
+      "reven skal af 1 citron (økologisk)",
       "350 g hvedemel",
       "1 tsk. bagepulver",
       "1 tsk. natron",
-      "200 g 5+ rørt med",
-      "2 tsk."
+      "200 g kvark 5+ rørt med",
+      "2 tsk. vanillesukker"
     ],
     "steps": [
       "Honning og brun farin smeltes under omrøring i en gryde og afkøles lidt.",
@@ -2362,7 +2363,7 @@
       "1-2 tørrede røde chilier (kan undværes i den milde variant)",
       "3 fed hvidløg",
       "1/2 tsk stødt ingefær",
-      "700 g magert skært i ca. 5 cm store tern",
+      "700 g magert skært oksekød i ca. 5 cm store tern",
       "2 dåser kokosmælk (hæld vandet fra)",
       "2 tsk stødt koriander",
       "2 tsk. stødt gurkemeje",
@@ -2437,10 +2438,10 @@
       "Saft af 1 citron",
       "3 spsk fiskesauce",
       "1 peberfrugt",
-      "1 bundt",
+      "1 bundt Forårsløg",
       "evt. Lidt Maizenamel for at gøre sovsen tykkere",
       "Salt og peber",
-      "3 dl",
+      "3 dl Ris",
       "1 bundt frisk koriander",
       "1 flækket, udkernet agurk i skiver",
       "1 rødløg i skiver"
@@ -2470,7 +2471,7 @@
       "1 – 2 tsk sukker",
       "hvid peber",
       "1 spsk fiskesauce",
-      "3 dl",
+      "3 dl Ris",
       "1 bundt frisk koriander",
       "1 flækket, udkernet agurk i skiver",
       "1 rødløg i skiver"
@@ -2703,7 +2704,7 @@
     "time": "40 min",
     "difficulty": "2",
     "ingredients": [
-      "350 g penne",
+      "350 g pasta penne",
       "250 g Mascarpone",
       "2 tsk sennepspulver",
       "250 g Chorizo pølse",
@@ -2727,7 +2728,7 @@
     "time": "2 timer.",
     "difficulty": "2",
     "ingredients": [
-      "700 g",
+      "700 g pasta",
       "1 kg hakket oksekød",
       "1 hakket løg",
       "2 bouillonterninger (hønse- eller okse)",
@@ -2754,7 +2755,7 @@
     "time": "2 timer.",
     "difficulty": "2",
     "ingredients": [
-      "500 g",
+      "500 g pasta",
       "300 g pancetta"
     ],
     "steps": [
@@ -2865,7 +2866,7 @@
     "difficulty": "2",
     "ingredients": [
       "400 g Tagliatelle (eller anden pasta)",
-      "600 g (ca. 4 stk)",
+      "600 g kyllingefileter (ca. 4 stk)",
       "2 spsk olivenolie",
       "30 g smør",
       "100 g soltørret tomat",
@@ -2925,7 +2926,7 @@
     "difficulty": "2",
     "ingredients": [
       "4 bouillion terninger",
-      "5",
+      "5 Forårsløg",
       "2 stk Løg",
       "2 Lime",
       "250 g Champignon",
@@ -3041,7 +3042,7 @@
       "Da stegen skal trække i marinaden og derefter have 12 timer i ovnen skal der planlægges i god tid. Man kan enten sarte om morgenen eller lade den stå natten over ved en lidt lavere temperatur. Tiden styres efter stegetermometer.",
       "Marinaden blandes og gnides ind i kødet. Efter at marinaden er indgnedet puttes køkkenfilm omkring og stegen sættes ind i køleskabet i et par timer.",
       "Kødet puttes i ovnen med stegetermometer. Skal ende med en kernetemperatur på 93-95 grader så er fedtet smeltet ind i kødet. Starter man om morgenen passer en ovntemperatur på 100 grader. Starter man aftenen før sættes den til 100 grader. Så kan man evt øge med 10-20-30 grader i de sidste par timer hvis det går får langsomt.",
-      "Serveres med og ."
+      "Serveres med Barbecuesovs og Burgerboller."
     ]
   },
   "WikiKogebogen/Pulled Svineskank med Brøndkarse": {
@@ -3167,7 +3168,7 @@
     "time": "1 - 1½ time",
     "difficulty": "3",
     "ingredients": [
-      "200 g.",
+      "200 g. grødris",
       "1½ L. sødmælk",
       "1 tsk. salt"
     ],
@@ -3211,7 +3212,7 @@
     "time": "ca. 30 minutter",
     "difficulty": "3",
     "ingredients": [
-      "basis for 4 personer (se denne)",
+      "basis Risotto for 4 personer (se denne)",
       "4 forårsløg",
       "350 g. chorizo",
       "evt. en håndfuld frisk timian"
@@ -3219,7 +3220,7 @@
     "steps": [
       "Chorizoen tages ud af sit skind og skæres i skiver",
       "Forårsløgene hakkes fint",
-      "Basis en laves",
+      "Basis Risottoen laves",
       "Efter at risottoen har simret i 12-14 minutter steges chorizoen på en pande.",
       "Forårsløgene svitses en gang efter at chorizoen er rørt i risottoen",
       "Den hakkede timian tilsættes risottoen"
@@ -3321,9 +3322,9 @@
     "time": "8 timer.",
     "difficulty": "2",
     "ingredients": [
-      "150 g",
-      "½ håndfuld groft",
-      "9 dl",
+      "150 g surdej",
+      "½ håndfuld groft salt",
+      "9 dl vand",
       "675 g groft rugmel",
       "½ kg knækkede rugkerner"
     ],
@@ -3343,7 +3344,7 @@
     "time": "1 time.",
     "difficulty": "3",
     "ingredients": [
-      "3-4 store",
+      "3-4 store rødbeder",
       "1-2 dl havregryn",
       "2-4 spsk. hvedemel",
       "1 fed hvidløg",
@@ -3504,7 +3505,7 @@
       "40 g syltet ingefær",
       "200 g svampe (Østershatte eller champignon)",
       "1 rød peberfrugt",
-      "4",
+      "4 Forårsløg",
       "Salt og peber"
     ],
     "steps": [
@@ -3528,7 +3529,7 @@
     "ingredients": [
       "50 g smør",
       "1 dl tør hvidvin",
-      "300 g",
+      "300 g Ris",
       "2 spsk. parmesan",
       "2 spsk tomatpure",
       "100 g mozzarella",
@@ -3762,7 +3763,8 @@
       "200 g Champignon",
       "1 sjat brandy el cognac",
       "125 ml piskefløde",
-      "citronsaft"
+      "citronsaft",
+      "Hvidløgssmør pasta"
     ],
     "steps": [
       "Fjern fedt og sener fra mørbraden.",
@@ -3848,10 +3850,10 @@
     "difficulty": "2",
     "ingredients": [
       "ca. 1 kg syrenblomstklaser",
-      "1 l",
-      "1 kg",
-      "evt.",
-      "evt."
+      "1 l vand",
+      "1 kg sukker",
+      "evt. pektin",
+      "evt. konserveringsmiddel"
     ],
     "steps": [
       "Syrenblomsterne lægges i en stor gryde (de fylder en del, pres dem evt. lidt sammen). Hæld vandet over, og bring det i kog. Når blomsterne falder sammen, slukkes for varmen. Lad dem stå og trække, gerne en times tid.",
@@ -3899,7 +3901,8 @@
       "2 stokke broccoli",
       "1 spsk Maizenamel",
       "2 spsk vand",
-      "25 g smør"
+      "25 g smør",
+      "Ris"
     ],
     "steps": [
       "Bland soya, farin og sesamolie i en lille skål.",
@@ -3984,7 +3987,8 @@
       "2 spsk fiskesovs",
       "½ lime (saften)",
       "200 g champignon",
-      "olie"
+      "olie",
+      "Ris"
     ],
     "steps": [
       "Kyllingen skæres i strimler",
@@ -4035,7 +4039,7 @@
     "difficulty": "2",
     "ingredients": [
       "Frisk Galangarod",
-      "2",
+      "2 Forårsløg",
       "4 tomater",
       "8 Champignon",
       "5 dl kokosmælk (ikke light udgaven)",
@@ -4130,7 +4134,7 @@
     "time": "120 min.",
     "difficulty": "3",
     "ingredients": [
-      "1 hel (ca. 1400 g)",
+      "1 hel kylling (ca. 1400 g)",
       "12 hele peberkorn",
       "2 fed hvidløg",
       "4 Laurbærblade",
